@@ -204,4 +204,4 @@ SELECT COUNT(*) FILTER (WHERE p < 0), ROUND(SUM(CASE WHEN p < 0 THEN p ELSE 0 EN
 - 国家医疗保障局《CHS-DRG 分组与付费技术规范》：MDC / ADRG / DRG 三层结构与分组规则。
 - 国家医疗保障局《DRG/DIP 支付方式改革三年行动计划》（医保发〔2021〕48 号）：权重与费率的年度调整、分组方案的国家版与地方版关系。
 - 国家医疗保障局《医疗保障标准化工作指导意见》（医保发〔2019〕39 号）：ICD-10 与 ICD-9-CM-3 编码标准。
-- 与本页相邻：[费用明细与医嘱计费](FeeDetail/index.md)（成本侧口径）、[结算清单与基金支付](Settlement/index.md)（支付标准的用法）。
+- 与本页相邻：[费用明细与医嘱计费](../FeeDetail/index.md)（成本侧口径）、[结算清单与基金支付](../Settlement/index.md)（支付标准的用法）。

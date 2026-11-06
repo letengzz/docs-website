@@ -342,4 +342,4 @@ find project -type f ! -name "*.md" ! -name "*.png" ! -name "*.svg" ! -name "*.j
 - SQLite 官方文档《CREATE TRIGGER》与《CHECK constraints》：`RAISE(ABORT)` 与跨表校验的可用边界。
 - 国家医疗保障局《医疗保障基金结算清单填写规范》：本页 12 项字段的口径来源。
 - 国家卫生健康委员会《住院病案首页数据填写质量规范（暂行）》（国卫办医发〔2016〕24 号）：`case_hdr` 字段的依据。
-- 与本页相邻：[结算清单与基金支付](Settlement/index.md)（恒等式为什么是这两条）、[对账、跨月归属与冲红](Reconciliation/index.md)（`recon_diff` 的四类差异）。
+- 与本页相邻：[结算清单与基金支付](../Settlement/index.md)（恒等式为什么是这两条）、[对账、跨月归属与冲红](../Reconciliation/index.md)（`recon_diff` 的四类差异）。

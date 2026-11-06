@@ -84,3 +84,6 @@
 - [报关与进出口合规工程](CustomsTrade/index.md)
 - [游戏匹配与赛季竞技工程](GameMatchmaking/index.md)
 - [医保结算与 DRG 付费工程](MedicalSettlement/index.md)
+- [GraphQL 服务端工程](GraphQL/index.md)
+- [酒店房态与预订管理工程](HotelPMS/index.md)
+- [发票与增值税合规工程](TaxInvoice/index.md)

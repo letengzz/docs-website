@@ -106,7 +106,7 @@ ALTER TABLE settle ADD COLUMN relief_cents INTEGER NOT NULL DEFAULT 0;  -- 医�
 -- 恒等式升级为：fund + dibao + relief + self = total
 ```
 
-**恒等式一改，所有校验都要跟着改**——这是本册唯一一处「加字段就要改判据」的地方（见[实战](Practice/index.md)的 `P2`）。
+**恒等式一改，所有校验都要跟着改**——这是本册唯一一处「加字段就要改判据」的地方（见[实战](../Practice/index.md)的 `P2`）。
 
 ## 五、判据族 `MID-A ~ MID-H`
 
@@ -153,4 +153,4 @@ sqlite3 ms.db "SELECT COUNT(*) FROM cap_ledger WHERE used_cents > cap_cents;"
 - 国家医疗保障局《关于建立健全职工基本医疗保险门诊共济保障机制的指导意见》（国办发〔2021〕14 号）：起付线、封顶线与门诊共济的口径。
 - 国家医疗保障局《城乡居民大病保险实施办法》：大病保险与基本医保的衔接顺序。
 - 国家卫生健康委员会《医疗机构医疗保障定点管理暂行办法》：定点机构结算与年度清算要求。
-- 与本页相邻：[目录三分类与先行自付](Catalog/index.md)（减法里的第二、三项）、[结算清单与基金支付](Settlement/index.md)（这些减法最终压成一个数）。
+- 与本页相邻：[目录三分类与先行自付](../Catalog/index.md)（减法里的第二、三项）、[结算清单与基金支付](../Settlement/index.md)（这些减法最终压成一个数）。

@@ -1,3 +1,40 @@
+// 酒店房态与预订管理
+export const HotelPMS = [
+  {
+    text: "酒店房态与预订管理工程",
+    link: "/docs/Backend/HotelPMS/index.md",
+    items: [
+      { text: "总览：七段链与三个「还剩几间房」", link: "/docs/Backend/HotelPMS/Overview/index.md" },
+      { text: "预订：保留时限、担保与渠道单号", link: "/docs/Backend/HotelPMS/Booking/index.md" },
+      { text: "房量与房态：为什么房态不能是一个字段", link: "/docs/Backend/HotelPMS/RoomInventory/index.md" },
+      { text: "价格日历：四维价格、派生顺序与锁价", link: "/docs/Backend/HotelPMS/RateCalendar/index.md" },
+      { text: "入住与在住：从房型到房号", link: "/docs/Backend/HotelPMS/CheckIn/index.md" },
+      { text: "夜审与间夜：营业日不等于自然日", link: "/docs/Backend/HotelPMS/NightAudit/index.md" },
+      { text: "渠道与对账：三个金额与四种差额", link: "/docs/Backend/HotelPMS/ChannelRecon/index.md" },
+      { text: "实战：九表四约束十六条断言", link: "/docs/Backend/HotelPMS/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/HotelPMS/FAQ/index.md" },
+    ],
+  },
+];
+// 发票与增值税合规
+export const TaxInvoice = [
+  {
+    text: "发票与增值税合规工程",
+    link: "/docs/Backend/TaxInvoice/index.md",
+    items: [
+      { text: "总览：七段发票链与五个「税额」", link: "/docs/Backend/TaxInvoice/Overview/index.md" },
+      { text: "发票模型与 20 位号码", link: "/docs/Backend/TaxInvoice/InvoiceModel/index.md" },
+      { text: "开具、交付与额度", link: "/docs/Backend/TaxInvoice/Issuance/index.md" },
+      { text: "价税分离与税额计算", link: "/docs/Backend/TaxInvoice/PriceTaxSplit/index.md" },
+      { text: "用途确认与进项抵扣", link: "/docs/Backend/TaxInvoice/InputCredit/index.md" },
+      { text: "申报、对账与度量", link: "/docs/Backend/TaxInvoice/Filing/index.md" },
+      { text: "红冲与作废", link: "/docs/Backend/TaxInvoice/RedFlush/index.md" },
+      { text: "归档、查验与举证", link: "/docs/Backend/TaxInvoice/Archive/index.md" },
+      { text: "实战：开票到申报的闭环", link: "/docs/Backend/TaxInvoice/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/TaxInvoice/FAQ/index.md" },
+    ],
+  },
+];
 // 医保结算与 DRG 付费
 export const MedicalSettlement = [
   {

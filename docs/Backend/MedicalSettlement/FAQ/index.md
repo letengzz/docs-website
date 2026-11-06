@@ -149,4 +149,4 @@ sqlite3 ms.db "SELECT COUNT(*) FROM pragma_table_info('settle') WHERE name='weig
 - 国家医疗保障局《医疗保障基金结算清单填写规范》：清单与明细的对齐、审核扣款的归口。
 - 国家医疗保障局《DRG/DIP 支付方式改革三年行动计划》（医保发〔2021〕48 号）：权重与费率的年度调整机制。
 - 国家卫生健康委员会《住院病案首页数据填写质量规范（暂行）》（国卫办医发〔2016〕24 号）：主诊断、主操作、入院病情的填写要求。
-- 与本页相邻：[总览](Overview/index.md)（七段链的起点）、[对账、跨月归属与冲红](Reconciliation/index.md)（净差与绝对差）、[实战](Practice/index.md)（十三条断言）。
+- 与本页相邻：[总览](../Overview/index.md)（七段链的起点）、[对账、跨月归属与冲红](../Reconciliation/index.md)（净差与绝对差）、[实战](../Practice/index.md)（十三条断言）。
