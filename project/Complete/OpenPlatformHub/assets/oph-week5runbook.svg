@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430">
+<title>止损清单最小依赖化：依赖闭包、168 格试跑与三档数据年龄</title>
+<rect width="960" height="430" fill="#ffffff"/>
+<text x="30" y="36" font-size="17" fill="#1f2937" font-weight="bold" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">止损清单最小依赖化：把「不可用」换成「过期」是要付账的</text>
+<text x="30" y="70" font-size="13" fill="#0f766e" font-weight="bold" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">① 依赖闭包：声明 48 条边，实际 145 条（3.02×）</text>
+<rect x="40" y="90" width="180" height="36" rx="7" fill="#fdeaea" stroke="#b91c1c" stroke-width="1.1"/>
+<text x="130" y="113" font-size="12.5" fill="#b91c1c" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">gw 网关</text>
+<rect x="40" y="148" width="180" height="36" rx="7" fill="#fdf3e3" stroke="#b45309" stroke-width="1.1"/>
+<text x="130" y="171" font-size="12.5" fill="#b45309" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">quota / billing</text>
+<rect x="40" y="206" width="180" height="36" rx="7" fill="#eef2ff" stroke="#4338ca" stroke-width="1.1"/>
+<text x="130" y="229" font-size="12.5" fill="#4338ca" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">cache</text>
+<rect x="40" y="264" width="180" height="36" rx="7" fill="#e6f4f1" stroke="#0f766e" stroke-width="1.1"/>
+<text x="130" y="287" font-size="12.5" fill="#0f766e" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">pg</text>
+<rect x="40" y="322" width="180" height="36" rx="7" fill="#f1f5f9" stroke="#475569" stroke-width="1.1"/>
+<text x="130" y="345" font-size="12.5" fill="#475569" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">fs 本地快照</text>
+<line x1="130" y1="126" x2="130" y2="144" stroke="#94a3b8" stroke-width="1.4"/>
+<polygon points="126,140 134,140 130,146" fill="#94a3b8"/>
+<line x1="130" y1="184" x2="130" y2="202" stroke="#94a3b8" stroke-width="1.4"/>
+<polygon points="126,198 134,198 130,204" fill="#94a3b8"/>
+<line x1="130" y1="242" x2="130" y2="260" stroke="#94a3b8" stroke-width="1.4"/>
+<polygon points="126,256 134,256 130,262" fill="#94a3b8"/>
+<line x1="130" y1="300" x2="130" y2="318" stroke="#94a3b8" stroke-width="1.4"/>
+<polygon points="126,314 134,314 130,320" fill="#94a3b8"/>
+<text x="236" y="118" font-size="11" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">一条「查配额」的命令</text>
+<text x="236" y="134" font-size="11" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">写在清单上只依赖 1 个组件，</text>
+<text x="236" y="150" font-size="11" fill="#b91c1c" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">实际要 5 个同时活着。</text>
+<text x="236" y="176" font-size="11" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">28 / 42 条命令（66.7%）</text>
+<text x="236" y="192" font-size="11" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">的闭包含它没声明的组件</text>
+<text x="236" y="216" font-size="11" fill="#0f766e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">只有 fs 在四种故障下全活</text>
+<text x="236" y="232" font-size="11" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">→ 它是唯一可作为</text>
+<text x="236" y="248" font-size="11" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">兜底的数据源</text>
+<text x="420" y="70" font-size="13" fill="#0f766e" font-weight="bold" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">② 4 故障 × 42 命令 = 168 格</text>
+<text x="420" y="90" font-size="11" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">可执行率 40.5% → 80.4%，代价是 39 格「成功」其实是旧数据</text>
+<rect x="448" y="257.2857142857143" width="52" height="60.7" fill="#0f766e"/>
+<rect x="448" y="168.0" width="52" height="89.3" fill="#b91c1c"/>
+<text x="474" y="336" font-size="11.5" fill="#374151" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">原始</text>
+<text x="474" y="160.0" font-size="11" fill="#b91c1c" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">100</text>
+<text x="474" y="314" font-size="11" fill="#ffffff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">68</text>
+<rect x="560" y="232.28571428571428" width="52" height="85.7" fill="#0f766e"/>
+<rect x="560" y="197.5" width="52" height="34.8" fill="#b45309"/>
+<rect x="560" y="168.0" width="52" height="29.5" fill="#b91c1c"/>
+<text x="586" y="336" font-size="11.5" fill="#374151" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">重写</text>
+<text x="586" y="160.0" font-size="11" fill="#b91c1c" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">33</text>
+<text x="586" y="314" font-size="11" fill="#ffffff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">96</text>
+<text x="586" y="218.9" font-size="10.5" fill="#ffffff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">39</text>
+<text x="420" y="92" font-size="0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif"> </text>
+<line x1="440" y1="318" x2="624" y2="318" stroke="#9ca3af" stroke-width="1.1"/>
+<rect x="440" y="352" width="11" height="11" fill="#0f766e"/><text x="456" y="362" font-size="10.5" fill="#374151" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">成功</text>
+<rect x="496" y="352" width="11" height="11" fill="#b45309"/><text x="512" y="362" font-size="10.5" fill="#374151" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">静默错误</text>
+<rect x="576" y="352" width="11" height="11" fill="#b91c1c"/><text x="592" y="362" font-size="10.5" fill="#374151" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">拒绝执行</text>
+<text x="420" y="384" font-size="11" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">「拒绝执行」是安全的失败：人立刻知道要换一条。</text>
+<text x="420" y="400" font-size="11" fill="#b45309" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">「静默错误」不是：清单说成功，数字是 74 分钟前的。</text>
+<text x="680" y="70" font-size="13" fill="#0f766e" font-weight="bold" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">③ SNAPSHOT_AGE 三档阈值</text>
+<rect x="680" y="92" width="250" height="42" rx="7" fill="#f8fafc" stroke="#b45309" stroke-width="1"/>
+<text x="692" y="110" font-size="12" fill="#1f2937" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">A 只读诊断</text>
+<text x="692" y="125" font-size="11" fill="#b45309" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">上限 15 min ｜ 实测 P90 22~74 min</text>
+<text x="918" y="118" font-size="12" fill="#b45309" text-anchor="end" font-weight="bold" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">越限</text>
+<rect x="680" y="142" width="250" height="42" rx="7" fill="#f8fafc" stroke="#b45309" stroke-width="1"/>
+<text x="692" y="160" font-size="12" fill="#1f2937" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">D 数据修复</text>
+<text x="692" y="175" font-size="11" fill="#b45309" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">上限 15 min ｜ 实测 P90 22~74 min</text>
+<text x="918" y="168" font-size="12" fill="#b45309" text-anchor="end" font-weight="bold" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">越限</text>
+<rect x="680" y="192" width="250" height="42" rx="7" fill="#f8fafc" stroke="#b91c1c" stroke-width="1"/>
+<text x="692" y="210" font-size="12" fill="#1f2937" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">B 状态变更</text>
+<text x="692" y="225" font-size="11" fill="#b91c1c" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">上限 5 min ｜ 实测 P90 22~74 min</text>
+<text x="918" y="218" font-size="12" fill="#b91c1c" text-anchor="end" font-weight="bold" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">越限</text>
+<rect x="680" y="242" width="250" height="42" rx="7" fill="#f8fafc" stroke="#b91c1c" stroke-width="1"/>
+<text x="692" y="260" font-size="12" fill="#1f2937" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">C 对外通信</text>
+<text x="692" y="275" font-size="11" fill="#b91c1c" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">上限 5 min ｜ 实测 不准用快照</text>
+<text x="918" y="268" font-size="12" fill="#b91c1c" text-anchor="end" font-weight="bold" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">禁用</text>
+<text x="680" y="300" font-size="11" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">故障期间快照本身停止刷新，</text>
+<text x="680" y="316" font-size="11" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">越久越旧 —— 所以每条命令</text>
+<text x="680" y="332" font-size="11" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">必须打印数据年龄，而不是</text>
+<text x="680" y="348" font-size="11" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans SC,PingFang SC,sans-serif">假设「本地就是好的」。</text>
+</svg>

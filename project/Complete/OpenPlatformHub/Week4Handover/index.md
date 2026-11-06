@@ -81,7 +81,7 @@ shasum: WARNING: 1 computed checksum did NOT match
 | `node_modules` / `.venv` | 体积从 40 MB 涨到 400 MB，且平台相关 | 只放锁文件 |
 | 生产数据快照 | 合规风险 | 放生成脚本 + 种子，不放大表 |
 
-第一条最隐蔽：手册里写 `cd /Users/zhang/projects/oph` 看起来无害，接手方照着敲会得到 `No such file or directory`，然后开始怀疑整个包。
+第一条最隐蔽：手册里写 `cd /Users/<用户名>/projects/oph` 看起来无害，接手方照着敲会得到 `No such file or directory`，然后开始怀疑整个包。
 
 ## 五、五天交接清单
 

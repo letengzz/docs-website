@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310" role="img" aria-label="工时汇总与封账">
+<title>工时汇总与封账</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker></defs>
+<rect x="0" y="0" width="960" height="310" fill="#ffffff"/>
+<text x="28" y="34" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#0f172a" font-weight="700">从日结到出账：四段与一条回流</text>
+<text x="28" y="56" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569">出账的三个输入必须来自同一份日结快照，否则薪酬侧永远对不上</text>
+<rect x="26" y="88" width="196" height="96" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+<text x="40" y="114" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" font-weight="700" text-anchor="start">日结</text>
+<text x="40" y="138" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" font-weight="400" text-anchor="start">按人按日</text>
+<text x="40" y="160" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#0369a1" font-weight="600" text-anchor="start">day_close</text>
+<line x1="224" y1="136" x2="254" y2="136" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="258" y="88" width="196" height="96" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="272" y="114" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" font-weight="700" text-anchor="start">月结</text>
+<text x="272" y="138" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" font-weight="400" text-anchor="start">按人按月汇总</text>
+<text x="272" y="160" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#15803d" font-weight="600" text-anchor="start">month_sum</text>
+<line x1="456" y1="136" x2="486" y2="136" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="490" y="88" width="196" height="96" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="504" y="114" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" font-weight="700" text-anchor="start">封账</text>
+<text x="504" y="138" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" font-weight="400" text-anchor="start">锁住 + 记版本</text>
+<text x="504" y="160" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#b45309" font-weight="600" text-anchor="start">period_close</text>
+<line x1="688" y1="136" x2="718" y2="136" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="722" y="88" width="196" height="96" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="736" y="114" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" font-weight="700" text-anchor="start">出账</text>
+<text x="736" y="138" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" font-weight="400" text-anchor="start">工时 / 加班 / 假勤</text>
+<text x="736" y="160" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#6d28d9" font-weight="600" text-anchor="start">payroll_input</text>
+<path d="M 800 196 C 800 240, 340 240, 150 200" fill="none" stroke="#be123c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<text x="400" y="254" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#be123c" font-weight="600" text-anchor="start">补卡 / 更正 → 必须回流重算（否则日结与出账永久差 2,760 h）</text>
+<text x="28" y="284" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">三本账在出账口的对应：工时报「实出 + 认定加班」，加班费单独一行，假勤扣减单独一行——三者不可合并成一个「应发工时」。</text>
+</svg>

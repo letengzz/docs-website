@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 504" width="920" height="504" role="img" aria-label="设备八态状态机">
+<rect width="920" height="504" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<text x="24" y="34" font-size="16" fill="#1f2937" font-weight="700" text-anchor="start">八个状态：它不是「流程进度」，是「这一台现在归谁管」</text>
+<rect x="24" y="50" width="392" height="58" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="36" y="72" font-size="13" font-weight="600" fill="#1d4ed8">QUOTED · 已报价，等机器到</text>
+<text x="36" y="92" font-size="12" fill="#1f2937">下一态：INSPECTED / RETURNED</text>
+<line x1="220" y1="108" x2="220" y2="126" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="24" y="128" width="392" height="58" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="36" y="150" font-size="13" font-weight="600" fill="#1d4ed8">INSPECTED · 已质检，档位确定</text>
+<text x="36" y="170" font-size="12" fill="#1f2937">下一态：SETTLED / RETURNED</text>
+<line x1="220" y1="186" x2="220" y2="204" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="24" y="206" width="392" height="58" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.4"/>
+<text x="36" y="228" font-size="13" font-weight="600" fill="#b45309">SETTLED · 已付款，成本入账</text>
+<text x="36" y="248" font-size="12" fill="#1f2937">下一态：REFURB / LISTED</text>
+<line x1="220" y1="264" x2="220" y2="282" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="24" y="284" width="392" height="58" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.4"/>
+<text x="36" y="306" font-size="13" font-weight="600" fill="#6d28d9">REFURB · 在翻新工位</text>
+<text x="36" y="326" font-size="12" fill="#1f2937">下一态：LISTED / SCRAP</text>
+<line x1="220" y1="342" x2="220" y2="360" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="24" y="362" width="392" height="58" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.4"/>
+<text x="36" y="384" font-size="13" font-weight="600" fill="#0f766e">LISTED · 可售</text>
+<text x="36" y="404" font-size="12" fill="#1f2937">下一态：SOLD / OFF（下架回 REFURB）</text>
+<line x1="220" y1="420" x2="220" y2="438" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="24" y="440" width="392" height="58" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.4"/>
+<text x="36" y="462" font-size="13" font-weight="600" fill="#0f766e">SOLD · 已售，保修起算</text>
+<text x="36" y="482" font-size="12" fill="#1f2937">终态：二次回收需新建一行</text>
+<rect x="520" y="128" width="372" height="96" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="532" y="150" font-size="14" font-weight="600" fill="#b91c1c">RETURNED · 退回用户 / 拒收</text>
+<text x="532" y="170" font-size="12" fill="#1f2937">来自 QUOTED（用户放弃）或 INSPECTED（拒收 6.4%）</text>
+<text x="532" y="187" font-size="12" fill="#1f2937">终态：不可再流转，重新回收要新建行</text>
+<line x1="416" y1="157" x2="518" y2="168" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="520" y="312" width="372" height="96" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="532" y="334" font-size="14" font-weight="600" fill="#334155">SCRAP · 报废</text>
+<text x="532" y="354" font-size="12" fill="#1f2937">来自 REFURB（经济上不值得修）</text>
+<text x="532" y="371" font-size="12" fill="#1f2937">终态：残值另计，处置成本单独记</text>
+<line x1="416" y1="335" x2="518" y2="352" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="520" y="44" font-size="14" fill="#1f2937" font-weight="700" text-anchor="start">两条出口分支：RETURNED 与 SCRAP</text>
+<text x="520" y="68" font-size="12" fill="#6b7280" font-weight="400" text-anchor="start">它们不是「状态机的一部分」，是「这笔生意没做成」，</text>
+<text x="520" y="88" font-size="12" fill="#6b7280" font-weight="400" text-anchor="start">所以必须能从主链上分离出来单独统计，</text>
+<text x="520" y="108" font-size="12" fill="#6b7280" font-weight="400" text-anchor="start">否则「转化率」会被它们污染。</text>
+</svg>

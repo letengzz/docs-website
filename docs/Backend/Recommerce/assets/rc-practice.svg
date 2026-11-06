@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 444" width="920" height="444" role="img" aria-label="十张表与四个触发器">
+<rect width="920" height="444" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<text x="24" y="34" font-size="16" fill="#1f2937" font-weight="700" text-anchor="start">十张表：三张管「这一台」，四张管「这一次交易」，三张管「这一段历史」</text>
+<rect x="24" y="58" width="268" height="150" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="36" y="80" font-size="14" font-weight="600" fill="#1d4ed8">身份与基准（3）</text>
+<text x="36" y="100" font-size="12" fill="#1f2937">model  型号与基准价</text>
+<text x="36" y="117" font-size="12" fill="#1f2937">device 单台设备（SN 主键）</text>
+<text x="36" y="134" font-size="12" fill="#1f2937">inspection 质检结论</text>
+<rect x="316" y="58" width="288" height="150" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.4"/>
+<text x="328" y="80" font-size="14" font-weight="600" fill="#b45309">一次交易（4）</text>
+<text x="328" y="100" font-size="12" fill="#1f2937">quote + quote_deduction</text>
+<text x="328" y="117" font-size="12" fill="#1f2937">settlement 结算</text>
+<text x="328" y="134" font-size="12" fill="#1f2937">coupon 抵扣券</text>
+<rect x="628" y="58" width="268" height="150" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.4"/>
+<text x="640" y="80" font-size="14" font-weight="600" fill="#0f766e">一段历史（3）</text>
+<text x="640" y="100" font-size="12" fill="#1f2937">refurb_order 翻新工单</text>
+<text x="640" y="117" font-size="12" fill="#1f2937">listing 上架 / sale 再售</text>
+<text x="640" y="134" font-size="12" fill="#1f2937">wipe_log 擦除记录</text>
+<line x1="292" y1="133" x2="312" y2="133" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="302.0" y="127.0" font-size="11" fill="#6b7280" text-anchor="middle">1:N</text>
+<line x1="604" y1="133" x2="624" y2="133" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="614.0" y="127.0" font-size="11" fill="#6b7280" text-anchor="middle">1:N</text>
+<text x="24" y="240" font-size="14" fill="#1f2937" font-weight="700" text-anchor="start">四个触发器把「业务纪律」写成数据库能拦住的东西</text>
+<rect x="24" y="258" width="424" height="60" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.4"/>
+<text x="36" y="280" font-size="13" font-weight="600" fill="#6d28d9">trg_settle_ceiling</text>
+<text x="36" y="300" font-size="12" fill="#1f2937">结算 ≤ 有效报价  →  SETTLE_OVER_QUOTE</text>
+<rect x="472" y="258" width="424" height="60" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.4"/>
+<text x="484" y="280" font-size="13" font-weight="600" fill="#6d28d9">trg_list_lock</text>
+<text x="484" y="300" font-size="12" fill="#1f2937">带锁或未擦除不可上架  →  LIST_WITH_ACTIVATION_LOCK</text>
+<rect x="24" y="330" width="424" height="60" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.4"/>
+<text x="36" y="352" font-size="13" font-weight="600" fill="#6d28d9">trg_coupon_face</text>
+<text x="36" y="372" font-size="12" fill="#1f2937">券只能核销一次  →  COUPON_REUSE</text>
+<rect x="472" y="330" width="424" height="60" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.4"/>
+<text x="484" y="352" font-size="13" font-weight="600" fill="#6d28d9">trg_cost_monotonic</text>
+<text x="484" y="372" font-size="12" fill="#1f2937">成本只增不减  →  COST_DECREASE</text>
+<text x="24" y="420" font-size="12" fill="#6b7280" font-weight="400" text-anchor="start">实测：9 条正向断言 + 9 条负向断言，全部按预期，EXIT=0。负向断言的价值在于——它们证明约束真的在拦，而不只是写在那里。</text>
+</svg>

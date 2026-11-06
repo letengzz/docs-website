@@ -51,7 +51,7 @@
 | :--------------------------: | :-------------------------------------------: | :------: | :------: |
 | navigationBarBackgroundColor |                导航栏背景颜色                 | HexColor | \#000000 |
 |    navigationBarTextStyle    |   导航栏标题颜色，仅支持 `black` / `white`    |  string  |  white   |
-|    navigationBarTitleText    |              导航栏标题文字内容               |  string  |          |
+|    navigationBarTitleText    |              导航栏标题文字内容               |  string  |    —     |
 |       backgroundColor        | 下拉 loading 的样式，仅支持 `dark` / `light`  |  string  |   dark   |
 |    enablePullDownRefresh     |            是否开启全局的下拉刷新             | boolean  |  false   |
 |    onReachBottomDistance     | 页面上拉触底事件触发时距页面底部距离单位为 px |  number  |    50    |
@@ -92,11 +92,11 @@
 
 |      属性       |                            描述                            |   类型   | 默认值 |
 | :-------------: | :--------------------------------------------------------: | :------: | :----: |
-|      color      |          tab 上的文字默认颜色，仅支持十六进制颜色          | HexColor |        |
+|      color      |          tab 上的文字默认颜色，仅支持十六进制颜色          | HexColor |    —     |
 |  selectedColor  |        tab 上的文字选中时的颜色，仅支持十六进制颜色        | HexColor |        |
 | backgroundColor |              tab 的背景色，仅支持十六进制颜色              | HexColor |        |
 |   borderStyle   |       tabbar 上边框的颜色， 仅支持 `black` / `white`       |  string  | black  |
-|      list       | tab 的列表，详见 `list` 属性说明，最少 2 个、最多 5 个 tab |          |        |
+|      list       | tab 的列表，详见 `list` 属性说明，最少 2 个、最多 5 个 tab |  array   |   —    |
 |    position     |           tabBar 的位置，仅支持 `bottom` / `top`           |  string  | bottom |
 
 **List 配置项**：list 是一个数组，**只能配置最少 2 个、最多 5 个 tab**，tab 按数组的顺序排序，每个项都是一个对象。
@@ -167,7 +167,7 @@
 | :--------------------------: | :-------------------------------------------: | :------: | :------: |
 | navigationBarBackgroundColor |                导航栏背景颜色                 | HexColor | \#000000 |
 |    navigationBarTextStyle    |   导航栏标题颜色，仅支持 `black` / `white`    |  string  |  white   |
-|    navigationBarTitleText    |              导航栏标题文字内容               |  string  |          |
+|    navigationBarTitleText    |              导航栏标题文字内容               |  string  |    —     |
 |       backgroundColor        | 下拉 loading 的样式，仅支持 `dark` / `light`  |  string  |   dark   |
 |    enablePullDownRefresh     |            是否开启全局的下拉刷新             | boolean  |  false   |
 |    onReachBottomDistance     | 页面上拉触底事件触发时距页面底部距离单位为 px |  number  |    50    |

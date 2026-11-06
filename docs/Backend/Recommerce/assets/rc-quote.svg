@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 474" width="920" height="474" role="img" aria-label="报价的算术与分布">
+<rect width="920" height="474" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<text x="24" y="34" font-size="16" fill="#1f2937" font-weight="700" text-anchor="start">报价不是「查表」，是「基准 × 档位 − 四项扣减」的一次算术</text>
+<rect x="24" y="58" width="168" height="74" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+<text x="36" y="80" font-size="14" font-weight="600" fill="#334155">基准回收价</text>
+<text x="36" y="100" font-size="12" fill="#1f2937">model.base_price</text>
+<text x="36" y="117" font-size="12" fill="#1f2937">按 A 档、无扣减</text>
+<text x="200" y="100" font-size="20" fill="#6b7280" font-weight="700" text-anchor="start">×</text>
+<rect x="220" y="58" width="168" height="74" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="232" y="80" font-size="14" font-weight="600" fill="#1d4ed8">成色系数</text>
+<text x="232" y="100" font-size="12" fill="#1f2937">A 1.00 / B 0.88</text>
+<text x="232" y="117" font-size="12" fill="#1f2937">C 0.72 / D 0.50</text>
+<text x="396" y="100" font-size="20" fill="#6b7280" font-weight="700" text-anchor="start">−</text>
+<rect x="416" y="58" width="232" height="74" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.4"/>
+<text x="428" y="80" font-size="14" font-weight="600" fill="#b45309">四项扣减</text>
+<text x="428" y="100" font-size="12" fill="#1f2937">屏幕 0~700 · 电池 0~260</text>
+<text x="428" y="117" font-size="12" fill="#1f2937">功能 0~650 · 外观 0~52</text>
+<text x="656" y="100" font-size="20" fill="#6b7280" font-weight="700" text-anchor="start">=</text>
+<rect x="676" y="58" width="220" height="74" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.4"/>
+<text x="688" y="80" font-size="14" font-weight="600" fill="#0f766e">报价 quote.amount</text>
+<text x="688" y="100" font-size="12" fill="#1f2937">floor 到 10 元</text>
+<text x="688" y="117" font-size="12" fill="#1f2937">地板价 30 元（报废件）</text>
+<text x="24" y="168" font-size="14" fill="#1f2937" font-weight="700" text-anchor="start">同一型号内的报价分布（实测 6,000 台 / 12 型号）</text>
+<text x="24" y="204" font-size="12" fill="#6b7280" font-weight="400" text-anchor="start">M-A1</text>
+<rect x="423" y="190" width="34" height="18" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+<line x1="444" y1="187" x2="444" y2="211" stroke="#1d4ed8" stroke-width="2.4"/>
+<text x="680" y="204" font-size="12" fill="#1f2937" font-weight="400" text-anchor="start">P10 1580 → P90 2640</text>
+<text x="830" y="204" font-size="12" fill="#b45309" font-weight="600" text-anchor="start">1.67×</text>
+<text x="24" y="256" font-size="12" fill="#6b7280" font-weight="400" text-anchor="start">M-B1</text>
+<rect x="373" y="242" width="51" height="18" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+<line x1="408" y1="239" x2="408" y2="263" stroke="#1d4ed8" stroke-width="2.4"/>
+<text x="680" y="256" font-size="12" fill="#1f2937" font-weight="400" text-anchor="start">P10 739 → P90 1610</text>
+<text x="830" y="256" font-size="12" fill="#b45309" font-weight="600" text-anchor="start">2.18×</text>
+<text x="24" y="308" font-size="12" fill="#6b7280" font-weight="400" text-anchor="start">M-C1</text>
+<rect x="320" y="294" width="77" height="18" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+<line x1="377" y1="291" x2="377" y2="315" stroke="#1d4ed8" stroke-width="2.4"/>
+<text x="680" y="308" font-size="12" fill="#1f2937" font-weight="400" text-anchor="start">P10 330 → P90 1060</text>
+<text x="830" y="308" font-size="12" fill="#b45309" font-weight="600" text-anchor="start">3.21×</text>
+<text x="24" y="360" font-size="12" fill="#6b7280" font-weight="400" text-anchor="start">M-D2</text>
+<rect x="162" y="346" width="184" height="18" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+<line x1="314" y1="343" x2="314" y2="367" stroke="#1d4ed8" stroke-width="2.4"/>
+<text x="680" y="360" font-size="12" fill="#1f2937" font-weight="400" text-anchor="start">P10 30 → P90 490</text>
+<text x="830" y="360" font-size="12" fill="#b45309" font-weight="600" text-anchor="start">16.33×</text>
+<line x1="90" y1="392" x2="660" y2="392" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="90" y1="388" x2="90" y2="396" stroke="#cbd5e1"/>
+<text x="90" y="410" font-size="10" fill="#6b7280" font-weight="400" text-anchor="middle">10</text>
+<line x1="241" y1="388" x2="241" y2="396" stroke="#cbd5e1"/>
+<text x="241" y="410" font-size="10" fill="#6b7280" font-weight="400" text-anchor="middle">100</text>
+<line x1="393" y1="388" x2="393" y2="396" stroke="#cbd5e1"/>
+<text x="393" y="410" font-size="10" fill="#6b7280" font-weight="400" text-anchor="middle">1,000</text>
+<line x1="498" y1="388" x2="498" y2="396" stroke="#cbd5e1"/>
+<text x="498" y="410" font-size="10" fill="#6b7280" font-weight="400" text-anchor="middle">5,000</text>
+<text x="24" y="434" font-size="12" fill="#6b7280" font-weight="400" text-anchor="start">横轴为对数刻度（10 元 ~ 5,000 元）：高价机型的价差是「配置差」，低价机型是「能不能开机」。</text>
+<text x="24" y="456" font-size="12" fill="#6b7280" font-weight="400" text-anchor="start">报价有效期是最贵的参数：7 天锁价成本 81,478 元，30 天 419,382 元，而到店率只从 62% 涨到 74%。</text>
+</svg>

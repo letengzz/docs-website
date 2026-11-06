@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" role="img" aria-label="最小 GraphQL 服务：七步与三道闸">
+<rect x="0" y="0" width="920" height="400" fill="#f8fafc"/>
+<text x="28" y="34" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#0f172a">最小 GraphQL 服务：七步与三道闸</text>
+<text x="28" y="57" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#64748b">闸门必须在执行前生效，放在 Resolver 里等于已经付了代价</text>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6.2" refY="3" orient="auto"><path d="M0,0 L6.2,3 L0,6 z" fill="#64748b"/></marker></defs>
+<text x="28" y="90" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a">① 七步链路</text>
+<rect x="28" y="102" width="118" height="58" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="87.0" y="131.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e293b">SDL 契约</text>
+<line x1="146" y1="131" x2="158" y2="131" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="158" y="102" width="118" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="217.0" y="131.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e293b">绑定 Resolver</text>
+<line x1="276" y1="131" x2="288" y2="131" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="288" y="102" width="118" height="58" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="347.0" y="131.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e293b">DataLoader</text>
+<line x1="406" y1="131" x2="418" y2="131" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="418" y="102" width="118" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="477.0" y="131.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e293b">复杂度闸门</text>
+<line x1="536" y1="131" x2="548" y2="131" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="548" y="102" width="118" height="58" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="607.0" y="131.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e293b">鉴权</text>
+<line x1="666" y1="131" x2="678" y2="131" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="678" y="102" width="118" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="737.0" y="131.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e293b">分页</text>
+<line x1="796" y1="131" x2="808" y2="131" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="808" y="102" width="118" height="58" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="867.0" y="131.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e293b">错误转换</text>
+<text x="28" y="202" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a">② 三道闸的顺序</text>
+<rect x="28" y="214" width="190" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="123.0" y="237.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e293b">parse 解析</text>
+<text x="123.0" y="255.0" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569">语法错在此拦下</text>
+<line x1="218" y1="245" x2="238" y2="245" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="238" y="214" width="210" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="343.0" y="237.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e293b">静态分析</text>
+<text x="343.0" y="255.0" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569">深度 + 复杂度 + 分页</text>
+<line x1="448" y1="245" x2="468" y2="245" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="468" y="214" width="190" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="563.0" y="237.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e293b">execute 执行</text>
+<text x="563.0" y="255.0" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569">才开始调 Resolver</text>
+<text x="680" y="240" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a">顺序颠倒 = 代价已付</text>
+<text x="680" y="262" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569">再拒绝只是「更晚失败」</text>
+<text x="28" y="312" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a">③ 两个读数</text>
+<rect x="28" y="324" width="300" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="178.0" y="344.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e293b">列表 200 条</text>
+<text x="178.0" y="362.0" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569">201 次 → 2 次（100.5×）</text>
+<rect x="348" y="324" width="300" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="498.0" y="344.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1e293b">first:100 深度3</text>
+<text x="498.0" y="362.0" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569">600 万 vs 上限 1 万（600×）</text>
+<text x="668" y="344" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569">深度挡住「深」，</text>
+<text x="668" y="362" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569">复杂度挡住「宽」</text>
+</svg>

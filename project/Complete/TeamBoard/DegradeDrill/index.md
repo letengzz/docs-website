@@ -171,7 +171,7 @@ curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $B_TOKEN" "$U
 ```shell
 # ① 复现「连接成功但读超时」：pause 之后三层探测的读数
 docker pause <db-container> && \
-/Users/cuifendemac/.workbuddy/binaries/python/envs/default/bin/python3 - <<'PY'
+python3 - <<'PY'
 import socket, time
 def probe(port):
     t0 = time.time(); s = socket.socket(); s.settimeout(2)

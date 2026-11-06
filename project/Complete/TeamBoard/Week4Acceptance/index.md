@@ -183,7 +183,7 @@
 ## 九、如何验证
 
 ```shell
-cd /Users/cuifendemac/Projects/docs-website/project/Complete/TeamBoard
+cd /Users/<用户名>/Projects/docs-website/project/Complete/TeamBoard
 
 # 1) 章节数（W4-C 的前半段）—— 期望：29（28 章 + assets）
 ls -d */ | wc -l

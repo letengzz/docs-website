@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 430" width="780" height="430" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="780" height="430" fill="#FFFFFF"/>
+  <text x="390" y="28" text-anchor="middle" font-size="16" fill="#0F172A" font-weight="bold">Mutation 的四道闸门：从请求到「状态机走对、重放不坏事」</text>
+  <text x="390" y="50" text-anchor="middle" font-size="10.5" fill="#64748B">幂等键拦截重放；状态机拦截非法跳转；事务保证原子；Payload 决定返回形状</text>
+
+  <rect x="30" y="76" width="160" height="96" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="110" y="100" text-anchor="middle" font-size="11" fill="#0F172A" font-weight="bold">1. 校验与鉴权</text>
+  <text x="110" y="122" text-anchor="middle" font-size="9" fill="#334155">Schema 校验入参形状</text>
+  <text x="110" y="140" text-anchor="middle" font-size="9" fill="#334155">调用方身份与角色</text>
+  <text x="110" y="158" text-anchor="middle" font-size="9" fill="#B91C1C">失败 → 不进事务</text>
+
+  <rect x="230" y="76" width="160" height="96" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="310" y="100" text-anchor="middle" font-size="11" fill="#0F172A" font-weight="bold">2. 幂等闸门</text>
+  <text x="310" y="122" text-anchor="middle" font-size="9" fill="#334155">按 idempotencyKey 查重</text>
+  <text x="310" y="140" text-anchor="middle" font-size="9" fill="#334155">命中 → 返回首次结果</text>
+  <text x="310" y="158" text-anchor="middle" font-size="9" fill="#334155">键窗口写进契约</text>
+
+  <rect x="430" y="76" width="160" height="96" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="510" y="100" text-anchor="middle" font-size="11" fill="#0F172A" font-weight="bold">3. 状态机守卫</text>
+  <text x="510" y="122" text-anchor="middle" font-size="9" fill="#334155">校验当前状态允许转移</text>
+  <text x="510" y="140" text-anchor="middle" font-size="9" fill="#334155">PAY → SHIPPED ✕</text>
+  <text x="510" y="158" text-anchor="middle" font-size="9" fill="#B91C1C">非法跳转 → 拒绝</text>
+
+  <rect x="630" y="76" width="120" height="96" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="690" y="100" text-anchor="middle" font-size="11" fill="#0F172A" font-weight="bold">4. 本地事务</text>
+  <text x="690" y="122" text-anchor="middle" font-size="9" fill="#334155">只碰本地库</text>
+  <text x="690" y="140" text-anchor="middle" font-size="9" fill="#334155">远程校验已前置</text>
+  <text x="690" y="158" text-anchor="middle" font-size="9" fill="#334155">写审计字段</text>
+
+  <rect x="200" y="220" width="180" height="90" rx="8" fill="#F0FDF4" stroke="#166534" stroke-width="1.4"/>
+  <text x="290" y="248" text-anchor="middle" font-size="11" fill="#166534" font-weight="bold">成功 → Payload</text>
+  <text x="290" y="270" text-anchor="middle" font-size="9" fill="#334155">order: Order（结果）</text>
+  <text x="290" y="288" text-anchor="middle" font-size="9" fill="#334155">error: null</text>
+
+  <rect x="430" y="220" width="180" height="90" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.4"/>
+  <text x="520" y="248" text-anchor="middle" font-size="11" fill="#B91C1C" font-weight="bold">业务失败 → Payload</text>
+  <text x="520" y="270" text-anchor="middle" font-size="9" fill="#334155">order: null</text>
+  <text x="520" y="288" text-anchor="middle" font-size="9" fill="#334155">error: OutOfStock | RiskRejected</text>
+
+  <rect x="200" y="340" width="410" height="60" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="405" y="364" text-anchor="middle" font-size="9.5" fill="#B91C1C">系统故障（DB 宕机）→ 才抛进顶层 errors</text>
+  <text x="405" y="384" text-anchor="middle" font-size="9.5" fill="#64748B">业务失败永远不走顶层 errors：它是可预期的分支，不是异常</text>
+
+  <line x1="190" y1="124" x2="230" y2="124" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow3)"/>
+  <line x1="390" y1="124" x2="430" y2="124" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow3)"/>
+  <line x1="590" y1="124" x2="630" y2="124" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow3)"/>
+  <line x1="690" y1="172" x2="560" y2="220" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow3)"/>
+  <line x1="500" y1="172" x2="340" y2="220" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <text x="390" y="418" text-anchor="middle" font-size="10" fill="#334155">四道闸门顺序固定；实线 = 成功路径，虚线 = 业务失败路径（事务已回滚）</text>
+  <defs>
+    <marker id="arrow3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>

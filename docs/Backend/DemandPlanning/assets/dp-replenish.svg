@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 330" width="940" height="330" role="img" aria-label="补货策略的三个约束">
+<title>补货策略的三个约束</title>
+<rect x="0" y="0" width="940" height="330" fill="#ffffff"/>
+<text x="26" y="40" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#0f172a" font-weight="600" text-anchor="start">补货：一条锯齿、三个约束、两个坑</text>
+<rect x="26.0" y="62.0" width="211.5" height="190.0" rx="8" fill="#dcfce7" stroke="#bbf7d0" stroke-width="1.5"/>
+<text x="40.0" y="86.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a" font-weight="700" text-anchor="start">(s,S) 锯齿</text>
+<text x="40.0" y="110.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">低于 s 补到 S</text>
+<text x="40.0" y="127.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">S−s = 一个订货周期</text>
+<text x="40.0" y="144.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">周期越短越贴需求</text>
+<rect x="251.5" y="62.0" width="211.5" height="190.0" rx="8" fill="#fee2e2" stroke="#fecaca" stroke-width="1.5"/>
+<text x="265.5" y="86.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a" font-weight="700" text-anchor="start">在途是位置的一部分</text>
+<text x="265.5" y="110.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">位置 = 现货+在途−占用</text>
+<text x="265.5" y="127.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">只看现货 → 重复下单</text>
+<text x="265.5" y="144.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">本机多订 94.72%</text>
+<rect x="477.0" y="62.0" width="211.5" height="190.0" rx="8" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1.5"/>
+<text x="491.0" y="86.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a" font-weight="700" text-anchor="start">MOQ 与箱规</text>
+<text x="491.0" y="110.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">MOQ×3：库存 +2.3%</text>
+<text x="491.0" y="127.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">缺货 −3.8%</text>
+<text x="491.0" y="144.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">批量买的是「不缺货」</text>
+<rect x="702.5" y="62.0" width="211.5" height="190.0" rx="8" fill="#fef3c7" stroke="#fde68a" stroke-width="1.5"/>
+<text x="716.5" y="86.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a" font-weight="700" text-anchor="start">盘点周期 R</text>
+<text x="716.5" y="110.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">R=7 库存 1.37 倍</text>
+<text x="716.5" y="127.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">R=14 库存 1.80 倍</text>
+<text x="716.5" y="144.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">缺货反而下降</text>
+<text x="26" y="296" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b91c1c" font-weight="600" text-anchor="start">漏算在途是最贵的一行代码：31,716 次下单里 94.72% 的量是重复的</text>
+<text x="26" y="316" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">它不会报错，只会在季末变成一堆卖不掉的库存</text>
+</svg>

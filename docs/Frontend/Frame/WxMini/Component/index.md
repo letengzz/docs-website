@@ -43,7 +43,7 @@ view组件用于划分页面结构。**view 是小程序提供的组件，是容
 |                                       autoplay                                        |     是否自动切换     |      boolean (默认 false)       |
 |                                       interval                                        |   自动切换时间间隔   |       number (默认 5000)        |
 |                                       circular                                        |   是否采用衔接滑动   |      boolean (默认 false)       |
-| [其他属性...](https://developers.weixin.qq.com/miniprogram/dev/component/swiper.html) |                      |                                 |
+| [其他属性...](https://developers.weixin.qq.com/miniprogram/dev/component/swiper.html) | 不再逐一列出 | — |
 
 > pages/index/index.wxml
 >

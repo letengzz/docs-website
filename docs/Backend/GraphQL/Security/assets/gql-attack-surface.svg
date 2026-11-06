@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="780" height="420" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="780" height="420" fill="#FFFFFF"/>
+  <text x="390" y="28" text-anchor="middle" font-size="16" fill="#0F172A" font-weight="bold">一个端点，三层防线：谁在查、查什么、查多狠</text>
+  <text x="390" y="50" text-anchor="middle" font-size="10.5" fill="#64748B">端点层只证明身份；字段层判归属；资源层把「狠查」挡在校验期</text>
+
+  <rect x="30" y="76" width="200" height="130" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.4"/>
+  <text x="130" y="100" text-anchor="middle" font-size="11" fill="#B91C1C" font-weight="bold">攻击面（共享一个端点）</text>
+  <text x="130" y="122" text-anchor="middle" font-size="9" fill="#334155">无鉴权内省拖 Schema</text>
+  <text x="130" y="140" text-anchor="middle" font-size="9" fill="#334155">换 ID 遍历他人订单</text>
+  <text x="130" y="158" text-anchor="middle" font-size="9" fill="#334155">深度 / 别名爆炸查询</text>
+  <text x="130" y="176" text-anchor="middle" font-size="9" fill="#334155">重放写操作</text>
+  <text x="130" y="194" text-anchor="middle" font-size="9" fill="#334155">按 URL 限流失效</text>
+
+  <rect x="290" y="76" width="200" height="130" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="390" y="100" text-anchor="middle" font-size="11" fill="#0F172A" font-weight="bold">第一层：端点鉴权</text>
+  <text x="390" y="122" text-anchor="middle" font-size="9" fill="#334155">JWT / OAuth2 验调用方</text>
+  <text x="390" y="140" text-anchor="middle" font-size="9" fill="#334155">与 REST 同构，不因 GraphQL 改变</text>
+  <text x="390" y="158" text-anchor="middle" font-size="9" fill="#334155">限流加「操作名」维度</text>
+  <text x="390" y="180" text-anchor="middle" font-size="9" fill="#334155">证明「是谁」</text>
+
+  <rect x="550" y="76" width="200" height="130" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="650" y="100" text-anchor="middle" font-size="11" fill="#0F172A" font-weight="bold">第二层：字段级授权</text>
+  <text x="650" y="122" text-anchor="middle" font-size="9" fill="#334155">跨对象跳转逐层判归属</text>
+  <text x="650" y="140" text-anchor="middle" font-size="9" fill="#334155">指令 / Resolver / 类型级</text>
+  <text x="650" y="158" text-anchor="middle" font-size="9" fill="#334155">默认拒绝：未标注不暴露</text>
+  <text x="650" y="180" text-anchor="middle" font-size="9" fill="#334155">证明「这个字段能看」</text>
+
+  <rect x="160" y="250" width="460" height="110" rx="8" fill="#F0FDF4" stroke="#166534" stroke-width="1.4"/>
+  <text x="390" y="276" text-anchor="middle" font-size="11" fill="#166534" font-weight="bold">第三层：资源限制（校验期成本，拦在校验期）</text>
+  <text x="250" y="302" text-anchor="middle" font-size="9" fill="#334155">深度 ≤10</text>
+  <text x="390" y="302" text-anchor="middle" font-size="9" fill="#334155">复杂度计权 ≤1000</text>
+  <text x="530" y="302" text-anchor="middle" font-size="9" fill="#334155">别名计数上限</text>
+  <text x="390" y="324" text-anchor="middle" font-size="9" fill="#334155">执行超时预算 · 生产关内省 · 公网 APQ 持久化查询归零攻击面</text>
+  <text x="390" y="346" text-anchor="middle" font-size="9" fill="#64748B">五项全部校验期生效，不影响正常请求执行开销——上线前配齐</text>
+
+  <line x1="230" y1="141" x2="290" y2="141" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow5)"/>
+  <line x1="490" y1="141" x2="550" y2="141" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow5)"/>
+  <line x1="650" y1="206" x2="560" y2="250" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow5)"/>
+
+  <text x="390" y="396" text-anchor="middle" font-size="10" fill="#334155">三层顺序固定：身份 → 字段 → 资源；漏掉任何一层，其余两层不构成防线</text>
+  <defs>
+    <marker id="arrow5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 410" width="920" height="410" role="img" aria-label="数据擦除四道闸门">
+<rect width="920" height="410" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<text x="24" y="34" font-size="16" fill="#1f2937" font-weight="700" text-anchor="start">四道闸门，每一道单独都拦不住「带锁的机器上架」</text>
+<rect x="24" y="58" width="200" height="84" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.4"/>
+<text x="36" y="80" font-size="13" font-weight="600" fill="#b45309">闸门 1 报价时查锁</text>
+<text x="36" y="100" font-size="12" fill="#1f2937">命中 4.48% / 269 台</text>
+<line x1="224" y1="100" x2="244" y2="100" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="246" y="58" width="200" height="84" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.4"/>
+<text x="258" y="80" font-size="13" font-weight="600" fill="#b45309">闸门 2 结算时查锁</text>
+<text x="258" y="100" font-size="12" fill="#1f2937">带锁的报价合计 345,570 元</text>
+<line x1="446" y1="100" x2="466" y2="100" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="468" y="58" width="200" height="84" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="480" y="80" font-size="13" font-weight="600" fill="#b91c1c">闸门 3 擦除并留见证</text>
+<text x="480" y="100" font-size="12" fill="#1f2937">失败 5.63% / 338 台</text>
+<line x1="668" y1="100" x2="688" y2="100" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="690" y="58" width="200" height="84" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.4"/>
+<text x="702" y="80" font-size="13" font-weight="600" fill="#0f766e">闸门 4 上架前校验 wipe_ok</text>
+<text x="702" y="100" font-size="12" fill="#1f2937">触发器硬拦</text>
+<text x="24" y="176" font-size="14" fill="#1f2937" font-weight="700" text-anchor="start">擦除的三条证据链（缺一条，这台机器就不能上架）</text>
+<rect x="24" y="194" width="284" height="110" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+<text x="36" y="216" font-size="14" font-weight="600" fill="#334155">① 设备侧</text>
+<text x="36" y="236" font-size="12" fill="#1f2937">恢复出厂 + 解除激活锁</text>
+<text x="36" y="253" font-size="12" fill="#1f2937">lock_hit = 0 由谁改、何时改</text>
+<rect x="320" y="194" width="284" height="110" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="332" y="216" font-size="14" font-weight="600" fill="#1d4ed8">② 平台侧</text>
+<text x="332" y="236" font-size="12" fill="#1f2937">wipe_log.method / result</text>
+<text x="332" y="253" font-size="12" fill="#1f2937">witness 必须是人，不是「系统」</text>
+<rect x="616" y="194" width="280" height="110" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.4"/>
+<text x="628" y="216" font-size="14" font-weight="600" fill="#0f766e">③ 单据侧</text>
+<text x="628" y="236" font-size="12" fill="#1f2937">上架单引用 wipe_no</text>
+<text x="628" y="253" font-size="12" fill="#1f2937">没有 wipe_no 的上架单一律退单</text>
+<text x="24" y="336" font-size="13" fill="#1f2937" font-weight="600" text-anchor="start">渠道差异：上门 5.11% &gt; 以旧换新 4.71% &gt; 门店 4.37% &gt; 邮寄 3.71%</text>
+<text x="24" y="362" font-size="12" fill="#6b7280" font-weight="400" text-anchor="start">上门场景最差，因为「当面解绑」这一步没有第二个人复核；邮寄最低，因为快递前必须提交解绑截图。</text>
+<text x="24" y="388" font-size="12" fill="#6b7280" font-weight="400" text-anchor="start">合规边界：擦除证明保存期不短于保修期，且要能被第三方复核 —— 只写「已擦除」等于没写。</text>
+</svg>

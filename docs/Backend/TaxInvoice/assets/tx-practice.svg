@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-label="实战闭环与两种绿">
+<title>实战闭环与两种绿</title>
+<rect x="0" y="0" width="960" height="320" fill="#f8fafc"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker></defs>
+<text x="28.0" y="34.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#0f172a" text-anchor="start" font-weight="700">实战闭环：三个文件、八条查询、两种绿</text>
+<text x="28.0" y="56.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569" text-anchor="start" font-weight="400">所有查询恒为 0；负向用例必然失败；总额口径会被 1 分差骗过</text>
+<rect x="24.0" y="88.0" width="170.0" height="70.0" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+<text x="109.0" y="118.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="600">schema.sql</text>
+<text x="109.0" y="138.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" text-anchor="middle" font-weight="400">10 表 + 2 触发器</text>
+<text x="109.0" y="154.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" text-anchor="middle" font-weight="400">13 ms 建库</text>
+<rect x="24.0" y="176.0" width="170.0" height="70.0" rx="8" fill="#fef3c7" stroke="#fde68a" stroke-width="1.5"/>
+<text x="109.0" y="206.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="600">flow.sql</text>
+<text x="109.0" y="226.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" text-anchor="middle" font-weight="400">七步流水</text>
+<text x="109.0" y="242.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" text-anchor="middle" font-weight="400">4 张票 + 2 期</text>
+<rect x="24.0" y="264.0" width="170.0" height="44.0" rx="8" fill="#dcfce7" stroke="#bbf7d0" stroke-width="1.5"/>
+<text x="109.0" y="294.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="600"></text>
+<text x="109.0" y="314.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" text-anchor="middle" font-weight="400">verify.sql</text>
+<text x="109.0" y="330.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" text-anchor="middle" font-weight="400">八条查询</text>
+<line x1="194.0" y1="199.0" x2="234.0" y2="199.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="244.0" y="120.0" width="210.0" height="130.0" rx="8" fill="#dcfce7" stroke="#bbf7d0" stroke-width="1.5"/>
+<text x="349.0" y="150.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="600">验收</text>
+<text x="349.0" y="170.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle" font-weight="400">Q1~Q8 全 0 / 空</text>
+<text x="349.0" y="186.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle" font-weight="400">N1~N8 全部报错</text>
+<rect x="500.0" y="96.0" width="210.0" height="76.0" rx="8" fill="#fee2e2" stroke="#fecaca" stroke-width="1.5"/>
+<text x="605.0" y="126.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="600">Q6a 总额口径</text>
+<text x="605.0" y="146.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" text-anchor="middle" font-weight="400">注入 1 分差后 = 0</text>
+<text x="605.0" y="162.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" text-anchor="middle" font-weight="400">假绿</text>
+<rect x="500.0" y="190.0" width="210.0" height="76.0" rx="8" fill="#ccfbf1" stroke="#99f6e4" stroke-width="1.5"/>
+<text x="605.0" y="220.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="600">Q6b 三列口径</text>
+<text x="605.0" y="240.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" text-anchor="middle" font-weight="400">同一数据 = 1 行</text>
+<text x="605.0" y="256.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" text-anchor="middle" font-weight="400">真绿</text>
+<line x1="454.0" y1="170.0" x2="500.0" y2="134.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="454.0" y1="200.0" x2="500.0" y2="228.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="744.0" y="130.0" width="192.0" height="102.0" rx="8" fill="#f3e8ff" stroke="#e9d5ff" stroke-width="1.5"/>
+<text x="840.0" y="160.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#0f172a" text-anchor="middle" font-weight="600">结论</text>
+<text x="840.0" y="180.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle" font-weight="400">对账必须对三列</text>
+<text x="840.0" y="196.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="middle" font-weight="400">总额会骗你</text>
+<line x1="710.0" y1="172.0" x2="744.0" y2="172.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+</svg>

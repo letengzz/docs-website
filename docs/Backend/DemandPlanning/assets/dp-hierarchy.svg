@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 330" width="940" height="330" role="img" aria-label="层级预测的三种调和方式">
+<title>层级预测的三种调和方式</title>
+<rect x="0" y="0" width="940" height="330" fill="#ffffff"/>
+<text x="26" y="40" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#0f172a" font-weight="600" text-anchor="start">层级：自下而上算得准总量，自上而下分得准结构</text>
+<rect x="26.0" y="62.0" width="211.5" height="190.0" rx="8" fill="#dcfce7" stroke="#bbf7d0" stroke-width="1.5"/>
+<text x="40.0" y="86.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a" font-weight="700" text-anchor="start">自下而上 BU</text>
+<text x="40.0" y="110.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">逐条预测 → 相加</text>
+<text x="40.0" y="127.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">总量 WAPE 6.98%~10.16%</text>
+<text x="40.0" y="144.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">明细误差不会互相抵消</text>
+<rect x="251.5" y="62.0" width="211.5" height="190.0" rx="8" fill="#fee2e2" stroke="#fecaca" stroke-width="1.5"/>
+<text x="265.5" y="86.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a" font-weight="700" text-anchor="start">自上而下 TD</text>
+<text x="265.5" y="110.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">先预测总量 → 按占比拆</text>
+<text x="265.5" y="127.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">明细 WAPE 29.16%~100.63%</text>
+<text x="265.5" y="144.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">占比一漂，明细全错</text>
+<rect x="477.0" y="62.0" width="211.5" height="190.0" rx="8" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1.5"/>
+<text x="491.0" y="86.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a" font-weight="700" text-anchor="start">比例调和</text>
+<text x="491.0" y="110.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">先各算一层，再按方差</text>
+<text x="491.0" y="127.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">加权拉平上下层</text>
+<text x="491.0" y="144.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">总量守恒、明细略降</text>
+<rect x="702.5" y="62.0" width="211.5" height="190.0" rx="8" fill="#fef3c7" stroke="#fde68a" stroke-width="1.5"/>
+<text x="716.5" y="86.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a" font-weight="700" text-anchor="start">分摊闭合</text>
+<text x="716.5" y="110.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">占比取整会丢 0.001</text>
+<text x="716.5" y="127.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">最大余数法补回</text>
+<text x="716.5" y="144.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">否则总量永远差一行</text>
+<text x="26" y="296" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b91c1c" font-weight="600" text-anchor="start">本机 A 类：自下而上总量 9.18%，自上而下明细 29.16%——差 20 个点全在「占比」这一步</text>
+<text x="26" y="316" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">选哪种不取决于算法先进，取决于你考核的是总量还是单店</text>
+</svg>

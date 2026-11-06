@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-label="开票交付用票三条时间线">
+<title>开票交付用票三条时间线</title>
+<rect x="0" y="0" width="960" height="320" fill="#f8fafc"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker></defs>
+<text x="28.0" y="34.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#0f172a" text-anchor="start" font-weight="700">开票、交付、用票是三条时间线，不是一个状态</text>
+<text x="28.0" y="56.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569" text-anchor="start" font-weight="400">合并成一个 status 会同时丢掉「送到了没」「会不会抵」「谁负责」</text>
+<text x="28.0" y="114.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" text-anchor="start" font-weight="600">开票</text>
+<rect x="90" y="88" width="96" height="34" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.4"/>
+<text x="138.0" y="110.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0f172a" text-anchor="middle" font-weight="400">draft</text>
+<rect x="194" y="88" width="96" height="34" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.4"/>
+<text x="242.0" y="110.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0f172a" text-anchor="middle" font-weight="400">issued</text>
+<rect x="298" y="88" width="96" height="34" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.4"/>
+<text x="346.0" y="110.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0f172a" text-anchor="middle" font-weight="400">red_flushed</text>
+<text x="408.0" y="110.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="start" font-weight="400">发票号码已赋，不可变</text>
+<text x="28.0" y="190.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" text-anchor="start" font-weight="600">交付</text>
+<rect x="90" y="164" width="96" height="34" rx="6" fill="#fef3c7" stroke="#fde68a" stroke-width="1.4"/>
+<text x="138.0" y="186.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0f172a" text-anchor="middle" font-weight="400">pending</text>
+<rect x="194" y="164" width="96" height="34" rx="6" fill="#fef3c7" stroke="#fde68a" stroke-width="1.4"/>
+<text x="242.0" y="186.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0f172a" text-anchor="middle" font-weight="400">sent</text>
+<rect x="298" y="164" width="105" height="34" rx="6" fill="#fef3c7" stroke="#fde68a" stroke-width="1.4"/>
+<text x="350.4" y="186.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0f172a" text-anchor="middle" font-weight="400">acked / bounced</text>
+<text x="416.8" y="186.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="start" font-weight="400">有回执才算送到</text>
+<text x="28.0" y="266.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a" text-anchor="start" font-weight="600">用票</text>
+<rect x="90" y="240" width="96" height="34" rx="6" fill="#dcfce7" stroke="#bbf7d0" stroke-width="1.4"/>
+<text x="138.0" y="262.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0f172a" text-anchor="middle" font-weight="400">none</text>
+<rect x="194" y="240" width="159" height="34" rx="6" fill="#dcfce7" stroke="#bbf7d0" stroke-width="1.4"/>
+<text x="273.6" y="262.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0f172a" text-anchor="middle" font-weight="400">confirmed_for_deduction</text>
+<rect x="361.15000000000003" y="240" width="105" height="34" rx="6" fill="#dcfce7" stroke="#bbf7d0" stroke-width="1.4"/>
+<text x="413.5" y="262.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0f172a" text-anchor="middle" font-weight="400">not_deductible</text>
+<text x="479.9" y="262.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="start" font-weight="400">受票方在数字账户里声明</text>
+<text x="28.0" y="300.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#475569" text-anchor="start" font-weight="400">敞口 = 「已开」与「已确认」之间的时间差；这段时间里票是真的、抵扣是虚的</text>
+</svg>

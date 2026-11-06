@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" role="img" aria-label="退款协议签署与证据包">
+<rect x="0" y="0" width="920" height="400" fill="#f8fafc"/>
+<text x="28" y="34" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" fill="#0f172a">退款协议签署与证据包</text>
+<text x="28" y="56" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#64748b">签署是退款执行的数据库约束，不是流程约定</text>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#64748b"/></marker></defs>
+<rect x="20" y="92" width="160" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="100.0" y="120.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a">① 退款申请</text>
+<text x="100.0" y="138.0" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">额度条件更新</text>
+<line x1="180" y1="124" x2="198" y2="124" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="200" y="92" width="160" height="64" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
+<text x="280.0" y="120.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a">② 阈值判定</text>
+<text x="280.0" y="138.0" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">金额 / 责任 / 赠品</text>
+<line x1="360" y1="124" x2="378" y2="124" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="380" y="92" width="160" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="460.0" y="120.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a">③ 渲染协议</text>
+<text x="460.0" y="138.0" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">落 render_sha256</text>
+<line x1="540" y1="124" x2="558" y2="124" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="560" y="92" width="160" height="64" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+<text x="640.0" y="120.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a">④ 客户签署</text>
+<text x="640.0" y="138.0" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">一次性凭证 + 摘要比对</text>
+<line x1="720" y1="124" x2="738" y2="124" stroke="#64748b" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="740" y="92" width="160" height="64" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.2"/>
+<text x="820.0" y="120.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a">⑤ 执行退款</text>
+<text x="820.0" y="138.0" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">agreement_signed 守卫</text>
+<text x="28" y="196" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a">取证包四件物料（缺一件就无法独立复核）</text>
+<rect x="20" y="210" width="210" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="125.0" y="236.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a">协议原件</text>
+<text x="125.0" y="254.0" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">原始字节，不转换</text>
+<rect x="245" y="210" width="210" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="350.0" y="236.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a">签名层与时间戳</text>
+<text x="350.0" y="254.0" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">ByteRange / TSA token</text>
+<rect x="470" y="210" width="210" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="575.0" y="236.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a">证书链与吊销</text>
+<text x="575.0" y="254.0" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">中间 CA / CRL 快照</text>
+<rect x="695" y="210" width="205" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="797.5" y="236.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#0f172a">验签脚本</text>
+<text x="797.5" y="254.0" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">verify.sh + verify.log</text>
+<rect x="20" y="292" width="880" height="52" rx="8" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.2"/>
+<text x="460.0" y="315.0" text-anchor="middle" font-weight="700" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a">5,000 笔退款：触发协议的 27.7% 笔数覆盖 62.2% 金额</text>
+<text x="460.0" y="333.0" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">先退后签时 284 笔（5.7%）未签，敞口 1,391,153.70 元</text>
+<text x="28" y="376" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">N4 断言：require_agreement 且未签时，退款 SQL 必须 UPDATE 0；N7 断言：追加 200 字节后覆盖率必须小于 1.0</text>
+</svg>

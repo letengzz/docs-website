@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="780" height="420" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="780" height="420" fill="#FFFFFF"/>
+  <text x="390" y="30" text-anchor="middle" font-size="16" fill="#0F172A" font-weight="bold">GraphQL 专题地图：一条查询的完整旅程</text>
+  <text x="390" y="54" text-anchor="middle" font-size="10.5" fill="#64748B">客户端只认识 Schema；服务端把解析、校验、执行、鉴权拆成五段各自可测的层</text>
+
+  <rect x="30" y="80" width="150" height="90" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="105" y="110" text-anchor="middle" font-size="12" fill="#0F172A" font-weight="bold">客户端</text>
+  <text x="105" y="132" text-anchor="middle" font-size="9" fill="#334155">声明式查询</text>
+  <text x="105" y="150" text-anchor="middle" font-size="9" fill="#334155">缓存按字段归一化</text>
+
+  <rect x="240" y="80" width="150" height="90" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="315" y="110" text-anchor="middle" font-size="12" fill="#0F172A" font-weight="bold">解析 Parsing</text>
+  <text x="315" y="132" text-anchor="middle" font-size="9" fill="#334155">查询字符串 → AST</text>
+  <text x="315" y="150" text-anchor="middle" font-size="9" fill="#B91C1C">语法错误在这里报</text>
+
+  <rect x="450" y="80" width="150" height="90" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="525" y="110" text-anchor="middle" font-size="12" fill="#0F172A" font-weight="bold">校验 Validation</text>
+  <text x="525" y="132" text-anchor="middle" font-size="9" fill="#334155">对 Schema 校验字段</text>
+  <text x="525" y="150" text-anchor="middle" font-size="9" fill="#334155">深度/复杂度规则加在这里</text>
+
+  <rect x="660" y="80" width="90" height="90" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.4"/>
+  <text x="705" y="110" text-anchor="middle" font-size="12" fill="#B91C1C" font-weight="bold">执行</text>
+  <text x="705" y="132" text-anchor="middle" font-size="9" fill="#334155">Resolver</text>
+  <text x="705" y="150" text-anchor="middle" font-size="9" fill="#334155">字段级鉴权</text>
+
+  <rect x="120" y="230" width="200" height="100" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="220" y="258" text-anchor="middle" font-size="12" fill="#0F172A" font-weight="bold">Schema（SDL）</text>
+  <text x="220" y="280" text-anchor="middle" font-size="9" fill="#334155">类型系统的唯一事实源</text>
+  <text x="220" y="298" text-anchor="middle" font-size="9" fill="#334155">校验与执行都以它为准</text>
+  <text x="220" y="316" text-anchor="middle" font-size="9" fill="#334155">演进必须向后兼容</text>
+
+  <rect x="400" y="230" width="200" height="100" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="500" y="258" text-anchor="middle" font-size="12" fill="#0F172A" font-weight="bold">数据源</text>
+  <text x="500" y="280" text-anchor="middle" font-size="9" fill="#334155">DB / 下游 REST / 缓存</text>
+  <text x="500" y="298" text-anchor="middle" font-size="9" fill="#334155">DataLoader 批量与缓存</text>
+  <text x="500" y="316" text-anchor="middle" font-size="9" fill="#334155">SQL 优化归 DB 专题</text>
+
+  <rect x="640" y="230" width="110" height="100" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="695" y="258" text-anchor="middle" font-size="12" fill="#0F172A" font-weight="bold">横切面</text>
+  <text x="695" y="280" text-anchor="middle" font-size="9" fill="#334155">深度/复杂度限制</text>
+  <text x="695" y="298" text-anchor="middle" font-size="9" fill="#334155">持久化查询</text>
+  <text x="695" y="316" text-anchor="middle" font-size="9" fill="#334155">指标与追踪</text>
+
+  <line x1="180" y1="125" x2="240" y2="125" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="390" y1="125" x2="450" y2="125" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="600" y1="125" x2="660" y2="125" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="705" y1="170" x2="560" y2="230" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="450" y1="125" x2="280" y2="230" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="500" y1="230" x2="360" y2="170" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <text x="390" y="375" text-anchor="middle" font-size="10" fill="#334155">虚线：校验依赖 Schema；返回沿原路折返，每一层都能给出结构化错误与 partial data</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>

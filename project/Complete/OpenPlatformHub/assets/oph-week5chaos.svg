@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-label="熔断阈值与注入强度的分区">
+<rect x="0" y="0" width="960" height="430" fill="#f8fafc"/>
+<text x="24" y="34" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">熔断阈值 × 注入强度：默认阈值 50% 时，20% 的故障注入落在「不动作」区</text>
+<text x="24" y="56" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">横轴为注入强度（等于用户侧失败率）；绿区表示熔断器动作，灰区表示保持 CLOSED</text>
+<rect x="640" y="74" width="16" height="12" rx="2" fill="#e5e7eb"/>
+<text x="662" y="85" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="600" fill="#6b7280" text-anchor="start">保持 CLOSED（不动作）</text>
+<rect x="790" y="74" width="16" height="12" rx="2" fill="#dcfce7"/>
+<text x="812" y="85" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="start">OPEN（快速失败）</text>
+<text x="24" y="114" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">默认配置：阈值 50%</text>
+<rect x="100" y="126" width="390.0" height="34" rx="4" fill="#e5e7eb"/>
+<rect x="490.0" y="126" width="390.0" height="34" rx="4" fill="#dcfce7"/>
+<line x1="490.0" y1="118" x2="490.0" y2="168" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="496.0" y="118" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">阈值 50%</text>
+<circle cx="139.0" cy="143" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="1.6"/>
+<text x="139.0" y="184" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">5%</text>
+<text x="139.0" y="200" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="600" fill="#b91c1c" text-anchor="middle">不动作</text>
+<circle cx="256.0" cy="143" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="1.6"/>
+<text x="256.0" y="184" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">20%</text>
+<text x="256.0" y="200" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="600" fill="#b91c1c" text-anchor="middle">不动作</text>
+<circle cx="490.0" cy="143" r="7" fill="#15803d" stroke="#ffffff" stroke-width="1.6"/>
+<text x="490.0" y="184" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">50%</text>
+<text x="490.0" y="200" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="600" fill="#15803d" text-anchor="middle">动作</text>
+<circle cx="724.0" cy="143" r="7" fill="#15803d" stroke="#ffffff" stroke-width="1.6"/>
+<text x="724.0" y="184" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">80%</text>
+<text x="724.0" y="200" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="600" fill="#15803d" text-anchor="middle">动作</text>
+<text x="24" y="236" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#1f2937" text-anchor="start">校准后：阈值 20%</text>
+<rect x="100" y="248" width="156.0" height="34" rx="4" fill="#e5e7eb"/>
+<rect x="256.0" y="248" width="624.0" height="34" rx="4" fill="#dcfce7"/>
+<line x1="256.0" y1="240" x2="256.0" y2="290" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="262.0" y="240" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#b45309" text-anchor="start">阈值 20%</text>
+<circle cx="139.0" cy="265" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="1.6"/>
+<text x="139.0" y="306" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">5%</text>
+<text x="139.0" y="322" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="600" fill="#b91c1c" text-anchor="middle">不动作</text>
+<circle cx="256.0" cy="265" r="7" fill="#15803d" stroke="#ffffff" stroke-width="1.6"/>
+<text x="256.0" y="306" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">20%</text>
+<text x="256.0" y="322" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="600" fill="#15803d" text-anchor="middle">动作</text>
+<circle cx="490.0" cy="265" r="7" fill="#15803d" stroke="#ffffff" stroke-width="1.6"/>
+<text x="490.0" y="306" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">50%</text>
+<text x="490.0" y="322" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="600" fill="#15803d" text-anchor="middle">动作</text>
+<circle cx="724.0" cy="265" r="7" fill="#15803d" stroke="#ffffff" stroke-width="1.6"/>
+<text x="724.0" y="306" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">80%</text>
+<text x="724.0" y="322" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="600" fill="#15803d" text-anchor="middle">动作</text>
+<line x1="100" y1="330" x2="100" y2="336" stroke="#6b7280" stroke-width="1.2"/>
+<text x="100" y="352" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="400" fill="#94a3b8" text-anchor="middle">0%</text>
+<line x1="256.0" y1="330" x2="256.0" y2="336" stroke="#6b7280" stroke-width="1.2"/>
+<text x="256.0" y="352" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="400" fill="#94a3b8" text-anchor="middle">20%</text>
+<line x1="490.0" y1="330" x2="490.0" y2="336" stroke="#6b7280" stroke-width="1.2"/>
+<text x="490.0" y="352" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="400" fill="#94a3b8" text-anchor="middle">50%</text>
+<line x1="724.0" y1="330" x2="724.0" y2="336" stroke="#6b7280" stroke-width="1.2"/>
+<text x="724.0" y="352" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="400" fill="#94a3b8" text-anchor="middle">80%</text>
+<line x1="880.0" y1="330" x2="880.0" y2="336" stroke="#6b7280" stroke-width="1.2"/>
+<text x="880.0" y="352" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="10" font-weight="400" fill="#94a3b8" text-anchor="middle">100%</text>
+<line x1="100" y1="333" x2="880" y2="333" stroke="#6b7280" stroke-width="1.2"/>
+<rect x="40" y="366" width="280" height="50" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.3"/>
+<text x="54" y="388" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#0f766e" text-anchor="start">window = 50</text>
+<text x="54" y="406" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="9.5" font-weight="400" fill="#1f2937" text-anchor="start">健康期误熔断 0 次 / 10 万请求</text>
+<rect x="340" y="366" width="280" height="50" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+<text x="354" y="388" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#b45309" text-anchor="start">minimum_requests = 20</text>
+<text x="354" y="406" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="9.5" font-weight="400" fill="#1f2937" text-anchor="start">熔断前最多放行 20 个失败（500 rps 下 40 ms）</text>
+<rect x="640" y="366" width="280" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.3"/>
+<text x="654" y="388" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="start">half_open_probes = 3</text>
+<text x="654" y="406" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="9.5" font-weight="400" fill="#1f2937" text-anchor="start">残余 10% 时 41 s 确认，残余 30% 时 87 s</text>
+</svg>

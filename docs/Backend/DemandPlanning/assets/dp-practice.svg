@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" width="940" height="400" role="img" aria-label="实战项目的七张表">
+<title>实战项目的七张表</title>
+<rect x="0" y="0" width="940" height="400" fill="#ffffff"/>
+<text x="26" y="40" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#0f172a" font-weight="600" text-anchor="start">实战：七张表与五条自检</text>
+<rect x="26.0" y="62.0" width="286.6666666666667" height="122.0" rx="8" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="40.0" y="86.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a" font-weight="700" text-anchor="start">sku / location</text>
+<text x="40.0" y="110.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">主数据与提前期</text>
+<text x="40.0" y="127.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">MOQ、箱规、ABC</text>
+<rect x="326.6666666666667" y="62.0" width="286.6666666666667" height="122.0" rx="8" fill="#fef3c7" stroke="#fde68a" stroke-width="1.5"/>
+<text x="340.6666666666667" y="86.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a" font-weight="700" text-anchor="start">demand_obs</text>
+<text x="340.6666666666667" y="110.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">观测层：需求/出库/缺货</text>
+<text x="340.6666666666667" y="127.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">主键 (sku,loc,date)</text>
+<rect x="627.3333333333334" y="62.0" width="286.6666666666667" height="122.0" rx="8" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1.5"/>
+<text x="641.3333333333334" y="86.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a" font-weight="700" text-anchor="start">forecast_run / line</text>
+<text x="641.3333333333334" y="110.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">批次 + 行</text>
+<text x="641.3333333333334" y="127.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">覆盖与视野校验</text>
+<rect x="26.0" y="200.0" width="286.6666666666667" height="122.0" rx="8" fill="#dcfce7" stroke="#bbf7d0" stroke-width="1.5"/>
+<text x="40.0" y="224.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a" font-weight="700" text-anchor="start">inventory_position</text>
+<text x="40.0" y="248.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">现货/在途/占用</text>
+<text x="40.0" y="265.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">available 视图</text>
+<rect x="326.6666666666667" y="200.0" width="286.6666666666667" height="122.0" rx="8" fill="#fae8ff" stroke="#f5d0fe" stroke-width="1.5"/>
+<text x="340.6666666666667" y="224.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a" font-weight="700" text-anchor="start">replenishment_order</text>
+<text x="340.6666666666667" y="248.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">部分唯一索引</text>
+<text x="340.6666666666667" y="265.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">一张在途单</text>
+<rect x="627.3333333333334" y="200.0" width="286.6666666666667" height="122.0" rx="8" fill="#fee2e2" stroke="#fecaca" stroke-width="1.5"/>
+<text x="641.3333333333334" y="224.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a" font-weight="700" text-anchor="start">plan_exception</text>
+<text x="641.3333333333334" y="248.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">低于安全库存</text>
+<text x="641.3333333333334" y="265.0" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#475569" font-weight="400" text-anchor="start">预测跳变、负位置</text>
+<text x="26" y="366" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b91c1c" font-weight="600" text-anchor="start">C1~C5 全 0、N1~N4 4/4、EXIT=0：自检不是「跑通」，是「跑不对会红」</text>
+<text x="26" y="386" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">四张表能跑，七张表能对账——差别在「在途」和「例外」这两张</text>
+</svg>

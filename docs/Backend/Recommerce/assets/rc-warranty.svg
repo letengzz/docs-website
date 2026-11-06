@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 442" width="920" height="442" role="img" aria-label="保修时钟">
+<rect width="920" height="442" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<text x="24" y="34" font-size="16" fill="#1f2937" font-weight="700" text-anchor="start">保修时钟的起点不是售出日，而是「这台机器开始被算钱的那天」</text>
+<line x1="60" y1="120" x2="860" y2="120" stroke="#cbd5e1" stroke-width="2"/>
+<circle cx="60" cy="120" r="5" fill="#334155"/>
+<line x1="60" y1="126" x2="60" y2="146" stroke="#334155" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="60" y="166" font-size="12" fill="#334155" font-weight="600" text-anchor="middle">回收</text>
+<text x="60" y="184" font-size="11" fill="#6b7280" font-weight="400" text-anchor="middle">T0</text>
+<circle cx="200" cy="120" r="5" fill="#b45309"/>
+<line x1="200" y1="126" x2="200" y2="146" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="200" y="166" font-size="12" fill="#b45309" font-weight="600" text-anchor="middle">结算</text>
+<text x="200" y="184" font-size="11" fill="#6b7280" font-weight="400" text-anchor="middle">T+0</text>
+<circle cx="330" cy="120" r="5" fill="#1d4ed8"/>
+<line x1="330" y1="126" x2="330" y2="146" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="330" y="166" font-size="12" fill="#1d4ed8" font-weight="600" text-anchor="middle">上架</text>
+<text x="330" y="184" font-size="11" fill="#6b7280" font-weight="400" text-anchor="middle">T+11</text>
+<circle cx="470" cy="120" r="5" fill="#0f766e"/>
+<line x1="470" y1="126" x2="470" y2="146" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="470" y="166" font-size="12" fill="#0f766e" font-weight="600" text-anchor="middle">售出</text>
+<text x="470" y="184" font-size="11" fill="#6b7280" font-weight="400" text-anchor="middle">保修起算</text>
+<circle cx="700" cy="120" r="5" fill="#0f766e"/>
+<line x1="700" y1="126" x2="700" y2="146" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="700" y="166" font-size="12" fill="#0f766e" font-weight="600" text-anchor="middle">保修到期</text>
+<text x="700" y="184" font-size="11" fill="#6b7280" font-weight="400" text-anchor="middle">T+90</text>
+<circle cx="860" cy="120" r="5" fill="#6d28d9"/>
+<line x1="860" y1="126" x2="860" y2="146" stroke="#6d28d9" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="860" y="166" font-size="12" fill="#6d28d9" font-weight="600" text-anchor="middle">二次回收</text>
+<text x="860" y="184" font-size="11" fill="#6b7280" font-weight="400" text-anchor="middle">残值</text>
+<rect x="330" y="92" width="530" height="20" rx="4" fill="#ecfdf5" stroke="#0f766e" opacity="0.55"/>
+<text x="340" y="106" font-size="11" fill="#0f766e" font-weight="400" text-anchor="start">库存期（11 天中位 / 24 天 P90）：这段时间的降价与损耗没有任何人承担</text>
+<rect x="24" y="216" width="284" height="94" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.4"/>
+<text x="36" y="238" font-size="14" font-weight="600" fill="#b45309">返修率按成色递增</text>
+<text x="36" y="258" font-size="12" fill="#1f2937">A 2.1% / B 3.4%</text>
+<text x="36" y="275" font-size="12" fill="#1f2937">C 5.8% / D 9.7%</text>
+<rect x="320" y="216" width="284" height="94" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.4"/>
+<text x="332" y="238" font-size="14" font-weight="600" fill="#0f766e">加权返修率 4.05%</text>
+<text x="332" y="258" font-size="12" fill="#1f2937">4,334 台 × 180 元 = 43,772</text>
+<text x="332" y="275" font-size="12" fill="#1f2937">占上架价 0.38%</text>
+<rect x="616" y="216" width="280" height="94" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.4"/>
+<text x="628" y="238" font-size="14" font-weight="600" fill="#6d28d9">二次回收</text>
+<text x="628" y="258" font-size="12" fill="#1f2937">同一 SN 第二次进入链</text>
+<text x="628" y="275" font-size="12" fill="#1f2937">必须能查到上一次的保修记录</text>
+<text x="24" y="344" font-size="14" fill="#1f2937" font-weight="700" text-anchor="start">三个必须在合同里写死的口径</text>
+<text x="24" y="372" font-size="12" fill="#1f2937" font-weight="400" text-anchor="start">① 保修 90 天从「售出」起算，不是从「回收」—— 否则库存期吃掉 1/8 的保修预算</text>
+<text x="24" y="396" font-size="12" fill="#1f2937" font-weight="400" text-anchor="start">② 「换机」不重置保修：新机的保修到期日沿用旧机，否则可以无限续保</text>
+<text x="24" y="420" font-size="12" fill="#1f2937" font-weight="400" text-anchor="start">③ 二次回收时，上一次的返修记录必须可查：它是定价依据，也是「这台机器修过什么」的唯一证据</text>
+</svg>

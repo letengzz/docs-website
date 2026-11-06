@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" width="960" height="350" role="img" aria-label="排班矩阵与合规约束">
+<title>排班矩阵与合规约束</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker></defs>
+<rect x="0" y="0" width="960" height="350" fill="#ffffff"/>
+<text x="28" y="34" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#0f172a" font-weight="700">排班矩阵与三条合规线</text>
+<text x="28" y="56" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569">排班不是「填格子」：每填一格都在同时消耗三条约束的余量</text>
+<text x="187.0" y="80" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b" font-weight="600" text-anchor="middle">周一</text>
+<text x="261.0" y="80" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b" font-weight="600" text-anchor="middle">周二</text>
+<text x="335.0" y="80" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b" font-weight="600" text-anchor="middle">周三</text>
+<text x="409.0" y="80" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b" font-weight="600" text-anchor="middle">周四</text>
+<text x="483.0" y="80" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b" font-weight="600" text-anchor="middle">周五</text>
+<text x="557.0" y="80" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b" font-weight="600" text-anchor="middle">周六</text>
+<text x="631.0" y="80" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748b" font-weight="600" text-anchor="middle">周日</text>
+<text x="138" y="113" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0f172a" font-weight="700" text-anchor="end">G</text>
+<rect x="150" y="88" width="72" height="38" fill="#f1f5f9" stroke="#475569" stroke-width="0.8"/>
+<text x="186.0" y="113" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">210</text>
+<rect x="224" y="88" width="72" height="38" fill="#f1f5f9" stroke="#475569" stroke-width="0.8"/>
+<text x="260.0" y="113" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">208</text>
+<rect x="298" y="88" width="72" height="38" fill="#f1f5f9" stroke="#475569" stroke-width="0.8"/>
+<text x="334.0" y="113" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">212</text>
+<rect x="372" y="88" width="72" height="38" fill="#f1f5f9" stroke="#475569" stroke-width="0.8"/>
+<text x="408.0" y="113" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">205</text>
+<rect x="446" y="88" width="72" height="38" fill="#f1f5f9" stroke="#475569" stroke-width="0.8"/>
+<text x="482.0" y="113" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">209</text>
+<rect x="520" y="88" width="72" height="38" fill="#f1f5f9" stroke="#475569" stroke-width="0.8"/>
+<text x="556.0" y="113" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">96</text>
+<rect x="594" y="88" width="72" height="38" fill="#f1f5f9" stroke="#475569" stroke-width="0.8"/>
+<text x="630.0" y="113" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569" font-weight="600" text-anchor="middle">74</text>
+<text x="138" y="153" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0f172a" font-weight="700" text-anchor="end">D</text>
+<rect x="150" y="128" width="72" height="38" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.8"/>
+<text x="186.0" y="153" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0369a1" font-weight="600" text-anchor="middle">42</text>
+<rect x="224" y="128" width="72" height="38" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.8"/>
+<text x="260.0" y="153" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0369a1" font-weight="600" text-anchor="middle">41</text>
+<rect x="298" y="128" width="72" height="38" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.8"/>
+<text x="334.0" y="153" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0369a1" font-weight="600" text-anchor="middle">40</text>
+<rect x="372" y="128" width="72" height="38" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.8"/>
+<text x="408.0" y="153" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0369a1" font-weight="600" text-anchor="middle">43</text>
+<rect x="446" y="128" width="72" height="38" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.8"/>
+<text x="482.0" y="153" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0369a1" font-weight="600" text-anchor="middle">41</text>
+<rect x="520" y="128" width="72" height="38" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.8"/>
+<text x="556.0" y="153" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0369a1" font-weight="600" text-anchor="middle">22</text>
+<rect x="594" y="128" width="72" height="38" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.8"/>
+<text x="630.0" y="153" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0369a1" font-weight="600" text-anchor="middle">18</text>
+<text x="138" y="193" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0f172a" font-weight="700" text-anchor="end">M</text>
+<rect x="150" y="168" width="72" height="38" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.8"/>
+<text x="186.0" y="193" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0369a1" font-weight="600" text-anchor="middle">40</text>
+<rect x="224" y="168" width="72" height="38" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.8"/>
+<text x="260.0" y="193" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0369a1" font-weight="600" text-anchor="middle">39</text>
+<rect x="298" y="168" width="72" height="38" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.8"/>
+<text x="334.0" y="193" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0369a1" font-weight="600" text-anchor="middle">41</text>
+<rect x="372" y="168" width="72" height="38" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.8"/>
+<text x="408.0" y="193" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0369a1" font-weight="600" text-anchor="middle">40</text>
+<rect x="446" y="168" width="72" height="38" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.8"/>
+<text x="482.0" y="193" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0369a1" font-weight="600" text-anchor="middle">42</text>
+<rect x="520" y="168" width="72" height="38" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.8"/>
+<text x="556.0" y="193" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0369a1" font-weight="600" text-anchor="middle">24</text>
+<rect x="594" y="168" width="72" height="38" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.8"/>
+<text x="630.0" y="193" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0369a1" font-weight="600" text-anchor="middle">20</text>
+<text x="138" y="233" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0f172a" font-weight="700" text-anchor="end">N</text>
+<rect x="150" y="208" width="72" height="38" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="186.0" y="233" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b45309" font-weight="600" text-anchor="middle">40</text>
+<rect x="224" y="208" width="72" height="38" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="260.0" y="233" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b45309" font-weight="600" text-anchor="middle">41</text>
+<rect x="298" y="208" width="72" height="38" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="334.0" y="233" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b45309" font-weight="600" text-anchor="middle">40</text>
+<rect x="372" y="208" width="72" height="38" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="408.0" y="233" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b45309" font-weight="600" text-anchor="middle">39</text>
+<rect x="446" y="208" width="72" height="38" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="482.0" y="233" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b45309" font-weight="600" text-anchor="middle">41</text>
+<rect x="520" y="208" width="72" height="38" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="556.0" y="233" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b45309" font-weight="600" text-anchor="middle">22</text>
+<rect x="594" y="208" width="72" height="38" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>
+<text x="630.0" y="233" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#b45309" font-weight="600" text-anchor="middle">19</text>
+<rect x="372" y="88" width="72" height="38" fill="none" stroke="#be123c" stroke-width="2.4"/>
+<text x="450" y="104" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#be123c" font-weight="600" text-anchor="start">周四夜班 39 人 → 周五早班 43 人</text>
+<text x="28" y="272" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="start">① 班间隔 ≥ 11 h</text>
+<text x="150" y="272" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" font-weight="400" text-anchor="start">25 人次违约（0.15%），全部是「中班 24:00 收班 → 顶早班 07:00」的 7 小时</text>
+<text x="28" y="292" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="start">② 周工时 ≤ 44 h</text>
+<text x="150" y="292" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" font-weight="400" text-anchor="start">648 / 3,805 人次超限（17.0%），最高 56.0 h；法定月加班上限 36 h 也要另算</text>
+<text x="28" y="312" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="start">③ 连续工作 ≤ 6 天</text>
+<text x="150" y="312" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569" font-weight="400" text-anchor="start">轮班岗 2早2中2夜2休 的设计就是 6 连；连续 ≥7 天 21 人次，最长 14 天</text>
+</svg>

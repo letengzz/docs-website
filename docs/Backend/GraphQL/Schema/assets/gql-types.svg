@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="780" height="400" fill="#FFFFFF"/>
+  <text x="390" y="28" text-anchor="middle" font-size="16" fill="#0F172A" font-weight="bold">类型系统：从标量到联合，「!」的读法从右向左</text>
+  <text x="390" y="50" text-anchor="middle" font-size="10.5" fill="#64748B">左侧类型侧（返回），右侧输入侧（参数），中间靠枚举与标量共享词汇</text>
+
+  <text x="200" y="82" text-anchor="middle" font-size="12.5" fill="#0F172A" font-weight="bold">输出侧 type</text>
+  <rect x="40" y="96" width="320" height="120" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="200" y="120" text-anchor="middle" font-size="10.5" fill="#0F172A" font-weight="bold">type Order { buyer: Buyer!  items: [Item!]! }</text>
+  <text x="200" y="144" text-anchor="middle" font-size="9.5" fill="#334155">buyer: Buyer! —— 字段非空：解析失败整段报错</text>
+  <text x="200" y="164" text-anchor="middle" font-size="9.5" fill="#334155">[Item!]! —— 非空列表，元素也非空</text>
+  <text x="200" y="184" text-anchor="middle" font-size="9.5" fill="#B91C1C">读法从右向左：先看列表、再看元素、再看外层</text>
+  <text x="200" y="204" text-anchor="middle" font-size="9.5" fill="#334155">接口 interface / 联合 union 用于多态返回</text>
+
+  <text x="590" y="82" text-anchor="middle" font-size="12.5" fill="#0F172A" font-weight="bold">输入侧 input</text>
+  <rect x="430" y="96" width="320" height="120" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="590" y="120" text-anchor="middle" font-size="10.5" fill="#0F172A" font-weight="bold">input CreateOrderInput { skuId: ID! qty: Int! }</text>
+  <text x="590" y="144" text-anchor="middle" font-size="9.5" fill="#334155">只能出现在参数位置，不能作为返回类型</text>
+  <text x="590" y="164" text-anchor="middle" font-size="9.5" fill="#334155">字段不能嵌套 input 对象（一层平铺）</text>
+  <text x="590" y="184" text-anchor="middle" font-size="9.5" fill="#334155">可选字段省略 = 使用服务端默认</text>
+  <text x="590" y="204" text-anchor="middle" font-size="9.5" fill="#B91C1C">type 与 input 不可同名复用（规范硬约束）</text>
+
+  <rect x="40" y="240" width="710" height="120" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="395" y="264" text-anchor="middle" font-size="11" fill="#0F172A" font-weight="bold">演进红绿灯</text>
+  <text x="150" y="292" text-anchor="middle" font-size="9.5" fill="#334155">🟢 加字段 / 加类型 / 加枚举值</text>
+  <text x="395" y="292" text-anchor="middle" font-size="9.5" fill="#B91C1C">🔴 删字段 / 字段非空化 / 改参数语义</text>
+  <text x="640" y="292" text-anchor="middle" font-size="9.5" fill="#B91C1C">🔴 删枚举值 = 删字段</text>
+  <text x="270" y="318" text-anchor="middle" font-size="9.5" fill="#334155">存量改动：加新字段 + 旧字段 @deprecated + 监控引用清零后才删</text>
+  <text x="270" y="340" text-anchor="middle" font-size="9.5" fill="#64748B">破坏性变更检测接 CI（schema diff），人工只评审新增</text>
+
+  <text x="395" y="384" text-anchor="middle" font-size="10" fill="#334155">Schema 是唯一事实源：校验、文档、客户端类型全部从它推导</text>
+</svg>

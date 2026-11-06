@@ -129,7 +129,7 @@ curl -s "http://127.0.0.1:8848/nacos/v3/admin/cs/config?dataId=order.yaml&groupN
 | `group` | **`groupName`** | 必填 |
 | `tenant`（可空 = public） | **`namespaceId`**（必填，`public` 要显式写） | 少了它报"参数缺失" |
 | 返回裸文本 `content` | 返回 JSON，内容在 `data.content` | 脚本要改 `jq .data.content` |
-| 无鉴权 / 可选 | 必须 `accessToken` | |
+| 无鉴权 / 可选 | 必须 `accessToken` | 3.x 默认开启鉴权，关掉要改 `nacos.core.auth.enabled` |
 
 `namespaceId` 变成**必填**其实是好事：2.x 里忘记传 `tenant` 会静默落到 `public`，3.x 直接报错——把"改到错环境"变成了"发布失败"。
 

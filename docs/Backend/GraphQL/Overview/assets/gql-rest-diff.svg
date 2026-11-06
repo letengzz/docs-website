@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="780" height="400" fill="#FFFFFF"/>
+  <text x="390" y="30" text-anchor="middle" font-size="16" fill="#0F172A" font-weight="bold">REST 与 GraphQL：响应形状的决定权在哪一侧</text>
+  <text x="390" y="54" text-anchor="middle" font-size="10.5" fill="#64748B">左侧服务端定形状（三次往返），右侧客户端定形状（一次往返 + 服务端多一道防护）</text>
+
+  <text x="200" y="90" text-anchor="middle" font-size="13" fill="#0F172A" font-weight="bold">REST：资源形状固定</text>
+  <rect x="40" y="110" width="110" height="46" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="95" y="138" text-anchor="middle" font-size="10" fill="#334155">GET /orders/42</text>
+  <rect x="40" y="170" width="110" height="46" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="95" y="198" text-anchor="middle" font-size="10" fill="#334155">GET /users/7</text>
+  <rect x="40" y="230" width="110" height="46" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+  <text x="95" y="258" text-anchor="middle" font-size="10" fill="#334155">GET /shipments/9</text>
+  <rect x="200" y="110" width="180" height="166" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="290" y="136" text-anchor="middle" font-size="10.5" fill="#334155">返回完整资源</text>
+  <text x="290" y="158" text-anchor="middle" font-size="9" fill="#64748B">列表接口字段由服务端定</text>
+  <text x="290" y="178" text-anchor="middle" font-size="9" fill="#64748B">关联数据再发请求</text>
+  <text x="290" y="198" text-anchor="middle" font-size="9" fill="#64748B">三次往返、三次缓存键</text>
+  <text x="290" y="218" text-anchor="middle" font-size="9" fill="#64748B">版本演进靠 /v2/</text>
+  <text x="290" y="246" text-anchor="middle" font-size="9" fill="#B91C1C">多端字段差异 → 接口膨胀</text>
+
+  <line x1="150" y1="133" x2="200" y2="150" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow2)"/>
+  <line x1="150" y1="193" x2="200" y2="180" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow2)"/>
+  <line x1="150" y1="253" x2="200" y2="230" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow2)"/>
+
+  <text x="590" y="90" text-anchor="middle" font-size="13" fill="#0F172A" font-weight="bold">GraphQL：查询即形状</text>
+  <rect x="400" y="110" width="180" height="130" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="490" y="132" text-anchor="middle" font-size="10.5" fill="#334155" font-weight="bold">一次查询</text>
+  <text x="490" y="152" text-anchor="middle" font-size="9" fill="#334155">order(id:42) { no buyer{ name } }</text>
+  <text x="490" y="170" text-anchor="middle" font-size="9" fill="#334155">shipment { status }</text>
+  <text x="490" y="188" text-anchor="middle" font-size="9" fill="#64748B">要什么字段写什么字段</text>
+  <text x="490" y="206" text-anchor="middle" font-size="9" fill="#64748B">响应形状与查询逐字段一致</text>
+  <text x="490" y="224" text-anchor="middle" font-size="9" fill="#B91C1C">代价：执行与防护在服务端</text>
+  <rect x="620" y="110" width="130" height="130" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.4"/>
+  <text x="685" y="136" text-anchor="middle" font-size="10.5" fill="#B91C1C" font-weight="bold">服务端新增责任</text>
+  <text x="685" y="158" text-anchor="middle" font-size="9" fill="#334155">深度 / 复杂度限制</text>
+  <text x="685" y="176" text-anchor="middle" font-size="9" fill="#334155">N+1 批量取数</text>
+  <text x="685" y="194" text-anchor="middle" font-size="9" fill="#334155">字段级鉴权</text>
+  <text x="685" y="212" text-anchor="middle" font-size="9" fill="#334155">持久化查询</text>
+  <line x1="580" y1="175" x2="620" y2="175" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow2)"/>
+
+  <text x="390" y="300" text-anchor="middle" font-size="10" fill="#334155">决定权移动 = 客户端省往返 = 服务端把「防滥用」从约定升级成系统能力</text>
+  <text x="390" y="330" text-anchor="middle" font-size="10" fill="#334155">多端聚合收益大的场景选右侧；强缓存与二进制流场景保留左侧</text>
+  <defs>
+    <marker id="arrow2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>

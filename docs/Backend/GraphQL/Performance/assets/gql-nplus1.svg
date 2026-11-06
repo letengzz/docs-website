@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 430" width="780" height="430" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="780" height="430" fill="#FFFFFF"/>
+  <text x="390" y="28" text-anchor="middle" font-size="16" fill="#0F172A" font-weight="bold">N+1 与 DataLoader：同一次请求里的取数怎么被合并</text>
+  <text x="390" y="50" text-anchor="middle" font-size="10.5" fill="#64748B">左：逐字段执行 → 每个订单一条 SQL；右：挂起收集 → 事件循环末尾一次 IN 批量</text>
+
+  <text x="200" y="86" text-anchor="middle" font-size="12.5" fill="#B91C1C" font-weight="bold">未批量化：1 + N 条 SQL</text>
+  <rect x="40" y="100" width="320" height="140" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.4"/>
+  <text x="200" y="124" text-anchor="middle" font-size="10" fill="#0F172A" font-weight="bold">orders { buyer { name } }（10 单）</text>
+  <text x="200" y="148" text-anchor="middle" font-size="9.5" fill="#334155">Query.orders → SELECT * FROM orders LIMIT 10</text>
+  <text x="200" y="168" text-anchor="middle" font-size="9.5" fill="#334155">Order.buyer ×10 → SELECT ... WHERE id = ?</text>
+  <text x="200" y="190" text-anchor="middle" font-size="9.5" fill="#B91C1C">共 11 条 SQL，往返 11 次</text>
+  <text x="200" y="212" text-anchor="middle" font-size="9.5" fill="#334155">列表越大，连接池越先崩</text>
+
+  <text x="590" y="86" text-anchor="middle" font-size="12.5" fill="#166534" font-weight="bold">DataLoader：1 + 1 条 SQL</text>
+  <rect x="430" y="100" width="320" height="140" rx="8" fill="#F0FDF4" stroke="#166534" stroke-width="1.4"/>
+  <text x="590" y="124" text-anchor="middle" font-size="10" fill="#0F172A" font-weight="bold">同一查询（10 单）</text>
+  <text x="590" y="148" text-anchor="middle" font-size="9.5" fill="#334155">Query.orders → SELECT * FROM orders LIMIT 10</text>
+  <text x="590" y="168" text-anchor="middle" font-size="9.5" fill="#334155">10 个 buyer.load() 挂起收集</text>
+  <text x="590" y="188" text-anchor="middle" font-size="9.5" fill="#166534">合批 → SELECT ... WHERE id IN (10 个)</text>
+  <text x="590" y="210" text-anchor="middle" font-size="9.5" fill="#334155">按 key 缓存去重，同 id 不再取</text>
+
+  <rect x="40" y="270" width="710" height="60" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="395" y="294" text-anchor="middle" font-size="10" fill="#0F172A" font-weight="bold">同一机制对远程调用同样成立</text>
+  <text x="395" y="316" text-anchor="middle" font-size="9.5" fill="#334155">逐项 HTTP ×N → 下游批量接口 ×1；「调用组织」问题与取数语言无关</text>
+
+  <text x="395" y="368" text-anchor="middle" font-size="10" fill="#334155">判据：单请求触发的数据源调用次数（阈值 20）；修复靠合批，不靠改客户端查询</text>
+  <text x="395" y="396" text-anchor="middle" font-size="10" fill="#64748B">DataLoader 生命周期必须绑定单次请求，跨请求复用会泄漏缓存与越权数据</text>
+
+  <line x1="360" y1="170" x2="430" y2="170" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow4)"/>
+  <text x="395" y="160" text-anchor="middle" font-size="9.5" fill="#64748B">接入</text>
+  <defs>
+    <marker id="arrow4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>

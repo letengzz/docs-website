@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-label="核销是搬家，不是删除">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker></defs>
+<rect x="0" y="0" width="960" height="390" fill="#f8fafc"/>
+<text x="24" y="34" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#1f2937" text-anchor="start">核销是搬家，不是删除</text>
+<text x="24" y="56" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="400" fill="#6b7280" text-anchor="start">表内本金归零、表外台账续命；核销之后的回款必须回表外那一栏</text>
+<rect x="40" y="96" width="330" height="118" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="60" y="122" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="start">表内：贷款资产</text>
+<text x="60" y="148" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="600" fill="#1f2937" text-anchor="start">outstanding = 1,000,000.00</text>
+<text x="60" y="172" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">state = ACTIVE</text>
+<text x="60" y="194" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">计提拨备 1,000,000.00</text>
+<line x1="378" y1="155" x2="552" y2="155" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="465" y="146" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">核销</text>
+<rect x="560" y="96" width="360" height="118" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="1.6"/>
+<text x="580" y="122" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">表外：已核销资产</text>
+<text x="580" y="148" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#b91c1c" text-anchor="start">outstanding = 0.00</text>
+<text x="580" y="172" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start">written_off = 1,000,000.00</text>
+<text x="580" y="194" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">追索权、诉讼时效全部保留</text>
+<rect x="560" y="244" width="360" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+<text x="580" y="270" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#15803d" text-anchor="start">两年后回款 30,000.00</text>
+<text x="580" y="294" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start">表外余额 1,000,000.00 → 970,000.00</text>
+<text x="580" y="316" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="400" fill="#6b7280" text-anchor="start">收入：核销回款 30,000.00（不入冲抵）</text>
+<line x1="740" y1="218" x2="740" y2="240" stroke="#15803d" stroke-width="2.0" marker-end="url(#ah)"/>
+<rect x="40" y="244" width="480" height="96" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="60" y="270" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#b91c1c" text-anchor="start">错法：当成普通还款冲本金</text>
+<text x="60" y="294" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="600" fill="#1f2937" text-anchor="start">outstanding = 0 − 30,000.00 = −30,000.00</text>
+<text x="60" y="316" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="400" fill="#b91c1c" text-anchor="start">CHECK (outstanding &gt;= 0) 报错 → 有人把 CHECK 删了</text>
+<text x="40" y="372" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="11" font-weight="400" fill="#6b7280" text-anchor="start">核销后若仍按五档计提，会重复计提 1,000,000.00 的拨备，而表内早已没有余额。</text>
+</svg>
