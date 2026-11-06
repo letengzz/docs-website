@@ -1,3 +1,22 @@
+// 医保结算与 DRG 付费
+export const MedicalSettlement = [
+  {
+    text: "医保结算与 DRG 付费工程",
+    link: "/docs/Backend/MedicalSettlement/index.md",
+    items: [
+      { text: "总览：三个「这一例花了多少」", link: "/docs/Backend/MedicalSettlement/Overview/index.md" },
+      { text: "费用明细与医嘱计费", link: "/docs/Backend/MedicalSettlement/FeeDetail/index.md" },
+      { text: "目录三分类与先行自付", link: "/docs/Backend/MedicalSettlement/Catalog/index.md" },
+      { text: "起付线、封顶线与年度累计", link: "/docs/Backend/MedicalSettlement/Deductible/index.md" },
+      { text: "病案首页与 DRG 入组", link: "/docs/Backend/MedicalSettlement/Grouping/index.md" },
+      { text: "结算清单与基金支付", link: "/docs/Backend/MedicalSettlement/Settlement/index.md" },
+      { text: "高低倍率与结余留用", link: "/docs/Backend/MedicalSettlement/Outlier/index.md" },
+      { text: "对账、跨月归属与冲红", link: "/docs/Backend/MedicalSettlement/Reconciliation/index.md" },
+      { text: "实战：九表三触发器十三断言", link: "/docs/Backend/MedicalSettlement/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/MedicalSettlement/FAQ/index.md" },
+    ],
+  },
+];
 // 仓储作业与波次拣选
 export const WarehouseOps = [
   {

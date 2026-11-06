@@ -120,7 +120,7 @@
 
 | 读数 | 值 | 出现在 |
 | --- | --- | --- |
-| HC / 实际到岗 | 171 / 159（92.98%） | [需求](Requisition/index.md) |
+| HC / 实际到岗 | 171 / 159（到岗率 92.98%） | [需求](Requisition/index.md) |
 | 冻结需求仍收投递 | 422 条（11.73%） | [需求](Requisition/index.md) |
 | 人岗比 | 1.50（3,597 / 2,400） | [渠道](Sourcing/index.md) |
 | 内推转化 vs 平台转化 | 9.14% vs 1.28%（7.1×） | [渠道](Sourcing/index.md) |

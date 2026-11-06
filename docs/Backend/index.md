@@ -82,3 +82,4 @@
 - [酒店与民宿的房态、房价与渠道对账工程](LodgingOps/index.md)
 - [报关与进出口合规工程](CustomsTrade/index.md)
 - [游戏匹配与赛季竞技工程](GameMatchmaking/index.md)
+- [医保结算与 DRG 付费工程](MedicalSettlement/index.md)

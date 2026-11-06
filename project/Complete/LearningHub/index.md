@@ -58,7 +58,7 @@
 | 周 | 目标 | 验收（必须能跑） |
 | --- | --- | --- |
 | 第 1 周（251-257） | 需求拆分、技术选型、架构边界、接口契约、库表设计 | 十二张表 DDL 可执行；六条不变量各有一次「被拦住」的实测；四条契约各有一次「被拒」的实测（第 251 天需求与领域边界 6/6 PASS；第 252 天架构边界与四条契约 4/4 PASS；第 253 天版本基线与三个静默坑可见证） |
-| 第 2 周（258-264） | 核心编码 | 报名、进度上报、组卷、交卷四个接口可调通，能跑通一次「报名 → 学完必修 → 定卷 → 交卷判分」（第 256 天报名接口 240 并发零超发；第 257 天进度上报 200 次压成 10 行；第 258 天交卷判分 200 并发只 1 个赢家；第 259 天组卷 5 并发只 1 份卷、含 26.0% 的「seed 不可还原」实测） |
+| 第 2 周（258-264） | 核心编码 | 报名、进度上报、组卷、交卷四个接口可调通，能跑通一次「报名 → 学完必修 → 定卷 → 交卷判分」（第 256 天报名接口 240 并发零超发；第 257 天进度上报 200 次压成 10 行；第 258 天交卷判分 200 并发只 1 个赢家；第 259 天组卷 5 并发只 1 份卷、含 26.0% 的「seed 不可还原」实测；第 260 天证书签发 5 并发只 1 张有效证、校验位挡掉 96.89% 的伪造编号；第 261 天防作弊两条信号组合后精度 88.46%、误报砍掉 74%） |
 | 第 3 周（265-271） | 联调与测试 | 判分口径与并发交卷的用例矩阵全绿；重复交卷、成绩篡改两类攻击被拦住 |
 | 第 4 周（272-280） | 部署与验收 | 一键起（`make up`）；上线验收清单逐条实测；干净目录能从零复现 |
 
@@ -75,6 +75,12 @@
 | 257 | 第 2 周第 2 步 | [进度上报：三张表管住「他到底学到哪一节」](Progress/index.md) | `LNU-A` ~ `LNU-H` | 8 |
 | 258 | 第 2 周第 3 步 | [交卷与判分：一份答卷只能有一个分数](AttemptScoring/index.md) | `LNM-A` ~ `LNM-H` | 8 |
 | 259 | 第 2 周第 4 步 | [组卷与抽题：一份卷子必须能「按原样」重放](PaperDraw/index.md) | `LNW-A` ~ `LNW-H` | 8 |
+| 260 | 第 2 周第 5 步 | [证书签发与验真：一张证书要能离线自证，也要能被撤销](Certificate/index.md) | `LNZ-A` ~ `LNZ-H` | 8 |
+| 261 | 第 2 周第 6 步 | [防作弊与监考信号：同一份卷，两个人答案一模一样](AntiCheat/index.md) | `LNY-A` ~ `LNY-H` | 8 |
+
+> **第 2 周进度 6/7（核心编码）**：第 6 步交付「防作弊与监考信号」——两条能从已有数据算出来的信号（错题集合 `Jaccard` + 逐题作答间隔相关），加上一条兜底（答案串完全相同）。核心不是「怎么抓人」，而是「**给一份答卷贴一个可解释的标记，而不是判负**」：判定只产出 `NONE` / `WATCH` / `REVIEW` 三档，任何一档都不写 `attempt.state`，判负必须走人工复核。本机实测（500 份卷 × 12 题，注入 40 对作弊）：错题集合 `Jaccard` 作弊对均值 **0.917** vs 随机对 **0.216**，`≥0.9` 的占比 **57.50% vs 0.00%**（特异度极好、灵敏度不够）；逐题间隔相关 **0.974 vs −0.008**，`>0.6` 占比 **100.00% vs 1.50%**——总时长可以造假（一方压缩 30% 后总时长差 4.2 分钟），逐题间隔的**相关性**不随等比缩放变化。阈值实测：`0.8` 召回 **90.00%** 但精度只有 **12.81%**（每 8 个标记 7 个误报）、`0.9` 与 `1.0` 结果完全相同（召回 57.50%、精度 22.55%）——因为 `Jaccard` 取值离散，改 1 题就从 1.0 掉到 0.6 附近，**中间没有 0.9~0.99 的样本**，这是本步最反直觉的一条。组合口径 `Jaccard≥0.9 AND 间隔相关>0.6`：命中从 102 压到 **26**、真对仍是 **23**，召回不变、精度从 **22.55% → 88.46%**（误报砍掉 **74%**）。退化场景：正确率 90% 的 300 份卷里全对 **89 份（29.67%）**、两两配对 **3,916 对**，`Jaccard(∅,∅)` 返回 `None` 而非 0 或 1（返回 0 会漏掉「都全对且完全一样」，返回 1 会让所有全对的人互相标记），并给出三段回退判定。约束：`CHECK (attempt_id < peer_id)` 让一对只存一行（主键 `(attempt_id, peer_id)` 拦不住 `(A,B)` 与 `(B,A)` 两行）。本章 8 条判据 `LNY-A` ~ `LNY-H` 全部实测通过。
+
+> **第 2 周进度 5/7（核心编码）**：第 5 步交付三条接口（`POST /v1/certificates` 签发、`GET /v1/certificates/{cert_no}` 公开验真、`POST …/revoke` 撤销）。核心不是「怎么发一张证」，而是「三年后有人拿着 PDF 来问真假时，你手上有什么」——所以证书被拆成**两半**：编号自带校验位（离线自证），撤销状态只能查库（联网）。本机实测：5,000 张顺序号从 `20260000001S` 到 `20260005000B` **相邻差恒为 1**（1 次请求即可推出下一张），随机号空间 `33^11 = 50,542,106,513,726,817`；校验位单字符替换检出 **100.00%**、相邻换位 **97.02%**（差的 2.98% 是换位后与原号相同的无意义改动），而同一套校验位作用在顺序号上换位检出只有 **66.51%**——它天然适合随机号而不是顺序号。并发签发：`attempt_id` 无唯一键时 5 线程 × 5 次落 **5 行**、唯一键后 **1 行**。撤销：缺理由或缺时间都被双向 `CHECK` 拦下，撤销不删行（核验方仍能读到「发过但已作废」）。**一处主动推翻第 258 天的写法**：原先的 `attempt_id UNIQUE` 让「撤销后换发」直接撞 `UNIQUE constraint failed`，改成部分唯一索引 `where status='ACTIVE'` 后换发成功、新旧两证并存——约束的粒度必须跟着业务状态的粒度走。验真三件套：校验位前置挡掉 **96.89%** 的随机伪造编号（10 万条实测 3,105 条通过）、查询计划为 `SEARCH … USING INDEX`、响应 7 个字段只放行 4 个（丢 `id_card` / `phone` / `answers`）。本章 8 条判据 `LNZ-A` ~ `LNZ-H` 全部实测通过，`RESULT PASS=8 FAIL=0 / EXIT=0`。
 
 > **第 2 周进度 4/7（核心编码）**：第 4 步交付 `POST /v1/exams/{id}/attempts`（定卷）与 `GET /v1/attempts/{id}/paper`（取卷）。核心不是「怎么随机抽 50 题」，而是「凭什么三个月后还能原样取出来」：`seed` 只能还原**排序**，还原不了**题库内容**——题库新增 100 题（+5%）后用同一个 seed 重抽，**50 题里 13 题变了（26.0%）**，所以 `attempt` 同时落 `seed`、`bank_version`，卷面落 `paper_item`（`unique(attempt_id, qid)`）。抽法对比：全表 `order by random()` 有 **42.5%** 的卷难度偏差超过 5 题，按 5 档蓝图抽 **0%**。并发抽题：无主键 5 个请求产生 **5 份卷**，`attempt_id` 为主键后 **1 份**。卷面总分在 124~144 之间浮动（极差 34），65% 答对率在绝对及格线 80 分下通过率 **93.0%**，所以必须固定卷面分或按比例判。本章 8 条判据 `LNW-A` ~ `LNW-H` 全部实测通过，第九节给出 5 项可执行验证。
 
@@ -88,7 +94,7 @@
 
 ## 六、判据纪律
 
-- 每个章节 8 条判据，编号 `LNH-A` ~ `LNH-H` 起，**逐章独立**（下一章换新前缀，不复用）。已用前缀：`LNH`（需求）/ `LNA`（架构）/ `LNT`（技术基线）/ `LNS`（数据库设计）/ `LNV`（第 1 周验收）/ `LNE`（报名）/ `LNU`（进度上报）/ `LNM`（交卷判分）/ `LNW`（组卷抽题）。
+- 每个章节 8 条判据，编号 `LNH-A` ~ `LNH-H` 起，**逐章独立**（下一章换新前缀，不复用）。已用前缀：`LNH`（需求）/ `LNA`（架构）/ `LNT`（技术基线）/ `LNS`（数据库设计）/ `LNV`（第 1 周验收）/ `LNE`（报名）/ `LNU`（进度上报）/ `LNM`（交卷判分）/ `LNW`（组卷抽题）/ `LNZ`（证书签发与验真）/ `LNY`（防作弊与监考信号）。
 - 每条判据必须能被一条命令、一条 SQL 或一次人工核对判定，**不写「应当合理」这种话**。
 - 判据的「不满足时改哪里」必须指向**具体表或文件**，不能写「优化设计」。
 
@@ -103,8 +109,8 @@
 
 ```shell
 # 1. 目录与配图齐全
-ls project/Complete/LearningHub            # 期望：index.md Requirements Architecture TechBaseline DatabaseDesign Week1Acceptance Enrollment Progress AttemptScoring assets
-ls project/Complete/LearningHub/assets     # 期望：lh-roadmap.svg lh-model.svg lh-domain.svg lh-arch.svg lh-tech.svg lh-db.svg lh-accept.svg lh-enroll.svg lh-progress.svg lh-attempt.svg
+ls project/Complete/LearningHub            # 期望：index.md Requirements Architecture TechBaseline DatabaseDesign Week1Acceptance Enrollment Progress AttemptScoring PaperDraw Certificate AntiCheat assets
+ls project/Complete/LearningHub/assets     # 期望：lh-roadmap.svg lh-model.svg lh-domain.svg lh-arch.svg lh-tech.svg lh-db.svg lh-accept.svg lh-enroll.svg lh-progress.svg lh-attempt.svg lh-paper.svg lh-cert.svg lh-antcheat.svg
 
 # 2. 十二张表能建出来、六条不变量全部拦得住
 python3 lh_req.py; echo "EXIT=$?"
@@ -116,7 +122,13 @@ python3 lh_arch.py | grep -c "^PASS"; echo "EXIT=$?"
 # 4. 交卷判分章的九项自检（脚本见 AttemptScoring 第十节，期望 PASS=9 FAIL=0）
 python3 lh_attempt.py | tail -1; echo "EXIT=$?"
 
-# 5. project/ 下不允许出现代码文件
+# 5. 证书章的八项自检（脚本见 Certificate 第十一节，期望 PASS=8 FAIL=0）
+python3 lh_w2s5.py | tail -1; echo "EXIT=$?"
+
+# 6. 防作弊章的两条信号与组合精度（脚本见 AntiCheat 第八节，期望精度 88.46%）
+python3 lh_w2s6.py | grep "组合"
+
+# 7. project/ 下不允许出现代码文件
 find project -type f ! -name "*.md" ! -name "*.png" ! -name "*.svg" ! -name "*.jpg"
 # 期望：输出为空
 ```
