@@ -244,6 +244,10 @@
 合同只写「含税价 113 万元」而不写税率，是把税率风险留给了自己：税率从 13% 降到 9% 时，客户仍按 113 万付款，你的不含税收入从 100 万涨到 103.67 万（好事）；反过来从 9% 升到 13%，不含税收入从 103.67 万掉到 100 万，而合同没有任何条款可以调价。
 :::
 
+::: tip 项目落地实例
+[LearningHub · 题目版本与修订传播](/project/Complete/LearningHub/QuestionVersioning/index.md)：**分工是**——本页讲对外契约的**版本策略与兼容性**；该章节讲的是**内容实体自身的版本**（题目答案变了，历史答卷该按哪一版算），两者共同点是「旧版本不可删、新版本只能追加」。
+:::
+
 ## 参考资料
 
 - [RFC 9745 · The Deprecation HTTP Response Header Field](https://www.rfc-editor.org/rfc/rfc9745.html)

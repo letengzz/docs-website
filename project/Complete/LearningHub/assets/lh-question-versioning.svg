@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="900" height="420" fill="#FFFFFF"/>
+  <text x="450" y="30" text-anchor="middle" font-size="17" fill="#0F172A" font-weight="bold">题目版本链与修订传播</text>
+  <text x="450" y="54" text-anchor="middle" font-size="10.5" fill="#64748B">答卷锁定「考试时的那一版」，修订永远追加新版本、不改历史</text>
+  <rect x="40" y="80" width="820" height="92" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.6"/>
+  <text x="450" y="102" text-anchor="middle" font-size="10.5" fill="#3730A3" font-weight="bold">版本链（question_version）</text>
+  <rect x="80" y="118" width="180" height="40" rx="6" fill="#C7D2FE" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="170" y="136" text-anchor="middle" font-size="9" fill="#3730A3">v1：答案 A · 2 分</text>
+  <text x="170" y="151" text-anchor="middle" font-size="8" fill="#4338CA">2026-09-01 起</text>
+  <rect x="340" y="118" width="180" height="40" rx="6" fill="#C7D2FE" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="430" y="136" text-anchor="middle" font-size="9" fill="#3730A3">v2：选项表述更清楚</text>
+  <text x="430" y="151" text-anchor="middle" font-size="8" fill="#4338CA">答案与分值不变</text>
+  <rect x="600" y="118" width="200" height="40" rx="6" fill="#FCA5A5" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="700" y="136" text-anchor="middle" font-size="9" fill="#991B1B">v3：答案改为 B</text>
+  <text x="700" y="151" text-anchor="middle" font-size="8" fill="#B91C1C">必须走重评</text>
+  <path d="M 262 138 H 336" stroke="#4F46E5" stroke-width="1.5" marker-end="url(#arw)"/>
+  <path d="M 522 138 H 596" stroke="#4F46E5" stroke-width="1.5" marker-end="url(#arw)"/>
+  <rect x="40" y="192" width="400" height="100" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <text x="240" y="214" text-anchor="middle" font-size="10" fill="#065F46" font-weight="bold">考试与答卷锁定版本</text>
+  <text x="60" y="238" font-size="8" fill="#047857">exam_question 存 question_version</text>
+  <text x="60" y="256" font-size="8" fill="#047857">answer 存 question_version（交卷时写入，永不更新）</text>
+  <text x="60" y="274" font-size="8" fill="#64748B">→ 「当时考的是哪一版」成为不可变事实</text>
+  <rect x="460" y="192" width="400" height="100" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
+  <text x="660" y="214" text-anchor="middle" font-size="10" fill="#9A3412" font-weight="bold">修订四步</text>
+  <text x="480" y="238" font-size="8" fill="#C2410C">① 提出修订（谁、为什么）　② 生成新版本</text>
+  <text x="480" y="256" font-size="8" fill="#C2410C">③ 影响面查询（考试数 / 答卷数）</text>
+  <text x="480" y="274" font-size="8" fill="#C2410C">④ 涉及答案或分值 → 必须生成重评任务</text>
+  <rect x="40" y="312" width="820" height="88" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+  <text x="450" y="334" text-anchor="middle" font-size="10" fill="#991B1B" font-weight="bold">两条铁律</text>
+  <text x="60" y="356" font-size="8.5" fill="#B91C1C">① 已结束考试永远按「当时锁定的版本」评分；改答案不得成为修订的副作用</text>
+  <text x="60" y="376" font-size="8.5" fill="#B91C1C">② 重评只追加 regrade_item（新旧分并存），可回滚；证书翻转必须人工复核</text>
+  <text x="60" y="394" font-size="8" fill="#991B1B">判据：影响面 &gt; 0 且 change_kind ∈ {answer, score} → 无审批不得发布</text>
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4F46E5"/>
+    </marker>
+  </defs>
+</svg>

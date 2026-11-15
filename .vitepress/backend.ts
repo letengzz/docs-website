@@ -2003,3 +2003,24 @@ export const EventIntegration = [
     ],
   },
 ];
+
+export const MatchingEngine = [
+  {
+    text: "交易撮合与订单簿工程",
+    link: "/docs/Backend/MatchingEngine/index.md",
+    items: [
+      { text: "总览：撮合是一台确定性状态机", link: "/docs/Backend/MatchingEngine/Overview/index.md" },
+      { text: "订单簿：价位、队列与最值索引", link: "/docs/Backend/MatchingEngine/OrderBook/index.md" },
+      { text: "撮合规则族：优先级、订单类型与集合竞价", link: "/docs/Backend/MatchingEngine/Matching/index.md" },
+      { text: "序号与重放：怎么证明当时的状态", link: "/docs/Backend/MatchingEngine/Sequencing/index.md" },
+      { text: "交易前风控：可用、冻结与已花", link: "/docs/Backend/MatchingEngine/RiskGate/index.md" },
+      { text: "行情分发：增量、缺口与快照", link: "/docs/Backend/MatchingEngine/MarketData/index.md" },
+      { text: "日终对账：逐键比，不比总额", link: "/docs/Backend/MatchingEngine/Reconciliation/index.md" },
+      { text: "延迟与容量：先量分段", link: "/docs/Backend/MatchingEngine/Latency/index.md" },
+      { text: "实战：一个能跑的最小撮合内核", link: "/docs/Backend/MatchingEngine/Practice/index.md" },
+      { text: "速查与排障：八个现象", link: "/docs/Backend/MatchingEngine/FAQ/index.md" },
+      { text: "旧代：FIX 文本协议（仅存量项目使用）", link: "/docs/Backend/MatchingEngine/ProtocolFIX/index.md" },
+      { text: "当前主线：定长二进制", link: "/docs/Backend/MatchingEngine/ProtocolSBE/index.md" },
+    ],
+  },
+];

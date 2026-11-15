@@ -59,7 +59,7 @@ CREATE INDEX ix_asset_parent ON eq_asset(parent_id);
 
 ::: danger 三个常见建模错误
 1. **把部件建成独立设备**：一个轴承也开一条 `eq_asset`，结果「设备总数」从 200 涨到 3,000，可用率分母直接失真。部件只在需要**单独记寿命或单独备件**时才建。
-2. **用 `func_loc` 字符串做层级判断**：`LIKE 'PLANT1/LINE2%'` 在位置改名（`LINE2` → `LINE-B`）时全线失效。层级必须落在 `parent_id` 或独立的 `func_loc` 表上。
+2. **用 `func_loc` 字符串做层级判断**：`LIKE 'PLANT1/LINE2%'` 在位置改名（`LINE2` 改名为加连字符的新编码）时全线失效。层级必须落在 `parent_id` 或独立的 `func_loc` 表上。
 3. **状态字段与工单状态联动写死**：设备停在 `DOWN` 只能由「未闭合停机」推导，不能由人手工设——手工设的状态一定会忘记改回来。
 :::
 

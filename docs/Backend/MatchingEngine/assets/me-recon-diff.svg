@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 366" width="760" height="366" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="760" height="366" fill="#FFFFFF"/>
+  <text x="380" y="30" text-anchor="middle" font-size="16" fill="#0F172A" font-weight="bold">日终对账：按账户逐键比，不要只比总额</text>
+  <text x="380" y="54" text-anchor="middle" font-size="10.5" fill="#64748B">总额相等是必要条件，不是充分条件；四个账户的差错可以互相抵消</text>
+  <rect x="24" y="84" width="250" height="96" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="149" y="102.2" text-anchor="middle" font-size="9.5" fill="#1E3A8A" font-weight="bold">我方台账</text>
+  <text x="149" y="119" text-anchor="middle" font-size="8" fill="#1D4ED8">成交明细聚合</text>
+  <text x="149" y="137.4" text-anchor="middle" font-size="8" fill="#1D4ED8">按账户 × 标的 × 日期</text>
+  <rect x="486" y="84" width="250" height="96" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="611" y="102.2" text-anchor="middle" font-size="9.5" fill="#92400E" font-weight="bold">对手方/清算文件</text>
+  <text x="611" y="119" text-anchor="middle" font-size="8" fill="#B45309">同一口径的聚合</text>
+  <text x="611" y="137.4" text-anchor="middle" font-size="8" fill="#B45309">可能迟到、可能缺行</text>
+  <rect x="300" y="96" width="160" height="72" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+  <text x="380" y="114.2" text-anchor="middle" font-size="9.5" fill="#5B21B6" font-weight="bold">逐键比对</text>
+  <text x="380" y="131" text-anchor="middle" font-size="7.8" fill="#6D28D9">4 类差异</text>
+  <text x="380" y="148.94" text-anchor="middle" font-size="7.8" fill="#6D28D9">0.15 ms / 500 账户</text>
+  <line x1="274" y1="132" x2="300" y2="132" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="460" y1="132" x2="486" y2="132" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arw)"/>
+  <text x="24" y="210" text-anchor="start" font-size="10.5" fill="#0F172A" font-weight="bold">四类差异与对应动作</text>
+  <rect x="24" y="222" width="72" height="21" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="60" y="236.5" text-anchor="middle" font-size="8.5" fill="#991B1B" font-weight="bold">漏记</text>
+  <rect x="104" y="222" width="228" height="21" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1"/>
+  <text x="218" y="236.5" text-anchor="middle" font-size="8.5" fill="#334155">对方缺行</text>
+  <rect x="340" y="222" width="396" height="21" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1"/>
+  <text x="538" y="236.5" text-anchor="middle" font-size="8.5" fill="#334155">补记 + 追查上游是否丢事件</text>
+  <rect x="24" y="248" width="72" height="21" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="60" y="262.5" text-anchor="middle" font-size="8.5" fill="#991B1B" font-weight="bold">多记</text>
+  <rect x="104" y="248" width="228" height="21" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1"/>
+  <text x="218" y="262.5" text-anchor="middle" font-size="8.5" fill="#334155">对方多一行</text>
+  <rect x="340" y="248" width="396" height="21" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1"/>
+  <text x="538" y="262.5" text-anchor="middle" font-size="8.5" fill="#334155">查是否重复回报 / 重复清算</text>
+  <rect x="24" y="274" width="72" height="21" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="60" y="288.5" text-anchor="middle" font-size="8.5" fill="#991B1B" font-weight="bold">价差</text>
+  <rect x="104" y="274" width="228" height="21" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1"/>
+  <text x="218" y="288.5" text-anchor="middle" font-size="8.5" fill="#334155">数量同、金额不同</text>
+  <rect x="340" y="274" width="396" height="21" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1"/>
+  <text x="538" y="288.5" text-anchor="middle" font-size="8.5" fill="#334155">查成交价精度与手续费口径</text>
+  <rect x="24" y="300" width="72" height="21" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="60" y="314.5" text-anchor="middle" font-size="8.5" fill="#991B1B" font-weight="bold">量差</text>
+  <rect x="104" y="300" width="228" height="21" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1"/>
+  <text x="218" y="314.5" text-anchor="middle" font-size="8.5" fill="#334155">金额同、数量不同</text>
+  <rect x="340" y="300" width="396" height="21" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1"/>
+  <text x="538" y="314.5" text-anchor="middle" font-size="8.5" fill="#334155">查拆单与部分成交的聚合粒度</text>
+  <text x="380" y="344" text-anchor="middle" font-size="9.5" fill="#B91C1C">只比总额：差 +78,072,655，却指不出是哪 4 个账户（四个差异互相抵消了一部分）</text>
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+</svg>

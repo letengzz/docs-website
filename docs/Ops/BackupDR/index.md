@@ -47,3 +47,7 @@
 :::info 本页的定位
 本页是专题入口，只给结论与分工。选型论证、命令细节、演练设计分别见 Overview / Strategy / Toolchain / Recovery / DisasterRecovery / Practice / FAQ 各页。
 :::
+
+::: tip 项目落地实例
+[LearningHub · 题目版本与修订传播](/project/Complete/LearningHub/QuestionVersioning/index.md)：**分工是**——本页讲备份与容灾的 RTO/RPO 与恢复演练；该章节强调**历史不可变**：旧版本题目与原始答卷不能被修订直接覆盖，重评结果单独追加，因此「恢复」与「重评回滚」是两条不同的路径。
+:::

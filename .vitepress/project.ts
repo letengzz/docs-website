@@ -496,6 +496,7 @@ export const CompleteProject = [
           { text: "第 4 周第 5 步 · 第 4 周验收单与项目收口：48 条判据压成 8 个签字位（LLW-A~LLW-H）", link: "/project/Complete/LearningHub/Week4Acceptance/index.md" },
           { text: "第 4 周第 6 步 · 题库曝光治理与泄题面收敛：上限就是产能（LLQ-A~LLQ-H）", link: "/project/Complete/LearningHub/QuestionExposure/index.md" },
           { text: "第 4 周第 7 步 · 备份、恢复与误删演练：能回到任何一个五分钟前（LBK-A~LBK-H）", link: "/project/Complete/LearningHub/BackupRestore/index.md" },
+          { text: "发布后补充 · 题目版本与修订传播：历史答卷算谁的分（QV-A~QV-H）", link: "/project/Complete/LearningHub/QuestionVersioning/index.md" },
         ],
       },
     ],

@@ -92,6 +92,10 @@
 2. **应用永远先兼容两种结构**：表结构在某一刻只能是一种，但代码必须能同时对旧结构和新结构工作，否则发布顺序无解。
 3. **不可回滚的操作要单独标出来**：`DROP COLUMN`、类型收窄、`TRUNCATE`、删除分区——这些没有「回滚脚本」，只有「恢复备份」，必须在变更单里写成红色。
 
+::: tip 项目落地实例
+[LearningHub · 题目版本与修订传播](/project/Complete/LearningHub/QuestionVersioning/index.md)：**分工是**——本页讲模式演进的**通用手法**（expand/contract、兼容窗口）；该章节给出一个教育系统的**实体版本化**落地：`question` 与 `question_version` 分离、答卷锁定版本、修订与重评的边界。
+:::
+
 ## 参考资料
 
 - MySQL 8.4 Reference Manual: *Online DDL Operations*、*InnoDB Online DDL Algorithm Support*、*Metadata Locking*

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="760" height="350" fill="#FFFFFF"/>
+  <text x="380" y="30" text-anchor="middle" font-size="16" fill="#0F172A" font-weight="bold">延迟分解：一段吃掉 66%，其余五段加起来才三分之一</text>
+  <text x="380" y="54" text-anchor="middle" font-size="10.5" fill="#64748B">先量分段，再谈优化；把「慢」当成一个整体，就只能猜</text>
+  <rect x="40.0" y="96" width="52.9" height="44" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="66.4455" y="122" text-anchor="middle" font-size="10" fill="#1E3A8A" font-weight="bold">18</text>
+  <text x="66.4455" y="88" text-anchor="middle" font-size="8.5" fill="#334155">网关校验</text>
+  <rect x="92.9" y="96" width="102.8" height="44" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="144.313" y="122" text-anchor="middle" font-size="10" fill="#92400E" font-weight="bold">35</text>
+  <text x="144.313" y="88" text-anchor="middle" font-size="8.5" fill="#334155">风控预冻结</text>
+  <rect x="195.7" y="96" width="17.6" height="44" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+  <text x="204.55" y="122" text-anchor="middle" font-size="10" fill="#5B21B6" font-weight="bold">6</text>
+  <text x="204.55" y="88" text-anchor="middle" font-size="8.5" fill="#334155">序号分配</text>
+  <rect x="213.4" y="96" width="35.3" height="44" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <text x="230.995" y="122" text-anchor="middle" font-size="10" fill="#065F46" font-weight="bold">12</text>
+  <text x="230.995" y="88" text-anchor="middle" font-size="8.5" fill="#334155">撮合</text>
+  <rect x="248.6" y="96" width="411.4" height="44" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+  <text x="454.313" y="122" text-anchor="middle" font-size="10" fill="#991B1B" font-weight="bold">140</text>
+  <text x="454.313" y="88" text-anchor="middle" font-size="8.5" fill="#334155">回报与落盘</text>
+  <text x="380" y="162" text-anchor="middle" font-size="9.5" fill="#0F172A" font-weight="bold">分段均值（µs）：合计 211；落盘一段占 66%</text>
+  <rect x="24" y="182" width="712" height="74" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="380" y="200.2" text-anchor="middle" font-size="9.5" fill="#1E3A8A" font-weight="bold">实测分布（10 万次）</text>
+  <text x="380" y="217" text-anchor="middle" font-size="8" fill="#1D4ED8">均值 211 / p50 211 / p99 354 / p999 401 µs；尾均值比 1.68×</text>
+  <text x="380" y="235.4" text-anchor="middle" font-size="8" fill="#1D4ED8">落盘按 10 笔合并：均值 85 µs（降 60%）；等待成本 = 9/2 × 到达间隔，低负载下反而劣化</text>
+  <rect x="24" y="270" width="712" height="66" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+  <text x="380" y="288.2" text-anchor="middle" font-size="9.5" fill="#115E59" font-weight="bold">容量换算要写口径</text>
+  <text x="380" y="305" text-anchor="middle" font-size="8" fill="#0F766E">348,616 笔/秒 是本机单进程 Python 的「撮合循环」空载读数（有负载时 12.7~16.5 万），不含网络与持久化；</text>
+  <text x="380" y="323.4" text-anchor="middle" font-size="8" fill="#0F766E">按 4 小时连续竞价 = 14,400 s 折算，理论日容量 50 亿笔——所以这类系统极少是「撮合慢」</text>
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+</svg>
