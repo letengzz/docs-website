@@ -576,9 +576,15 @@ export const FrontFrame = [
             {
                 text: "Nuxt", link: "/docs/Frontend/Frame/Nuxt/index.md", collapsed: true, items: [
                     { text: "渲染模式与架构", link: "/docs/Frontend/Frame/Nuxt/Overview/index.md" },
+                    { text: "安装与环境配置", link: "/docs/Frontend/Frame/Nuxt/Environment/index.md" },
+                    { text: "目录结构解析", link: "/docs/Frontend/Frame/Nuxt/DirectoryStructure/index.md" },
+                    { text: "核心功能与使用", link: "/docs/Frontend/Frame/Nuxt/CoreConcepts/index.md" },
+                    { text: "路由与页面管理", link: "/docs/Frontend/Frame/Nuxt/Routing/index.md" },
                     { text: "数据获取与状态", link: "/docs/Frontend/Frame/Nuxt/DataFetching/index.md" },
                     { text: "服务端能力：Server Routes 与中间件", link: "/docs/Frontend/Frame/Nuxt/ServerRoute/index.md" },
+                    { text: "常用配置项", link: "/docs/Frontend/Frame/Nuxt/Configuration/index.md" },
                     { text: "部署与实战", link: "/docs/Frontend/Frame/Nuxt/Deployment/index.md" },
+                    { text: "常见问题与故障排查", link: "/docs/Frontend/Frame/Nuxt/FAQ/index.md" },
                 ]
             },
         ]
@@ -959,6 +965,26 @@ export const FrontLocalDataStore = [
             { text: "观测：三个信号与三种分母", link: "/docs/Frontend/LocalDataStore/Observability/index.md" },
             { text: "实战：一套可验收的本地库", link: "/docs/Frontend/LocalDataStore/Practice/index.md" },
             { text: "常见问题与分诊", link: "/docs/Frontend/LocalDataStore/FAQ/index.md" },
+        ],
+    },
+];
+
+export const FrontBuildBaseline = [
+    {
+        text: "构建产物与运行时兼容基线",
+        link: "/docs/Frontend/BuildBaseline/index.md",
+        items: [
+            { text: "总览：三条基线与一句判词", link: "/docs/Frontend/BuildBaseline/Overview/index.md" },
+            { text: "目标浏览器清单：把支持写成一条查询", link: "/docs/Frontend/BuildBaseline/Targets/index.md" },
+            { text: "语法降级的硬边界", link: "/docs/Frontend/BuildBaseline/Transpile/index.md" },
+            { text: "API 补齐与注入策略", link: "/docs/Frontend/BuildBaseline/Polyfill/index.md" },
+            { text: "产物体积预算", link: "/docs/Frontend/BuildBaseline/Budget/index.md" },
+            { text: "特性检测与渐进增强", link: "/docs/Frontend/BuildBaseline/FeatureDetect/index.md" },
+            { text: "分发、缓存头与部署原子性", link: "/docs/Frontend/BuildBaseline/Delivery/index.md" },
+            { text: "兼容回归矩阵", link: "/docs/Frontend/BuildBaseline/Regression/index.md" },
+            { text: "实战：从双包迁到单包", link: "/docs/Frontend/BuildBaseline/Practice/index.md" },
+            { text: "ES5 兼容线（仅存量项目使用 · 已停止新增）", link: "/docs/Frontend/BuildBaseline/LegacyES5/index.md" },
+            { text: "现代基线（当前主线）", link: "/docs/Frontend/BuildBaseline/ModernES2020/index.md" },
         ],
     },
 ];

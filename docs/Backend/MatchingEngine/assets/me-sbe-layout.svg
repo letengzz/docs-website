@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 376" width="760" height="376" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="760" height="376" fill="#FFFFFF"/>
+  <text x="380" y="30" text-anchor="middle" font-size="16" fill="#0F172A" font-weight="bold">定长二进制：偏移即接口</text>
+  <text x="380" y="54" text-anchor="middle" font-size="10.5" fill="#64748B">二进制的收益来自「不用解析」，代价是「必须协商」</text>
+  <rect x="24.0" y="90" width="12.0" height="34" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
+  <text x="30" y="112" text-anchor="middle" font-size="9" fill="#1E293B" font-weight="bold">2</text>
+  <rect x="36.0" y="90" width="48.0" height="34" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="60" y="112" text-anchor="middle" font-size="9" fill="#5B21B6" font-weight="bold">8</text>
+  <rect x="84.0" y="90" width="54.0" height="34" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="111" y="112" text-anchor="middle" font-size="9" fill="#1E3A8A" font-weight="bold">9</text>
+  <rect x="138.0" y="90" width="48.0" height="34" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="162" y="112" text-anchor="middle" font-size="9" fill="#5B21B6" font-weight="bold">8</text>
+  <rect x="186.0" y="90" width="18.0" height="34" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+  <text x="195" y="112" text-anchor="middle" font-size="9" fill="#92400E" font-weight="bold">3</text>
+  <rect x="204.0" y="90" width="48.0" height="34" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="228" y="112" text-anchor="middle" font-size="9" fill="#065F46" font-weight="bold">8</text>
+  <rect x="252.0" y="90" width="48.0" height="34" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="276" y="112" text-anchor="middle" font-size="9" fill="#991B1B" font-weight="bold">8</text>
+  <rect x="300.0" y="90" width="6.0" height="34" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
+  <text x="303" y="112" text-anchor="middle" font-size="9" fill="#1E293B" font-weight="bold">1</text>
+  <text x="380" y="84" text-anchor="middle" font-size="8.5" fill="#475569">字节偏移：0 → 8 → 16 → 25 → 33 → 36 → 44 → 52 → 53</text>
+  <text x="380" y="144" text-anchor="middle" font-size="9" fill="#115E59">定长布局：字段偏移在 schema 里写死，解析只是「按偏移取值」</text>
+  <rect x="24" y="158" width="712" height="82" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+  <text x="380" y="176.2" text-anchor="middle" font-size="9.5" fill="#115E59" font-weight="bold">三件事让它比文本协议快一个量级</text>
+  <text x="380" y="193" text-anchor="middle" font-size="8" fill="#0F766E">无需扫描分隔符：0.35 µs vs 8.7 µs（25×）</text>
+  <text x="380" y="211.4" text-anchor="middle" font-size="8" fill="#0F766E">长度自适应：blockLength 让「新增字段」不破坏旧解析器</text>
+  <text x="380" y="229.8" text-anchor="middle" font-size="8" fill="#0F766E">版本靠 schemaId + version 协商，不靠字符串比较</text>
+  <rect x="24" y="252" width="712" height="84" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+  <text x="380" y="270.2" text-anchor="middle" font-size="9.5" fill="#991B1B" font-weight="bold">代价与边界</text>
+  <text x="380" y="287" text-anchor="middle" font-size="8" fill="#B91C1C">可读性归零：抓包看到的是一串十六进制，排障必须配解析器</text>
+  <text x="380" y="305.4" text-anchor="middle" font-size="8" fill="#B91C1C">跨语言实现要统一字节序与对齐；浮点一律用定点整数</text>
+  <text x="380" y="323.8" text-anchor="middle" font-size="8" fill="#B91C1C">字段一旦改变语义，必须升 templateId 或 version，不能原地改</text>
+  <text x="380" y="360" text-anchor="middle" font-size="9" fill="#1E3A8A">判据：新旧解析器对同一段字节必须给出同一组字段值（含未知字段被跳过）</text>
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+</svg>

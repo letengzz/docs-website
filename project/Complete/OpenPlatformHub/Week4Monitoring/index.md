@@ -112,7 +112,7 @@ inhibit_rules:
 
 模拟 12 分钟采集断流。这 12 分钟里，P99、错误率、对账三条规则**全部没有数据**，它们的表现是「不触发」——和「一切正常」在监控面板上长得一模一样。
 
-```promql
+```text
 time() - max(oph_last_scrape_timestamp) > 600
 ```
 

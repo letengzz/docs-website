@@ -812,7 +812,7 @@ docker exec -i eoh-pg psql -U postgres -d eoh -Atc \
 
 ## 三十二、第 210 天交付（第 4 周补充 · 退款协议签署与存证举证）
 
-新建「退款协议签署与存证举证」一章（判据 `ERA-A` ~ `ERA-H`）+ 配图 `eoh-refund-agreement.svg`（五步流水 + 取证包四件物料 + 两条读数）。周期 7 章节 27 → **28 章**。
+新建「退款协议签署与存证举证」一章（判据族 `ERA` 共 8 条，**当前无实物页**）+ 配图 `eoh-refund-agreement.svg`（五步流水 + 取证包四件物料 + 两条读数）。周期 7 章节 27 → **28 章**。
 
 ::: warning 这一章目前只有交付记录，没有章节页
 `project/Complete/EventOrderHub/RefundAgreement/` **不存在**（`git log --all` 该路径输出为空）。本节记录的读数与判据保留原样不作删改，但读者**点不进章节页**——这是台账先于实物的缺陷，已在第三节「台账⇄实物对账」登记为欠账。补写应由跑过那批实验的人做，不从本节转述生成。
@@ -838,11 +838,11 @@ docker exec -i eoh-pg psql -U postgres -d eoh -Atc \
 
 **当日验证（N1~N8，见章节第五节）**：N4（未签不得退款）与 N7（追加内容必须被覆盖率抓到）是核心守卫；N3（摘要不一致拒签）与 N6（OTP 一次性）是意愿侧守卫；N1/N2/N5 是外键与幂等，N8 证明证据包能离线复核。
 
-**下一步**：① 协议并入[对账日报](ReconciliationHandover/index.md)的 D3 子类；② 模板按责任类型分版（`SELLER` / `SHARED` / `NO_FAULT`），不靠变量拼条款；③ 小额极速退款给「先退后补签」一个显式豁免（落 `waiver_reason` + 审批人）；④ `ERA-C` 的权限收回并入第 4 周验收闸门 G5。
+**下一步**：① 协议并入[对账日报](ReconciliationHandover/index.md)的 D3 子类；② 模板按责任类型分版（`SELLER` / `SHARED` / `NO_FAULT`），不靠变量拼条款；③ 小额极速退款给「先退后补签」一个显式豁免（落 `waiver_reason` + 审批人）；④ `ERA` 族 C 项的权限收回并入第 4 周验收闸门 G5。
 
 ## 三十三、第 210 天交付（同日第二班 · 运营后台的权限与 PII 边界）
 
-新建「运营后台的权限与 PII 边界」一章（判据 `EAC-A` ~ `EAC-H`）+ 配图 `eoh-access.svg`（三层边界 + 36 格矩阵 + 审计闭环）。周期 7 章节 **28 → 29 章**。
+新建「运营后台的权限与 PII 边界」一章（判据族 `EAC` 共 8 条，**当前无实物页**）+ 配图 `eoh-access.svg`（三层边界 + 36 格矩阵 + 审计闭环）。周期 7 章节 **28 → 29 章**。
 
 ::: warning 这一章同样只有交付记录，没有章节页
 `project/Complete/EventOrderHub/OperationAccess/` **不存在**（同属第三节登记的欠账）。本节正文与读数原样保留，等有实物的人补页。

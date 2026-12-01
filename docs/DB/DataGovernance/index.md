@@ -180,6 +180,10 @@
 分级的验收不是「表里有这一列」，而是「这一级有对应的处理动作，且能查到执行记录」。
 :::
 
+::: tip 项目落地实例
+[LearningHub · 题目版本与修订传播](/project/Complete/LearningHub/QuestionVersioning/index.md)：**分工是**——本页讲元数据、血缘与质量的治理框架；该章节把「修订」落成可审计的数据模型：版本号唯一、操作人必填、影响面可查询、重评只追加不回写。
+:::
+
 ## 参考资料
 
 - DAMA International，*DAMA-DMBOK: Data Management Body of Knowledge*（2nd Edition, Revised）：<https://www.dama.org/cpages/body-of-knowledge>

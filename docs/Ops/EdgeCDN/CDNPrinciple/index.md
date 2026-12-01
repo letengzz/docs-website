@@ -151,6 +151,19 @@ curl -s https://origin.example.com/static/app.9f2c1a.js | shasum
 | 出现 `Age` 但内容哈希与源站不同 | 缓存里是旧版本：去查 [缓存策略](../CacheStrategy/index.md) 的失效流程 |
 | 解析结果与用户所在地明显不符 | 调度问题：检查线路策略 / ECS 支持 / 是否被本地 DNS 劫持 |
 
+## 与「DNS 解析工程与域名治理」专题的分工（第 271 天补充）
+
+| 维度 | 本页 | [DNS 解析工程与域名治理](../../DnsResolution/index.md) |
+| --- | --- | --- |
+| 回答的问题 | CDN 的调度与回源、缓存键、边缘节点与回源策略 | 一次解析的答案凭什么可信、变更凭什么可控 |
+| 不重复什么 | 不再展开 CDN 自身架构；本专题讲权威侧的解析链、ECS 与 CNAME 约束 | 不重写既有组件文档 |
+
+**一页一坑**：**CNAME 链叠层**：本页的接入域名往往已有 `www → 厂商域名 → 边缘节点` 两级，再加一层内部别名就到 3 级；本机仿真每多一级 CNAME 多一次查询，16 级链要 **17 次**查询、约 7.14 ms。更关键的是 zone apex 不能有 CNAME（apex 必有 SOA/NS），用服务商的 ALIAS/ANAME 才能绕开。
+
+::: tip 回归判据
+列出接入链路的每一级 CNAME 及其归属人，级数 ≤ 2；apex 用 A/AAAA 或 ALIAS。
+:::
+
 ## 十、参考资料
 
 - RFC 9111 · HTTP Caching（缓存与回源校验的权威定义）：https://www.rfc-editor.org/rfc/rfc9111
@@ -181,3 +194,21 @@ curl -s https://origin.example.com/static/app.9f2c1a.js | shasum
 
 :::
 
+
+
+## 与「构建产物与运行时兼容基线」专题的分工
+
+本页讲边缘节点、回源、缓存键与失效。它假设「文件内容变了，文件名也变了」——这个假设由构建侧提供，不在本页。
+
+| 问题 | 去哪看 |
+| --- | --- |
+| 边缘架构、回源策略、缓存键设计 | 本页 |
+| 产物文件名怎么带指纹、哈希输入是什么 | [分发与缓存](../../../Frontend/BuildBaseline/Delivery/index.md) |
+| `immutable` 该配在哪类资源上 | [分发与缓存](../../../Frontend/BuildBaseline/Delivery/index.md) 第二节 |
+| 发布顺序（先产物后 HTML）与旧版本保留 | [分发与缓存](../../../Frontend/BuildBaseline/Delivery/index.md) 第三节 |
+
+::: danger 一页一坑：`immutable` 配在没有指纹的 URL 上
+`Cache-Control: public, max-age=31536000, immutable` 的语义是「这个 URL 对应的内容永不改变」。如果它被配在 `/app.js` 这种不带哈希的路径上，等于把一年的发布能力交出去了：你改了文件、传了新版本，边缘与浏览器都不会来取。
+
+**正确做法**：`immutable` 只用于带内容指纹的路径；判据是一条命令——把某个资源的 URL 直接改掉一个字节再请求，若响应头仍是 `immutable` 而文件名没变，配置就是错的。
+:::

@@ -514,3 +514,52 @@ export const DatabaseOps = [
     ],
   },
 ];
+
+export const DnsResolution = [
+  {
+    text: "DNS 解析工程与域名治理",
+    link: "/docs/Ops/DnsResolution/index.md",
+    items: [
+      { text: "总览：四个角色与三种答案（DNO-A~DNO-H）", link: "/docs/Ops/DnsResolution/Overview/index.md" },
+      { text: "解析链：referral、胶水与 CNAME 预算（DNR-A~DNR-H）", link: "/docs/Ops/DnsResolution/ResolutionPath/index.md" },
+      { text: "记录语义：类型、wire 格式与 CAA（DND-A~DND-H）", link: "/docs/Ops/DnsResolution/RecordSemantics/index.md" },
+      { text: "TTL 与缓存一致性（DNT-A~DNT-H）", link: "/docs/Ops/DnsResolution/TtlConsistency/index.md" },
+      { text: "DNSSEC 信任链（DNX-A~DNX-H）", link: "/docs/Ops/DnsResolution/DnssecChain/index.md" },
+      { text: "加密传输：DoT / DoH / DoQ（DNE-A~DNE-H）", link: "/docs/Ops/DnsResolution/EncryptedTransport/index.md" },
+      { text: "流量调度与 ECS（DNG-A~DNG-H）", link: "/docs/Ops/DnsResolution/TrafficSteering/index.md" },
+      { text: "变更治理与回滚（DNC-A~DNC-H）", link: "/docs/Ops/DnsResolution/ChangeGovernance/index.md" },
+      { text: "实战：十条可判定门禁（DNP-A~DNP-H）", link: "/docs/Ops/DnsResolution/Practice/index.md" },
+      { text: "常见问题与症状分诊（DNQ-A~DNQ-H）", link: "/docs/Ops/DnsResolution/FAQ/index.md" },
+      { text: "旧版解析栈（仅存量项目使用 · 已停止新增）（DNL-A~DNL-H）", link: "/docs/Ops/DnsResolution/ClassicResolver/index.md" },
+      { text: "当前主线解析栈（DNM-A~DNM-H）", link: "/docs/Ops/DnsResolution/ModernResolver/index.md" },
+    ],
+  },
+];
+
+export const ClockSync = [
+  {
+    text: "网络时间同步与时钟治理",
+    link: "/docs/Ops/ClockSync/index.md",
+    items: [
+      { text: "总览：三个「现在是几点」（CKO-A~CKO-H）", link: "/docs/Ops/ClockSync/Overview/index.md" },
+      { text: "时间源与层级：Marzullo 与真假源（CKS-A~CKS-H）", link: "/docs/Ops/ClockSync/TimeSource/index.md" },
+      { text: "偏差与频率：漂移账（CKD-A~CKD-H）", link: "/docs/Ops/ClockSync/OffsetDrift/index.md" },
+      { text: "修正方式：slew 与 step（CKW-A~CKW-H）", link: "/docs/Ops/ClockSync/SlewStep/index.md" },
+      { text: "闰秒与 smearing（CKL-A~CKL-H）", link: "/docs/Ops/ClockSync/LeapSecond/index.md" },
+      { text: "三种时钟与可测间隔（CKM-A~CKM-H）", link: "/docs/Ops/ClockSync/Monotonic/index.md" },
+      { text: "怎么证明准：测量与误差界（CKV-A~CKV-H）", link: "/docs/Ops/ClockSync/Measurement/index.md" },
+      { text: "来源可信与传输：NTS 与硬件戳（CKA-A~CKA-H）", link: "/docs/Ops/ClockSync/TrustBoundary/index.md" },
+      { text: "应用侧四条纪律（CKP-A~CKP-H）", link: "/docs/Ops/ClockSync/AppUsage/index.md" },
+      { text: "实战：一台漂移机的七步定位（CKX-A~CKX-H）", link: "/docs/Ops/ClockSync/Practice/index.md" },
+      { text: "常见问题与症状分诊（CKQ-A~CKQ-H）", link: "/docs/Ops/ClockSync/FAQ/index.md" },
+      {
+        text: "按实现代际（旧版保留 · 当前主线维护）",
+        collapsed: true,
+        items: [
+          { text: "旧版：经典 ntpd（仅存量项目使用 · 已停止新增）（CKN-A~CKN-H）", link: "/docs/Ops/ClockSync/ClassicNtpd/index.md" },
+          { text: "当前主线：chrony（CKG-A~CKG-H）", link: "/docs/Ops/ClockSync/ModernChrony/index.md" },
+        ],
+      },
+    ],
+  },
+];

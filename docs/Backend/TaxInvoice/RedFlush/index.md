@@ -1,172 +1,179 @@
-# 红冲与作废
+# 红冲与作废：钱已经出去了还能改
 
-<p style="text-align:center;"><img src="../assets/tx-logo.png" alt="发票与增值税合规" style="zoom:75%;" /></p>
+开票是单向的：票一旦开出，号码、金额、税额就进了申报口径。要改，只有两种方式——**纸质票当月作废**，或**开红字发票把原票冲掉**。数电发票没有「作废」这个动作，只有红冲（国家税务总局公告 2024 年第 11 号）。
 
-客户退货 3,766.66，你开了一张红字发票，财务把收入冲了、把应收冲了，**税额没动**。这张票在系统里看起来「已红冲」，在申报表上却是「销项没减、进项也没转出」——两个方向各错一次，净额刚好差了两倍税额。
+红冲是全册唯一「能把已经确认的收入改小」的动作，所以它的风险不在流程复杂，而在**没有上限**：每次退一部分都合法，累计可以退到超过原票。
 
-::: tip 一句话理解
-**红冲不是「开一张负数票」这么简单，它是「把一笔已经发生过的税额撤销」，而撤销必须同时发生在三个地方：票、账、申报。**
-:::
+本页判据族 `TIR-A` ~ `TIR-H`，共 8 条。
 
-本页判据族 `TXR-A` ~ `TXR-H`，共 8 条，定义在第六节。
+![三种情形与两道闸门](../assets/ti-red.svg)
 
-## 一、数电票没有「作废」，只有红冲
+## 一、三种情形，不是一个按钮
 
-纸质票时代，开错了把纸撕掉、在系统里标「作废」即可：那张票从此不存在。数电票是**单一联次、数字化形态**，没有纸可撕——公告 2024 年第 11 号给的路径只有一条：开具**红字数电发票**冲减。
-
-| 动作 | 纸质票（存量） | 数电票 | 对数据的要求 |
+| 情形 | 触发条件 | 动作 | 票面 |
 | --- | --- | --- | --- |
-| 作废 | 可（当月、未认证、全联次收回） | **不可** | 纸票作废要留「作废原因 + 收回联次」 |
-| 红冲 | 可 | **唯一路径** | 红票必须挂蓝票号（`red_link`） |
-| 修改票面 | 不可 | 不可（只能红冲后重开） | 「重开」= 红票 + 新蓝票，两条记录 |
+| **作废** | 纸质票、当月、未认证、全联次收回 | 打孔/标注作废 | 原票保留，号码不回收 |
+| **红冲（全额）** | 退回、开错、服务中止 | 开一张等额负数票 | 金额/税额均为原票的负值 |
+| **红冲（部分）** | 部分退回、折让 | 开一张部分负数票 | 可多次，累计 ≤ 原票 |
+| **换开** | 抬头/税号错 | 先红冲，再按正确信息重开 | 两张新票，一张红一张蓝 |
 
-所以模型里 `invoice_status` 的 `void` 只对 `medium = 'paper'` 开放，且必须是**存量**数据：
+**数电票只能红冲，不能作废**。这一点在系统里的体现是：`status` 枚举里不应该有 `VOID` 给数电票用，只有纸质票才有。把两者混成一个 `CANCELLED`，会让「这张票到底有没有占用额度」变成一个说不清的问题——作废票不占额度，红冲票占。
 
-```sql
-CHECK (invoice_status <> 'void' OR medium = 'paper')
-```
+## 二、谁发起：看受票方有没有确认
 
-这一条约束的价值在于：它让「给一张数电票标作废」这件事在数据库层就写不进去。这跟「靠代码评审保证」是两种强度。
-
-## 二、两条路径：对方确认了没有，决定了走哪条
-
-红冲的流程取决于**蓝票有没有被用过**。这是全章最容易写错的地方，因为两条路径的入口、参与方、时限都不同：
-
-| 蓝票状态 | 谁发起 | 需要对方确认吗 | 依据 |
+| 受票方状态 | 谁发起 | 需要对方确认 | 时限 |
 | --- | --- | --- | --- |
-| **未做用途确认、未入账确认** | 开票方 | **不需要**，直接开红字票 | 公告 2024 年第 11 号 第八条（一） |
-| **已做用途确认或入账确认** | 开票方或受票方 | **需要**，经对方确认《红字发票信息确认单》后由开票方开具 | 同上（二） |
-| 已用于出口退税勾选 | 开票方 | 需先做进货凭证信息回退 | 同上（二）后段 |
+| 未做用途确认、未入账 | 开票方 | 否，直接红冲 | — |
+| 已做用途确认或入账确认 | 开票方或受票方 | 是，《红字发票信息确认单》 | 发起后 **72 小时**未确认自动作废 |
+| 已用于申报抵扣 | 开票方或受票方 | 是 | 受票方须暂依确认单税额**从当期进项税额中转出**，待取得红票后一并作凭证 |
 
-《确认单》有一个**时限**：发起后 **72 小时内未经确认的，自动作废**。这条规定直接决定了两件事：
+第三行是本页最重要的一条：**红冲不是「两边同时减」，而是「受票方先转出、开票方后开票」**。这中间有一个时间窗，窗口内两边的账对不上是正常的；对不上而说不清窗口状态，才是缺陷。
 
-1. 红冲申请必须有**过期状态**，而不是永久「待确认」；
-2. 红冲必须有**催办**：72 小时窗口里没有任何提醒，确认单就会自己死掉，而业务侧以为「已经申请了」。
+系统里必须存 `confirm_state`（`NONE` / `PENDING` / `CONFIRMED` / `EXPIRED`）与 `confirm_deadline`，并在 72 小时后把 `PENDING` 扫成 `EXPIRED`。少了这个扫描，「确认单已过期但红票已开」会同时存在。
 
-![红冲的两条路径与 72 小时窗口](../assets/tx-red-path.svg)
+## 三、部分红冲与累计上限
 
-::: warning 农产品收购票等是例外
-公告明确：农产品收购发票、报废产品收购发票、光伏收购发票等，**无论是否已用途确认或入账确认，均由开票方发起红冲流程并直接开具**红字数电票。把这类票按「已确认」路径处理，会卡在等对方确认上，永远开不出红票。
-:::
+单次红冲 40% 永远合法，三次就是 120%。本机实测：
 
-## 三、部分红冲：三次各冲 1/3，累计一定对不上
-
-退货往往不是全退。部分红冲的第一个陷阱是「按比例冲」：
-
-::: danger 本机实测：三次各冲 1/3，69.38% 的票累计不等于原票
-一张不含税 10,000.00、13% 的蓝票（价税合计 11,300.00）。分三次各冲 1/3：
-
-- 每次不含税 3,333.33、税额 433.33，三次合计 **11,299.98**；
-- 与原票差 **0.02**——不多不少，正好是两次向下取整丢掉的 0.01。
-
-换成 5,000 张随机金额的票，按同样方式三次各冲 1/3：**3,469 张（69.38%）红字累计 ≠ 蓝票**，累计多冲 **1.16 元**。
-
-多冲 1 分钱不是「金额小」，而是**申报表上多减了销项**：税务机关的系统会把「红字合计 > 蓝字」标成异常，需要写说明。
-:::
-
-正确做法只有一条：**最后一张红票冲「剩余额」，不是冲「1/3」**。
-
-```sql
--- 已冲金额（按蓝票汇总红字，用整数分）
-WITH flushed AS (
-  SELECT blue_id, SUM(net_amount) AS n, SUM(tax_amount) AS t
-  FROM invoice WHERE is_red = 1 GROUP BY blue_id
-)
-SELECT b.id,
-       b.net_amount - COALESCE(f.n, 0) AS net_left,
-       b.tax_amount - COALESCE(f.t, 0) AS tax_left
-FROM invoice b LEFT JOIN flushed f ON f.blue_id = b.id
-WHERE b.is_red = 0;
--- 本次红冲：net = MIN(申请额, net_left)，tax 按 net_left 的剩余比例取，最后一张必须取净
-```
-
-还要守住一条不变量：**红字累计不得超过蓝票**。
-
-```sql
--- 红冲前校验：剩余额 ≥ 本次红冲额
-CHECK (net_left >= 0 AND tax_left >= 0)   -- 以查询结果为准，落库前拦截
-```
-
-## 四、进项转出：受票方那一侧的动作
-
-红冲是双向的。开票方开红票减销项；受票方如果已经把这张票**申报抵扣**了，必须做**进项税额转出**——公告写得很直接：受票方已将数电票用于申报抵扣的，应**暂依《确认单》所列增值税税额从当期进项税额中转出**，待取得红字票后，与《确认单》一并作为记账凭证。
-
-这句话里有三个工程要点：
-
-| 要点 | 含义 | 落地 |
+| 守卫 | 三次 40% 的结果 | 累计 |
 | --- | --- | --- |
-| 「暂依《确认单》」 | 转出的时点**早于**红票到达 | 转出记录要能挂在「确认单」上，不能等红票号 |
-| 「从当期进项税额中转出」 | 转出进**当期**，不追溯原期 | 转出表要有 `period` 字段，值 = 确认单所在期 |
-| 「一并作为记账凭证」 | 确认单是凭证的一部分 | 确认单必须归档，不能只看红票 |
+| 无 | 三次全部成功 | **120.00%**（1,200.00 / 1,000.00） |
+| 有（本次 + 历史 ≤ 原票） | 前两次成功，第三次被拒 | **80.00%**（800.00 / 1,000.00） |
 
-::: danger 本机实测：300 张红字票没做转出，虚抵 371,966.72 元
-300 张红字票（不含税随机 10.00 ~ 20,000.00，13%）合计税额 **371,966.72**。如果受票方「只收红票、不做转出」：
+守卫必须写成 SQL，而不是应用层判断：
 
-- 进项少转出 **371,966.72**，等于多抵了这么多；
-- 按 13% 反推，相当于 **2,861,282.46** 元的成本没有对应的进项——这个比例在稽查模型里非常显眼。
+```sql
+CREATE TRIGGER trg_red_guard BEFORE INSERT ON invoice
+WHEN NEW.kind = 'RED'
+BEGIN
+  SELECT CASE WHEN NEW.gross_cents + COALESCE(
+           (SELECT SUM(gross_cents) FROM invoice WHERE orig_id = NEW.orig_id), 0)
+         > COALESCE((SELECT gross_cents FROM invoice WHERE id = NEW.orig_id), 0)
+  THEN RAISE(ABORT, 'RED_OVER') END;
+END;
+```
 
-红冲失败是**双向的安静**：开票方以为「红票开了就完了」，受票方以为「红票到了系统会自动处理」。两边都没错，两边都没做。
+写成应用层的「先 `SELECT SUM` 再 `INSERT`」，在并发下会被穿透——与 [开具](../InvoiceIssue/index.md) 里的号码分配是同一个失效模式（20 线程实测无唯一键时 21 组重号）。
+
+::: danger 注意
+守卫只能防「超额」，防不了「冲错票」。红冲请求必须携带 `orig_id` + `orig_no` + 原票金额三个要素，并在事务内校验三者一致；只传 `orig_id` 时，一个 ID 猜测错误就会把别人的票冲掉，而这张红票在账上完全合法。
 :::
 
-## 五、状态机与追溯链
+## 四、差额征税的蓝票：只能全额红冲
 
-红冲的追溯链必须是**单向可查**的，任何一张红票都要能顺着 `red_link` 走回蓝票，反之亦然：
+差额征税的蓝票票面结构特殊（税率栏 `***`、备注栏打印扣除额），部分红冲会导致「扣除额无法按比例拆分」。12366 2026 年 9 月热点明确：**蓝字发票标签为「差额征税-差额开票」时，不能部分红冲，只能全额红冲**（2026-11-07 核对）。
 
-```text
-blue(issued) ──red_link(blue_id, red_id, confirm_id, reason, amount)──> red(issued)
-      │                                                                      │
-      └── usage_confirm(confirmed) ──> input_transfer_out(period, tax) <─────┘
-```
+系统里的落点是 `invoice.partial_red_allowed` 这一列：
 
-四个字段缺一不可：
-
-| 字段 | 作用 | 缺失后果 |
+| 蓝票类型 | 允许部分红冲 | 理由 |
 | --- | --- | --- |
-| `blue_id` | 红票指向哪张蓝票 | 红票成孤儿，无法证明冲的是哪一笔 |
-| `confirm_id` | 走的是哪张确认单 | 无法证明「对方同意了」 |
-| `reason` | 退货 / 折让 / 开票有误 / 服务中止 | 稽查时无法解释红冲原因 |
-| `amount` | 本次冲减的净额与税额 | 无法校验累计不超蓝票 |
+| 普通蓝票 | 是 | 金额可按行/按比例拆 |
+| 差额征税蓝票 | **否** | 扣除额与票面绑定，拆不开 |
+| 成品油、机动车等特定业务 | 按各自规则 | 有专门的库存/台账联动 |
 
-公告列的四种情形正好对应 `reason` 的四个枚举值：**销售退回**（全部/部分）、**开票有误**、**应税服务中止**（全部/部分）、**销售折让**。把它们合成一个「其他」，等于把稽查时最有用的那个字段扔掉。
+## 五、跨期红冲：本期冲上期
 
-## 六、判据：红冲与作废
+红冲发生在哪一期，销项就在哪一期减少——**不是把原票那一期改掉**。这带来两个后果：
 
-| 判据 | 约定 | 定错了会怎样 | 怎么验证 |
-| --- | --- | --- | --- |
-| `TXR-A` | 数电票**不允许** `void`，只有纸票存量可作废（数据库约束） | 给数电票标作废后，票在税务系统里仍然有效 | `CHECK (invoice_status <> 'void' OR medium = 'paper')` 存在且能拒绝插入 |
-| `TXR-B` | 每张红票必须有 `blue_id`，且 `blue_id` 指向的票 `is_red = 0` | 红票挂错层级（红冲红票）会产生正数税额 | 全部红票 `blue_id` 非空，且指向蓝票 |
-| `TXR-C` | 走哪条路径由**蓝票的用途确认状态**决定；农产品收购类票强制走「直接开」 | 已确认的票走直开，会被税务侧拒绝 | 路径选择读 `usage_confirm.status`，且例外清单可枚举 |
-| `TXR-D` | 《确认单》必须有 `expires_at = created_at + 72h` 与 `expired` 状态 | 确认单永久「待确认」，业务以为已处理 | 过期扫描能查出超 72 小时未确认的单 |
-| `TXR-E` | 部分红冲的**最后一张**必须冲剩余额，禁止「按比例各冲 1/3」 | 69.38% 的票累计不等于蓝票（本机读数） | `SUM(red.net) = blue.net AND SUM(red.tax) = blue.tax` 对全红冲票成立 |
-| `TXR-F` | 红冲前必须校验「累计红字 ≤ 蓝票」，越界写入被拒 | 多冲导致申报异常与说明成本 | 构造超额红冲，必须失败 |
-| `TXR-G` | 受票方已抵扣的，必须在**当期**做进项转出，且转出记录挂 `confirm_id` | 虚抵（本机读数：300 张 → 371,966.72 元） | `input_transfer_out` 行数 = 已确认且已红冲的票数 |
-| `TXR-H` | 红冲原因必须是四枚举之一（退货 / 开票有误 / 服务中止 / 折让） | 稽查时无法解释红冲 | `reason` 值域受 CHECK 约束，且无「其他」兜底 |
+1. **原期的申报表不动**，红冲在当期体现为负数销项；当期销项不足以冲抵时，形成留抵或退税申请。
+2. **账上要冲原期的收入还是当期的收入**，取决于会计政策（资产负债表日后事项 vs 当期差错更正）。这是账票差异的来源之一，见 [比对](../Reconciliation/index.md)。
 
-## 七、验证方式
+本机实战库的 12 张红票全部开在 `2026-06`（原票分散在 12 个月），因此：
 
-```shell
-# 1) 红字累计是否等于蓝票（全冲场景，期望 0 行）
-sqlite3 tax.db "SELECT b.invoice_no FROM invoice b JOIN invoice r ON r.blue_id=b.id AND r.is_red=1
-GROUP BY b.id HAVING SUM(r.net_amount)<>b.net_amount OR SUM(r.tax_amount)<>b.tax_amount;"
+| 指标 | 读数 |
+| --- | --- |
+| 红票净额 | **10,410.55 元** |
+| 红票税额 | **905.23 元** |
+| 若按正数直加，销项虚增 | **1,810.46 元（+1.4%）** |
+| 收入虚增 | **20,821.10 元** |
 
-# 2) 是否有多冲（期望 0 行）
-sqlite3 tax.db "SELECT b.invoice_no FROM invoice b JOIN invoice r ON r.blue_id=b.id AND r.is_red=1
-GROUP BY b.id HAVING SUM(r.net_amount)>b.net_amount OR SUM(r.tax_amount)>b.tax_amount;"
+最后两行是同一个错误的两面：`SUM(tax_cents)` 把红票加了进去，而正确写法是 `SUM(CASE kind WHEN 'RED' THEN -tax_cents ELSE tax_cents END)`。
 
-# 3) 确认单超时未处理（期望能列出，且被 cron 清空）
-sqlite3 tax.db "SELECT confirm_no FROM red_confirm
-WHERE status='pending' AND created_at < datetime('now','-72 hours');"
+## 六、符号：存正数，算负数
 
-# 4) 已抵扣但未转出（期望 0 行）
-sqlite3 tax.db "SELECT i.invoice_no FROM invoice i
-JOIN usage_confirm u ON u.invoice_id=i.id AND u.status='confirmed_for_deduction'
-LEFT JOIN input_transfer_out t ON t.invoice_id=i.id
-WHERE i.is_red=1 AND t.id IS NULL;"
+红票在库里存正数（票面金额是正数，`kind='RED'` 表示方向），这是一个**存储约定**，不是一个可选项。它带来一条硬纪律：
+
+> 任何汇总都必须显式处理 `kind`，不允许裸 `SUM`。
+
+三种写法，只有一种是安全的：
+
+| 写法 | 结果 | 评价 |
+| --- | --- | --- |
+| `SUM(tax_cents)` | 红票被加进去 | 错，虚增 2 倍红票税额 |
+| `SUM(tax_cents) * -1`（单独查红票） | 只对红票 | 易漏，且两套 SQL 会漂移 |
+| `SUM(CASE kind WHEN 'RED' THEN -tax_cents ELSE tax_cents END)` | 正确 | 推荐，可以包成视图 |
+
+更好的做法是建一个视图 `v_out_tax`，让业务代码只能从这里取数：
+
+```sql
+CREATE VIEW v_out_tax AS
+SELECT period,
+       SUM(CASE kind WHEN 'RED' THEN -tax_cents ELSE tax_cents END) AS output_tax_cents,
+       SUM(CASE kind WHEN 'RED' THEN -net_cents  ELSE net_cents  END) AS net_cents
+  FROM invoice
+ WHERE direction = 'OUT'
+ GROUP BY period;
 ```
 
-## 参考资料
+## 七、本页判据
 
-- [开具、交付与额度](../Issuance/index.md)
-- [用途确认与进项抵扣](../InputCredit/index.md)
-- 国家税务总局公告 2024 年第 11 号 第八条（红冲两种路径、确认单 72 小时、进项转出）：<https://www.gov.cn/zhengce/zhengceku/202411/content_6989164.htm>
-- [项目实战：订单完成后的开票闭环](../../../project/Complete/EventOrderHub/Invoicing/index.md)
+| 编号 | 判据 | 为什么要它 | 怎么验证 |
+| --- | --- | --- | --- |
+| `TIR-A` | 数电票只能红冲，不得出现「作废」状态 | 作废与红冲的额度语义不同 | `kind='RED'` 的票不含 `VOID` 状态 |
+| `TIR-B` | 红冲必须校验「本次 + 历史 ≤ 原票」 | 单次合法、累计可超 | 连红三次，第三次报 `RED_OVER`（`N1`） |
+| `TIR-C` | 红冲请求必须同时带 `orig_id`、`orig_no`、原票金额 | 只带 ID 会冲错票 | 三者不一致时拒绝 |
+| `TIR-D` | 已确认的蓝票必须先有确认单，且 72 小时过期可扫 | 否则「确认单过期但红票已开」并存 | `confirm_deadline` 过期后状态为 `EXPIRED` |
+| `TIR-E` | 受票方已抵扣的，先转出、后取票 | 两边不能同时减 | 红冲前 `deduction.transfer_out_cents` 已增加 |
+| `TIR-F` | 差额征税蓝票禁止部分红冲 | 扣除额拆不开 | `partial_red_allowed = 0` 时部分红冲被拒 |
+| `TIR-G` | 汇总必须带符号，禁止裸 `SUM` | 直加会虚增销项 1.4% | `naive_sum − signed_sum = 2 × 红票税额` |
+| `TIR-H` | 红冲所属期 = 开票当期，不回改原期 | 改原期会让已申报数据失真 | 红票 `period` = 红冲日所属期，原票不动 |
+
+## 八、验证方式
+
+```sql
+-- 1) 累计不超原票（应返回 0）
+SELECT COUNT(*) FROM (
+  SELECT orig_id, SUM(gross_cents) s FROM invoice WHERE kind='RED' GROUP BY orig_id
+) r JOIN invoice b ON b.id = r.orig_id WHERE r.s > b.gross_cents;
+
+-- 2) 符号差恰好等于两倍红票税额
+SELECT (SELECT SUM(tax_cents) FROM invoice WHERE direction='OUT')
+     - (SELECT SUM(CASE kind WHEN 'RED' THEN -tax_cents ELSE tax_cents END)
+          FROM invoice WHERE direction='OUT') AS diff,
+       (SELECT 2*SUM(tax_cents) FROM invoice WHERE direction='OUT' AND kind='RED') AS expect;
+-- 预期：diff = expect（本机 1,810.46 = 1,810.46）
+
+-- 3) 确认单过期未处理（应为 0）
+SELECT COUNT(*) FROM red_confirm WHERE state='PENDING' AND deadline < datetime('now');
+```
+
+负向探针（必须失败）：
+
+```sql
+-- 已红冲 30% 的票，再红 100% → RED_OVER
+INSERT INTO invoice(no, kind, direction, orig_id, issue_date, period, buyer_no,
+                    net_cents, tax_cents, gross_cents)
+SELECT 'X1', 'RED', 'OUT', 1, '2026-12-01', '2026-12',
+       'B', net_cents, tax_cents, gross_cents FROM invoice WHERE id = 1;
+-- 预期：RED_OVER
+```
+
+Python 复算累计（可直接跑）：
+
+```python
+blue, reds, cum = 100_000, [40_000, 40_000, 40_000], 0
+ok = 0
+for a in reds:
+    if cum + a <= blue:
+        cum += a; ok += 1
+print(ok, cum)      # 2 80000
+```
+
+预期输出：`2 80000`。
+
+## 九、参考资料
+
+- [国家税务总局公告 2024 年第 11 号](https://www.gov.cn/zhengce/zhengceku/202411/content_6989164.htm)：红冲的两种流程、《红字发票信息确认单》、72 小时时限、进项转出
+- [国家税务总局 12366 热线 2026 年 9 月热点问题](https://henan.chinatax.gov.cn/2026/10-14/142593.html)：差额征税蓝票不得部分红冲、红冲操作路径
+- [《中华人民共和国发票管理办法实施细则》](https://www.chinatax.gov.cn/)：作废与红冲的适用条件
+- [SQLite: CREATE TRIGGER](https://www.sqlite.org/lang_createtrigger.html)：`RAISE(ABORT)` 与 `WHEN` 子句

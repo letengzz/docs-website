@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 366" width="760" height="366" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="760" height="366" fill="#FFFFFF"/>
+  <text x="380" y="30" text-anchor="middle" font-size="16" fill="#0F172A" font-weight="bold">订单簿：价位数、队列与最值索引</text>
+  <text x="380" y="54" text-anchor="middle" font-size="10.5" fill="#64748B">盘口只是视图；真正要维护的是「价位集合 + 每价位队列 + 最优价指针」</text>
+  <rect x="328" y="84" width="104" height="24" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+  <text x="380" y="100" text-anchor="middle" font-size="8.5" fill="#334155">10265 - 0</text>
+  <rect x="328" y="114" width="104" height="24" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+  <text x="380" y="130" text-anchor="middle" font-size="8.5" fill="#334155">10265 - 5</text>
+  <rect x="328" y="144" width="104" height="24" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+  <text x="380" y="160" text-anchor="middle" font-size="8.5" fill="#334155">10265 - 10</text>
+  <rect x="328" y="174" width="104" height="24" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+  <text x="380" y="190" text-anchor="middle" font-size="8.5" fill="#334155">10265 - 15</text>
+  <rect x="328" y="204" width="104" height="24" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+  <text x="380" y="220" text-anchor="middle" font-size="8.5" fill="#334155">10265 - 20</text>
+  <rect x="24" y="84" width="260" height="144" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <text x="154" y="102.2" text-anchor="middle" font-size="9.5" fill="#065F46" font-weight="bold">买盘（降序取最优）</text>
+  <text x="154" y="119" text-anchor="middle" font-size="7.8" fill="#047857">价位 → 队列（时间优先）</text>
+  <text x="154" y="136.94" text-anchor="middle" font-size="7.8" fill="#047857">同一价位内先到先得</text>
+  <text x="154" y="154.88" text-anchor="middle" font-size="7.8" fill="#047857">队列出队即成交</text>
+  <text x="154" y="172.82" text-anchor="middle" font-size="7.8" fill="#047857">价位空了要同时从索引移除</text>
+  <rect x="476" y="84" width="260" height="144" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+  <text x="606" y="102.2" text-anchor="middle" font-size="9.5" fill="#991B1B" font-weight="bold">卖盘（升序取最优）</text>
+  <text x="606" y="119" text-anchor="middle" font-size="7.8" fill="#B91C1C">价位 → 队列（时间优先）</text>
+  <text x="606" y="136.94" text-anchor="middle" font-size="7.8" fill="#B91C1C">同价位 FIFO</text>
+  <text x="606" y="154.88" text-anchor="middle" font-size="7.8" fill="#B91C1C">最优卖 = 最小价</text>
+  <text x="606" y="172.82" text-anchor="middle" font-size="7.8" fill="#B91C1C">与买盘镜像</text>
+  <text x="380" y="78" text-anchor="middle" font-size="8.5" fill="#475569">五档（按需聚合）</text>
+  <text x="380" y="240" text-anchor="middle" font-size="9" fill="#0F172A" font-weight="bold">价差 30</text>
+  <rect x="24" y="260" width="712" height="92" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="380" y="278.2" text-anchor="middle" font-size="9.5" fill="#1E3A8A" font-weight="bold">三种价位结构的实测代价（4.4 万个唯一价位）</text>
+  <text x="380" y="295" text-anchor="middle" font-size="8" fill="#1D4ED8">有序数组：插入 6.61 µs/次，读最优价 0.276 µs/次</text>
+  <text x="380" y="313.4" text-anchor="middle" font-size="8" fill="#1D4ED8">纯哈希表：插入 0.25 µs/次，但取最优价要 max+min 扫描 2,243 µs/次（≈ 8,122 次数组读）</text>
+  <text x="380" y="331.8" text-anchor="middle" font-size="8" fill="#1D4ED8">结论：哈希给「定位」，有序结构给「最值」；两套索引必须同时维护并互相校验</text>
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+</svg>

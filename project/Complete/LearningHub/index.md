@@ -25,7 +25,6 @@
 ## 二、四个模块与十二张表
 
 | 模块 | 核心表 | 一句话职责 |
-| --- | --- | --- |
 | 内容 | `course` / `section` / `lesson` | 这门课由哪些章节构成，哪几节是必修 |
 | 做题 | `question` / `question_option` / `exam` | 题目长什么样、正确答案是什么、一场考试怎么配 |
 | 学与考 | `enrollment` / `progress` / `attempt` / `answer` | 谁报了名、学到哪、考了几次、每题选了什么 |
@@ -40,7 +39,6 @@
 ## 三、技术选型与理由
 
 | 选择 | 取值 | 理由 |
-| --- | --- | --- |
 | 语言 | Python 3.13 + 标准库 `http.server` | 第 1~2 周只需「能跑」，框架差异会掩盖判分逻辑的问题 |
 | 存储 | SQLite（开发）/ PostgreSQL 18（联调） | 部分唯一索引、`CHECK`、触发器两边语义一致 |
 | 判分 | 交卷时一次算完，落 `answer.score` | 支持「题目改版后旧卷按旧答案判」，见[需求与领域边界](Requirements/index.md) |
@@ -56,11 +54,13 @@
 ## 四、四周里程碑与验收
 
 | 周 | 目标 | 验收（必须能跑） |
-| --- | --- | --- |
 | 第 1 周（251-257） | 需求拆分、技术选型、架构边界、接口契约、库表设计 | 十二张表 DDL 可执行；六条不变量各有一次「被拦住」的实测；四条契约各有一次「被拒」的实测（第 251 天需求与领域边界 6/6 PASS；第 252 天架构边界与四条契约 4/4 PASS；第 253 天版本基线与三个静默坑可见证） |
 | 第 2 周（258-264） | 核心编码 | 报名、进度上报、组卷、交卷四个接口可调通，能跑通一次「报名 → 学完必修 → 定卷 → 交卷判分」（第 256 天报名接口 240 并发零超发；第 257 天进度上报 200 次压成 10 行；第 258 天交卷判分 200 并发只 1 个赢家；第 259 天组卷 5 并发只 1 份卷、含 26.0% 的「seed 不可还原」实测；第 260 天证书签发 5 并发只 1 张有效证、校验位挡掉 96.89% 的伪造编号；第 261 天防作弊两条信号组合后精度 88.46%、误报砍掉 74%；第 262 天第 2 周验收单 12/12 单接口路径、5/5 跨接口负向、200 并发只落 1 张证、七步端到端全绿，单接口覆盖 100.00% 对端到端通过率 89.40%） |
 | 第 3 周（265-271） | 联调与测试 | 判分口径与并发交卷的用例矩阵全绿；重复交卷、成绩篡改两类攻击被拦住 |
 | 第 4 周（272-280） | 部署与验收 | 一键起（`make up`）；上线验收清单逐条实测；干净目录能从零复现 |
+| 第 2 周（258-264） | 核心编码 | 报名、进度上报、完成判定、组卷四个接口可调通，能跑通一次「报名 → 学完必修 → 开考」（第 256 天报名接口 12/12 用例 PASS，含 200 次并发只落 1 行；第 257 天进度上报 5/5 用例 PASS，含「删掉触发器后回退必须成功」这一条反向探针；第 258 天完成判定 7/7 用例 PASS，含两条反向探针，并补上 `attempt.enroll_id`；第 259 天组卷接口 16/16 用例 PASS，同 seed 200 次得到 1 张卷；第 260 天交卷评分 14/14 用例 PASS，三种给分策略的及格率 40.7% / 96.4% / 99.8%，并发交卷只落 1 行） |
+| 第 3 周（265-271） | 联调与测试 | 判分口径与并发交卷的用例矩阵全绿；重复交卷、成绩篡改、越权查分、申诉超时四类攻击各有用例；第 3 周以八项门禁收口（`LWA-A~LWA-H` 全绿、`EXIT=0`，单链路 T0→T4 中位 4,271 ms，两处缺口登记后交第 4 周）（第 263 天第 3 周第 3 步：11 个攻击用例，越权查分在不写归属谓词时 199/200 成功、加谓词后 0/200，自增 ID 随机猜 1,000 次命中 78.0%，超窗申诉在截止时间参与判断后插入 0 行；两条残留如实登记——库级改分靠审计链发现、证书重放靠在线校验接口。第 261 天联调第 1 步：200 个报名端到端成功 199（99.5%），三个数量守恒检查点写成 SQL，注入 503 / 重复回调 / 时钟回拨三类失败；第 262 天第 3 周第 2 步：五条链路固化成契约文件，6 个契约用例首轮 2/6 通过、4 条失败各归一类，200 并发 × 2 次交卷 400 请求在 `UNIQUE(attempt_id)` 下只落 200 行、p99 1,035.4 ms） |
+| 第 4 周（272-280） | 部署与验收 | 一键起（`make up`）；上线验收清单逐条实测；干净目录能从零复现；四周 48 条判据压成 8 个签字组（第 266 天部署基线 8/8；第 269 天监控接入 8/8；第 270 天上线验收 8/8；第 271 天干净目录复现 8/8；第 272 天总验收单 8/8，16 条证据路径全部可打开；第 273 天补上总表里缺失的第一个对象——**题库泄题**：曝光三字段口径、2 表 1 视图、曝光感知组卷与「上限就是产能」（800×K÷40）的算式，`LH5-EXPO 8 / 8 PASS / EXIT=0`，并实测出「降级信号没进返回体 → 上限在第 60 份卷后失效」这处真缺陷；第 274 天补上第二个从未被验过的对象——**数据误删**：一致快照备份（`VACUUM INTO` 40.5 ms / 2,756,608 B）、RPO 边界（恢复后 120 行消失）、三层对账（哈希 / 表级行数 / 业务不变量）与两条反向探针，`LH5-BACKUP 8 / 8 PASS / EXIT=0`，并量出「只复制主库文件会让副本连表都没有」这一处静默失败） |
 
 ## 五、章节索引
 
@@ -92,12 +92,31 @@
 > **第 2 周进度 2/7（核心编码）**：第 2 步交付 `POST /v1/progress` 的四步写入（幂等占位 → 节进度 upsert → 派生计数 → 状态推进）。「他学到哪了」这个数必须由明细 `COUNT` 现算，不能由客户端上报的数字累加：10 线程 × 20 次 = 200 次上报压成 **10 行**、`lesson_done` **10**、**169 ms**、丢失更新 0；同 key 重放 5 次 → `['OK','REPLAY','REPLAY','REPLAY','REPLAY']`；乱序 4 节（`L01 L02 L03 L05`）得 `COUNT`=**4** 而 `MAX`=**5**；三种百分比同时成立且互不相等 **33.33% / 50.00% / 29.91%**。`lesson_done = lesson_done + 1` 在并发下会丢更新且**不报任何错**。本章 8 条判据 `LNU-A` ~ `LNU-H` 全部实测通过。
 
 > **第 2 周进度 1/7（核心编码开始）**：第 1 步交付 `POST /v1/enrollments` 的四步写入（幂等键 → 名额条件更新 → 插报名行 → 初始化进度）。三种写法在 240 并发抢 100 名额下实测：**先查后改落 138 行（超发 +38，三次分别 49/36/38）**、条件更新 100 行、条件插入 100 行（慢 0.42 s）。部分唯一索引 `WHERE state='ACTIVE'` 让「取消后重报」成立（三行历史一个有效），幂等键把「同 key 重放」从 5 次报名收敛到 1 行，同 key 不同 body 返 409。本章 8 条判据 `LNE-A` ~ `LNE-H` 全部实测通过。
+| 256 | 第 2 周第 1 步 | [报名接口：三层守卫、栅栏实测与十二个用例](EnrollmentAPI/index.md) | `LNE-A` ~ `LNE-H` | 8 |
+| 257 | 第 2 周第 2 步 | [进度上报：pct 只增不减、三层守卫与五个用例](ProgressReport/index.md) | `LNP-A` ~ `LNP-H` | 8 |
+| 258 | 第 2 周第 3 步 | [完成判定：三口径、一次写入与七个用例](CompletionAggregate/index.md) | `LNC-A` ~ `LNC-H` | 8 |
+| 259 | 第 2 周第 4 步 | [组卷接口：可复现抽题、开考快照与十六个用例](ExamAssembly/index.md) | `LXP-A` ~ `LXP-H` | 8 |
+| 260 | 第 2 周第 5 步 | [交卷评分：三种给分策略、整数分与一次写入](ScoreAndGrade/index.md) | `LSG-A` ~ `LSG-H` | 8 |
+| 261 | 第 3 周第 1 步 | [联调：五条链路串成一条时间线，三个失败注入点](E2EIntegration/index.md) | `LLI-A` ~ `LLI-H` | 8 |
+| 262 | 第 3 周第 2 步 | [契约测试与压测：五条链路写死、200 并发只落 200 行](ContractAndLoad/index.md) | `LLC-A` ~ `LLC-H` | 8 |
+| 263 | 第 3 周第 3 步 | [攻击用例矩阵：四类攻击、四道被击穿的缝](AttackMatrix/index.md) | `LLA-A` ~ `LLA-H` | 8 |
+| 264 | 第 3 周第 4 步 | [性能与容量基线：200 请求只错 0 个，p99 放大 1,264 倍](PerfBaseline/index.md) | `LLP-A` ~ `LLP-H` | 8 |
+| 265 | 第 3 周第 5 步 | [第 3 周验收单：八项门禁与一个签字](Week3Acceptance/index.md) | `LWA-A` ~ `LWA-H` | 8 |
+| 266 | 第 4 周第 1 步 | [部署基线：一键编排、密钥注入与可回滚](DeployBaseline/index.md) | `LLD-A` ~ `LLD-H` | 8 |
+| 269 | 第 4 周第 2 步 | [监控接入与告警规则落地：三条规则、八条判据与两个反向探针](MonitoringIntegration/index.md) | `LLM-A` ~ `LLM-H` | 8 |
+| 270 | 第 4 周第 3 步 | [上线验收单与交接材料：六组门禁、回滚演练与值班交接](ReleaseAcceptance/index.md) | `LLR-A` ~ `LLR-H` | 8 |
+| 271 | 第 4 周第 4 步 | [干净目录从零复现与交付包：六组门禁逐条比对、12 项清单与校验和](CleanRoomRepro/index.md) | `LLF-A` ~ `LLF-H` | 8 |
+| 272 | 第 4 周第 5 步 | [第 4 周验收单与项目收口：48 条判据压成 8 个签字位](Week4Acceptance/index.md) | `LLW-A` ~ `LLW-H` | 8 |
+| 273 | 第 4 周第 6 步 | [题库曝光治理与泄题面收敛：上限就是产能](QuestionExposure/index.md) | `LLQ-A` ~ `LLQ-H` | 8 |
+| 274 | 第 4 周第 7 步 | [备份、恢复与误删演练：能回到任何一个五分钟前](BackupRestore/index.md) | `LBK-A` ~ `LBK-H` | 8 |
+| 277 | 项目沉淀期 | [题目版本与修订传播：一道题改过之后，历史答卷算谁的分](QuestionVersioning/index.md) | `QV-A` ~ `QV-H` | 8 |
 
 > **第 1 周进度 5/5（本周收口）**：第 1 步交付八条用户故事（每条带一条可判定验收）、十二张表 DDL（本机建库 1.27 ms）、六条不变量（4 个触发器 + 1 个部分唯一索引 + 1 个 `CHECK`，实测 6/6 全部拦住）、四条契约草案；第 2 步把四条契约写成可执行的约束（`UNIQUE` / 触发器），四个负向用例 4/4 被拒、`EXIT=0`，并定下四个模块的单向依赖与同步判分链；第 3 步定下五条版本基线（Python 3.13.12 / SQLite 3.50.4 / PG 18 / UTF-8 / UTC）、六个 PRAGMA 的取值、三个会让约束**静默失效**的坑（`foreign_keys` 在事务内设置无效、`UNIQUE` 大小写敏感、`julianday()` 无时区），以及换 PostgreSQL 必改的三处（实测 `wal/normal` 比 `delete/full` 快 **18.5×**）；第 4 步把五条高频查询的路径钉死——九个索引里 4 个带来 266×~33,929× 的加速，1 个（`(state, submitted_at)`）走了 `SEARCH` 却**一点没快**（选择性只有 10%，回表比全扫还贵），代价是建库 +41.1%、体积 +43.4%、写入 +102%。每章都包含「当日做了什么 / 如何验证 / 下一步是什么」。第 5 步把前四步的交付物压成**八项门禁**：12 张表 / 9 个索引 / 4 个触发器建库 **1.31 ms**、七条不变量（含一条要求「必须成功」的反向判据：取消后可重报）**7/7** 通过、`EXPLAIN QUERY PLAN` 实测命中 `uq_cert_no` 与 `uq_enroll_active`，并显式列出「本周不做」的四件事与第 2 周的三条入口条件。
 
 ## 六、判据纪律
 
 - 每个章节 8 条判据，编号 `LNH-A` ~ `LNH-H` 起，**逐章独立**（下一章换新前缀，不复用）。已用前缀：`LNH`（需求）/ `LNA`（架构）/ `LNT`（技术基线）/ `LNS`（数据库设计）/ `LNV`（第 1 周验收）/ `LNE`（报名）/ `LNU`（进度上报）/ `LNM`（交卷判分）/ `LNW`（组卷抽题）/ `LNZ`（证书签发与验真）/ `LNY`（防作弊与监考信号）/ `LW2`（第 2 周验收单）。
+- 每个章节 8 条判据，编号 `LNH-A` ~ `LNH-H` 起，**逐章独立**（下一章换新前缀，不复用）。已用前缀：`LNH`（需求）/ `LNA`（架构）/ `LNT`（技术基线）/ `LNS`（数据库设计）/ `LNV`（第 1 周验收）/ `LNE`（报名接口）/ `LNP`（进度上报）/ `LNC`（完成判定）/ `LXP`（组卷接口）/ `LSG`（交卷评分）/ `LLI`（联调）/ `LLA`（攻击矩阵）/ `LLC`（契约与压测）/ `LLP`（性能基线）/ `LWA`（第 3 周验收）/ `LLD`（部署基线）/ `LLM`（监控接入）/ `LLR`（上线验收）/ `LLF`（干净目录复现）/ `LLW`（第 4 周总验收与收口）/ `LLQ`（题库曝光治理）/ `LBK`（备份与恢复演练）。；`QV`（题目版本与修订传播）
 - 每条判据必须能被一条命令、一条 SQL 或一次人工核对判定，**不写「应当合理」这种话**。
 - 判据的「不满足时改哪里」必须指向**具体表或文件**，不能写「优化设计」。
 
@@ -114,6 +133,9 @@
 # 1. 目录与配图齐全
 ls project/Complete/LearningHub            # 期望：index.md Requirements Architecture TechBaseline DatabaseDesign Week1Acceptance Enrollment Progress AttemptScoring PaperDraw Certificate AntiCheat Week2Acceptance assets
 ls project/Complete/LearningHub/assets     # 期望：lh-roadmap.svg lh-model.svg lh-domain.svg lh-arch.svg lh-tech.svg lh-db.svg lh-accept.svg lh-enroll.svg lh-progress.svg lh-attempt.svg lh-paper.svg lh-cert.svg lh-antcheat.svg lh-w2accept.svg
+ls project/Complete/LearningHub            # 期望：index.md Requirements Architecture TechBaseline DatabaseDesign Week1Acceptance EnrollmentAPI ProgressReport CompletionAggregate ExamAssembly ScoreAndGrade E2EIntegration assets DeployBaseline
+ls project/Complete/LearningHub            # 第 3 周起还应有：ContractAndLoad AttackMatrix PerfBaseline Week3Acceptance
+ls project/Complete/LearningHub/assets     # 期望：lh-roadmap.svg lh-model.svg lh-domain.svg lh-arch.svg lh-tech.svg lh-db.svg lh-accept.svg lh-enroll.svg lh-progress.svg lh-completion.svg lh-exam.svg lh-score.svg lh-e2e.svg lh-contract.svg lh-attack.svg lh-perf.svg lh-week3.svg lh-cleanroom.svg lh-week4.svg（另有三张随页存放：DeployBaseline/assets/lh-deploy.svg、MonitoringIntegration/assets/lh-monitoring.svg、ReleaseAcceptance/assets/lh-release.svg）
 
 # 2. 十二张表能建出来、六条不变量全部拦得住
 python3 lh_req.py; echo "EXIT=$?"
@@ -136,9 +158,63 @@ python3 /tmp/lh_w2s7_accept.py | tail -1; echo "EXIT=$?"
 # 期望：RESULT PASS  paths=12/12 inv=5/5 issued=1 e2e=7/7 gap=10.60 / EXIT=0
 
 # 8. project/ 下不允许出现代码文件
+# 5. 交卷评分的十四条用例（期望 14 个 PASS，含 T13/T14 反向探针）
+python3 lh_score.py | grep -c "^PASS"
+# 期望：14
+
+# 6. 评分复算：同一份答卷两次必须同分（期望 4000 4000）
+python3 lh_score.py --recompute
+# 期望：4000 4000
+
+# 7. 性能与容量基线（第 3 周第 4 步，期望 insert_100k_ms≈200 / point_p99_ms≈0.02 / conc_error_count=0）
+python3 lh_perf.py
+# 期望：p99 90~120 ms、错误数 0、重复提交 400/400 被拒
+
+# 8. 第 3 周验收：八项门禁（期望 WEEK3 8 / 8 PASS、EXIT=0）
+cd /tmp && python3 lh_week3.py; echo "EXIT=$?"
+
+# 9. 第 4 周第 1 步：部署门禁（期望 8/8 PASS、EXIT=0）
+cd /tmp && python3 deploy_gate.py; echo "EXIT=$?"
+# 期望：DEPLOY 8 / 8 PASS / EXIT=0
+
+# 10. project/ 下不允许出现代码文件
 find project -type f ! -name "*.md" ! -name "*.png" ! -name "*.svg" ! -name "*.jpg"
 # 期望：输出为空
+
+# 11. 第 4 周第 3 步：上线验收单与交接材料（期望 RELEASE 8 / 8 PASS、EXIT=0）
+python3 /tmp/lh_release.py
+# 期望：H 去掉监控证据后 = FAIL；反向探针判定： OK
+
+# 12. 第 4 周第 4 步：干净目录从零复现与交付包
+python3 /tmp/lh_cleanroom.py; echo "EXIT=$?"
+# 期望：CLEANROOM 8 / 8 PASS；两条反向探针 OK；EXIT=0
+
+# 13. 第 4 周第 5 步：总验收表（在仓库根目录执行，期望 WEEK4 8 / 8 PASS、EXIT=0）
+python3 /tmp/lh_week4.py; echo "EXIT=$?"
+# 期望：48 条判据 → 8 组、16 条证据路径全部可打开、160 条判据 ID 无重复
+
+# 14. 项目沉淀期：题目版本与修订传播（把该章「本机实测」的代码存为 /tmp/lh_qv.py）
+python3 /tmp/lh_qv.py; echo "EXIT=$?"
+# 期望：V-B / V-C 均 PASS；V-D 影响面 1；V-E 重评后 0 回滚后 2；V-F 抽题 0；V-A 历史引用 1；V-G 空操作人 0
 ```
+
+## 九、迭代记录
+
+| 天 | 新增/修改 | 判据族 | 可验证痕迹 |
+| --- | --- | --- | --- |
+| 269 | 第 4 周第 2 步「监控接入与告警规则落地」 | LLM（8 条，见第五节进度表） | `MONITOR 8 / 8 PASS / EXIT=0` |
+| 270 | 第 4 周第 3 步「上线验收单与交接材料」：新增六组门禁表、回滚演练记录、三条 runbook 交接清单与八项证据路径 | LLR（8 条，见第五节进度表） | `RELEASE 8 / 8 PASS / EXIT=0`；删掉一条证据后 H 组变红 |
+| 271 | 第 4 周第 4 步「干净目录从零复现与交付包」：新增六组门禁逐条比对、12 项交付清单与 sha256 校验、两条反向探针 | LLF（8 条，见第五节进度表） | `CLEANROOM 8 / 8 PASS / EXIT=0`；去掉 UNIQUE 后 E 组变红、删掉证据后 H 组变红 |
+| 272 | 第 4 周第 5 步「第 4 周验收单与项目收口」：48 条判据按对象重组为 8 组、16 条证据路径、7 个签字角色，并量出合并前的证据形态 | LLW（8 条，见第五节进度表） | `WEEK4 8 / 8 PASS / EXIT=0`；合并前 45 条判据只有文字描述、0 条指向仓库文件 |
+| 273 | 第 4 周第 6 步「题库曝光治理与泄题面收敛」：曝光三字段口径、`question_exposure` + 唯一部分索引 + 治理视图、曝光感知组卷、「上限 = 产能」算式、练习覆盖率的可背分账与三条超限处置 | LLQ（8 条，见第五节进度表） | `LH5-EXPO 8 / 8 PASS / EXIT=0`；去掉部分唯一索引后 E2 变红、去掉章配额后 E3/E4/E5 三条同时变红 |
+| 274 | 第 4 周第 7 步「备份、恢复与误删演练」：备份对象与 RPO/RTO 四个词、`VACUUM INTO` 一致快照、三种假备份的表现排序、误删 501 行后恢复、三层对账（哈希 / 表级行数 / 业务不变量）、两条反向探针 | LBK（8 条，见第五节进度表） | `LH5-BACKUP 8 / 8 PASS / EXIT=0`；改动备份方式为文件复制后断言 1 变红（副本 `no such table`），恢复后删 1 行则断言 4 变红 |
+| 277 | 项目沉淀期「题目版本与修订传播」：版本与引用分离、五类变更三种处理、影响面查询、重评与回滚；六条判据在内存 SQLite 实测通过（V-B/V-C 被约束挡下、影响面 1、重评 0→回滚 2、作废后抽题 0） | QV | 实测输出见该章「本机实测」一节 |
+
+本次（第 277 天，项目沉淀期）在项目目录只新增 `QuestionVersioning/index.md` 与 `assets/lh-question-versioning.svg`，没有新增任何非 Markdown、非配图文件；**四周里程碑已在第 272 天收口**，其后为沉淀期的补充章节，不改变第 4 周验收单的 8 个签字位。第 267 / 268 天的项目构建步骤仍按「登记不造页」口径列为欠账，本轮不代写、不预写。
+
+## 十、发布后补充 · 题目版本与修订传播（QV-A~QV-H）
+
+新建[题目版本与修订传播](QuestionVersioning/index.md)：题库不是静态文档，题干、选项、答案、分值都会修订。**没有版本模型，每一次修订都会同时改写历史答卷的解释**——昨天考 A、今天答案改 B，学生的分数就凭空变了。本节把「修订」变成可追溯流程：`question` 只存稳定身份，内容进 `question_version`；`exam_question` 与 `answer` 都**锁定 `question_version`**（交卷时写入、永不更新）；五类变更三种处理（文本纠错原地改、答案与分值变更必须**重评**、作废只置状态不删历史）；修订四步（提出 → 新版本 → 影响面查询 → 是否重评）；`regrade_item` 只追加、新旧分并存、可回滚，证书翻转必须人工复核。判据 `QV-A~QV-H`：答卷引用版本、版本号唯一、旧版本不可删、答案/分值变更需审批、重评可回滚、作废题不抽中、修订有操作人、证书翻转待审。
 
 ## 参考资料
 

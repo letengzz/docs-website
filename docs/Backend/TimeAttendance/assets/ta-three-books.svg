@@ -1,23 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-label="三个出勤口径">
-<title>三个出勤口径</title>
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker></defs>
-<rect x="0" y="0" width="960" height="340" fill="#ffffff"/>
-<text x="28" y="34" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#0f172a" font-weight="700">三个「出勤」：应出勤 / 班内实出 / 认账</text>
-<text x="28" y="56" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569">三者都叫「工时」，差 6,878 小时（5.08%）——报表上永远是「差不多」</text>
-<text x="28" y="112" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0f172a" font-weight="600" text-anchor="start">应出勤（排班净工时 − 已销班请假）</text>
-<rect x="250" y="96" width="560" height="26" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
-<rect x="250" y="96" width="560.0" height="26" rx="4" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.2"/>
-<text x="820" y="114" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0369a1" font-weight="700" text-anchor="start">135,361 h</text>
-<text x="28" y="188" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0f172a" font-weight="600" text-anchor="start">班内实出（打卡裁到班次窗口）</text>
-<rect x="250" y="172" width="560" height="26" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
-<rect x="250" y="172" width="531.5" height="26" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
-<text x="820" y="190" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#15803d" font-weight="700" text-anchor="start">128,483 h</text>
-<text x="28" y="264" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0f172a" font-weight="600" text-anchor="start">认账（实出 + 认定加班，给薪酬）</text>
-<rect x="250" y="248" width="560" height="26" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
-<rect x="250" y="248" width="550.0" height="26" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.2"/>
-<text x="820" y="266" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#6d28d9" font-weight="700" text-anchor="start">132,937 h</text>
-<line x1="781.54512747394" y1="96" x2="781.54512747394" y2="268" stroke="#be123c" stroke-width="1.2" stroke-dasharray="4 3"/>
-<text x="777.54512747394" y="292" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#be123c" font-weight="600" text-anchor="end">实出 / 应出 = 94.92%</text>
-<text x="28" y="292" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#be123c" font-weight="600" text-anchor="start">缺口 6,878 h = 缺卡整天算不出 6,377 h（821 条）+ 迟到早退 501 h</text>
-<text x="28" y="314" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" font-weight="400" text-anchor="start">认账 − 实出 = 4,454 h 认定加班；认账 − 应出 = −2,424 h，说明「少上但多干」同时存在，净额掩盖了两个方向。</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" width="820" height="430" role="img">
+<title>三个「出勤」与一条恒等式</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94A3B8"/></marker></defs>
+<rect x="0" y="0" width="820" height="430" fill="#FFFFFF"/>
+<text x="40" y="40" font-size="18" font-weight="700" fill="#1F2937">三个「出勤」与一条恒等式</text>
+<text x="40" y="64" font-size="13" fill="#6B7280">三个口径的差额来自三处，每一处都可单独对账</text>
+<rect x="30" y="100" width="240" height="84" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="150.0" y="137.1" text-anchor="middle" font-size="13" font-weight="600" fill="#1F2937">应出勤 135,361 h</text>
+<text x="150.0" y="156.1" text-anchor="middle" font-size="13" font-weight="400" fill="#1F2937">Σ 排班净工时 − 已销班请假</text>
+<rect x="290" y="100" width="240" height="84" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+<text x="410.0" y="137.1" text-anchor="middle" font-size="13" font-weight="600" fill="#1F2937">班内实出 128,483 h</text>
+<text x="410.0" y="156.1" text-anchor="middle" font-size="13" font-weight="400" fill="#1F2937">Σ clip(下班−上班, 班窗) − 休息</text>
+<rect x="550" y="100" width="240" height="84" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+<text x="670.0" y="137.1" text-anchor="middle" font-size="13" font-weight="600" fill="#1F2937">认账 132,937 h</text>
+<text x="670.0" y="156.1" text-anchor="middle" font-size="13" font-weight="400" fill="#1F2937">班内实出 + 加班 − 扣减</text>
+<line x1="270" y1="142" x2="286" y2="142" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="530" y1="142" x2="546" y2="142" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="578" y="212" font-size="12" fill="#6B7280">+ 认定加班</text>
+<text x="578" y="232" font-size="12" fill="#6B7280">− 迟到早退扣减</text>
+<rect x="30" y="260" width="760" height="60" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="410.0" y="294.6" text-anchor="middle" font-size="13" font-weight="600" fill="#1F2937">应出勤 − 班内实出 = 缺卡整天损失 + 迟到早退 + 未销班请假中未打卡的部分</text>
+<text x="30" y="356" font-size="13" fill="#1F2937">差额 6,878 h 不是「算错了」，是三类可解释的缺口之和；对不上时才说明有第四类。</text>
+<text x="30" y="380" font-size="12" fill="#6B7280">口径读法：排班看应出勤、员工看班内实出、薪酬看认账——三者永远不相等，相等才要查。</text>
 </svg>

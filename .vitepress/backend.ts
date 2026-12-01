@@ -16,25 +16,6 @@ export const HotelPMS = [
     ],
   },
 ];
-// 发票与增值税合规
-export const TaxInvoice = [
-  {
-    text: "发票与增值税合规工程",
-    link: "/docs/Backend/TaxInvoice/index.md",
-    items: [
-      { text: "总览：七段发票链与五个「税额」", link: "/docs/Backend/TaxInvoice/Overview/index.md" },
-      { text: "发票模型与 20 位号码", link: "/docs/Backend/TaxInvoice/InvoiceModel/index.md" },
-      { text: "开具、交付与额度", link: "/docs/Backend/TaxInvoice/Issuance/index.md" },
-      { text: "价税分离与税额计算", link: "/docs/Backend/TaxInvoice/PriceTaxSplit/index.md" },
-      { text: "用途确认与进项抵扣", link: "/docs/Backend/TaxInvoice/InputCredit/index.md" },
-      { text: "申报、对账与度量", link: "/docs/Backend/TaxInvoice/Filing/index.md" },
-      { text: "红冲与作废", link: "/docs/Backend/TaxInvoice/RedFlush/index.md" },
-      { text: "归档、查验与举证", link: "/docs/Backend/TaxInvoice/Archive/index.md" },
-      { text: "实战：开票到申报的闭环", link: "/docs/Backend/TaxInvoice/Practice/index.md" },
-      { text: "常见问题与分诊", link: "/docs/Backend/TaxInvoice/FAQ/index.md" },
-    ],
-  },
-];
 // 医保结算与 DRG 付费
 export const MedicalSettlement = [
   {
@@ -277,6 +258,9 @@ export const Java = [
                 { text: "SpringBoot 整合框架", link: "/docs/Backend/Java/Frame/SpringBoot/v3/Integration/index.md" },
                 { text: "SpringBoot 整合 screw", link: "/docs/Backend/Java/Frame/SpringBoot/v3/Integration/screw/index.md" },
                 { text: "SpringBoot 远程调用", link: "/docs/Backend/Java/Frame/SpringBoot/v3/Remote/index.md" },
+                { text: "SpringBoot 3 变化与新特性", link: "/docs/Backend/Java/Frame/SpringBoot/v3/Diff/index.md" },
+                { text: "SpringBoot 邮件发送", link: "/docs/Backend/Java/Frame/SpringBoot/v3/Email/index.md" },
+                { text: "SpringBoot 重试", link: "/docs/Backend/Java/Frame/SpringBoot/v3/Retry/index.md" },
                 { text: "SpringBoot Web开发", link: "/docs/Backend/Java/Frame/SpringBoot/v3/Web/index.md", collapsed: true, items: [
                   { text: "单体项目跨域问题", link: "/docs/Backend/Java/Frame/SpringBoot/v3/Web/CORS/index.md" },
                   { text: "拦截器", link: "/docs/Backend/Java/Frame/SpringBoot/v3/Web/Interceptor/index.md" },
@@ -1573,18 +1557,9 @@ export const ExpenseReimbursement = [
 export const TimeAttendance = [
   {
     text: "考勤排班与工时核算工程",
-    link: "/docs/Backend/TimeAttendance/index.md",
+    link: "/docs/Backend/TimeAttendance/Overview/index.md",
     items: [
       { text: "总览：七段链与三个「出勤」", link: "/docs/Backend/TimeAttendance/Overview/index.md" },
-      { text: "班次模型：一天从几点开始", link: "/docs/Backend/TimeAttendance/ShiftModel/index.md" },
-      { text: "排班计划：三条合规线与一个空洞", link: "/docs/Backend/TimeAttendance/Scheduling/index.md" },
-      { text: "打卡采集：四个证据维度", link: "/docs/Backend/TimeAttendance/PunchCapture/index.md" },
-      { text: "请假与销班：两条时间线", link: "/docs/Backend/TimeAttendance/LeaveSync/index.md" },
-      { text: "加班与调休：三个数、五道闸", link: "/docs/Backend/TimeAttendance/Overtime/index.md" },
-      { text: "补卡与更正：能回溯的改写", link: "/docs/Backend/TimeAttendance/Correction/index.md" },
-      { text: "日结、汇总与出账", link: "/docs/Backend/TimeAttendance/WorkHourLedger/index.md" },
-      { text: "实战：七张表、三个触发器、九条断言", link: "/docs/Backend/TimeAttendance/Practice/index.md" },
-      { text: "常见问题与分诊", link: "/docs/Backend/TimeAttendance/FAQ/index.md" },
     ],
   },
 ];
@@ -1712,24 +1687,19 @@ export const QualityManagement = [
 // 反洗钱与可疑交易监测工程
 export const AMLCompliance = [
   {
-    text: "反洗钱与可疑交易监测工程",
-    link: "/docs/Backend/AMLCompliance/index.md",
-    items: [
-      { text: "总览：七段链与三个「可疑」", link: "/docs/Backend/AMLCompliance/Overview/index.md" },
-      { text: "客户尽职调查与受益所有人", link: "/docs/Backend/AMLCompliance/DueDiligence/index.md" },
-      { text: "名单与制裁筛查", link: "/docs/Backend/AMLCompliance/Screening/index.md" },
-      { text: "交易监测规则与窗口", link: "/docs/Backend/AMLCompliance/Monitoring/index.md" },
-      { text: "预警分诊与案件", link: "/docs/Backend/AMLCompliance/AlertTriage/index.md" },
-      { text: "调查取证与资金网络", link: "/docs/Backend/AMLCompliance/CaseInvestigation/index.md" },
-      { text: "大额与可疑报送", link: "/docs/Backend/AMLCompliance/Reporting/index.md" },
-      { text: "治理、指标与回溯", link: "/docs/Backend/AMLCompliance/Governance/index.md" },
-      { text: "实战：九张表、五个触发器、十八条断言", link: "/docs/Backend/AMLCompliance/Practice/index.md" },
-      { text: "常见问题与自查清单", link: "/docs/Backend/AMLCompliance/FAQ/index.md" },
-    ],
+    text: "反洗钱与可疑交易监测工程（页面待补）",
+    items: [],
   },
 ];
 
-// 学籍、选课与排课工程
+// 台账已登记欠账：目录与全部 git 历史中都不存在，保留占位而不造页
+export const LoanServicing = [
+  {
+    text: "信贷放款与还款服务工程（页面待补）",
+    items: [],
+  },
+];
+
 export const AcademicAffairs = [
   {
     text: "学籍、选课与排课工程",
@@ -1941,6 +1911,230 @@ export const MasterDataHub = [
       { text: "对账四形状与净额陷阱", link: "/docs/Backend/MasterDataHub/Reconciliation/index.md" },
       { text: "实战：九表三触发器十三条断言", link: "/docs/Backend/MasterDataHub/Practice/index.md" },
       { text: "常见问题与分诊", link: "/docs/Backend/MasterDataHub/FAQ/index.md" },
+    ],
+  },
+];
+
+// 税务与发票工程
+export const TaxInvoice = [
+  {
+    text: "税务与发票工程",
+    link: "/docs/Backend/TaxInvoice/index.md",
+    items: [
+      { text: "总览：七段链、三个「多少钱」与五个安静的失败", link: "/docs/Backend/TaxInvoice/Overview/index.md" },
+      { text: "税目与税率：一张有生效期的台账", link: "/docs/Backend/TaxInvoice/TaxCatalog/index.md" },
+      { text: "价税分离：切分点比公式重要", link: "/docs/Backend/TaxInvoice/PriceTaxSplit/index.md" },
+      { text: "开具：号码、额度与要素", link: "/docs/Backend/TaxInvoice/InvoiceIssue/index.md" },
+      { text: "红冲与作废：钱已经出去了还能改", link: "/docs/Backend/TaxInvoice/RedFlush/index.md" },
+      { text: "进项抵扣：勾选、转出与留抵", link: "/docs/Backend/TaxInvoice/InputDeduction/index.md" },
+      { text: "申报：销项、进项与留抵的闭环", link: "/docs/Backend/TaxInvoice/TaxFiling/index.md" },
+      { text: "比对：账、票、税三套数", link: "/docs/Backend/TaxInvoice/Reconciliation/index.md" },
+      { text: "实战：十张表、十八条约束与十六项断言", link: "/docs/Backend/TaxInvoice/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/TaxInvoice/FAQ/index.md" },
+    ],
+  },
+];
+
+// 内容审核与安全策略工程
+export const ContentModeration = [
+  {
+    text: "内容审核与安全策略工程",
+    link: "/docs/Backend/ContentModeration/index.md",
+    items: [
+      { text: "总览：四条边界、五个安静的失败与最小起步", link: "/docs/Backend/ContentModeration/Overview/index.md" },
+      { text: "接入与提交契约：同一条内容只该被审一次", link: "/docs/Backend/ContentModeration/Intake/index.md" },
+      { text: "文本对抗与归一化：救回 5 类变体，漏掉 1 类", link: "/docs/Backend/ContentModeration/TextNormalization/index.md" },
+      { text: "媒体审核：抽帧密度就是漏放率", link: "/docs/Backend/ContentModeration/MediaModeration/index.md" },
+      { text: "策略判定与阈值：两条线，不是一个数", link: "/docs/Backend/ContentModeration/PolicyVerdict/index.md" },
+      { text: "人审队列：ρ 超过 0.85 之后，加人不线性", link: "/docs/Backend/ContentModeration/ReviewQueue/index.md" },
+      { text: "处置与撤销：删了之后怎么放回来", link: "/docs/Backend/ContentModeration/Enforcement/index.md" },
+      { text: "度量与成本：四个数，缺一个就会被单独解释", link: "/docs/Backend/ContentModeration/Metrics/index.md" },
+      { text: "实战：十三张表、四条触发器与十六项断言", link: "/docs/Backend/ContentModeration/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/ContentModeration/FAQ/index.md" },
+    ],
+  },
+];
+
+// 告警判定与响应工程
+export const AlertJudgment = [
+  {
+    text: "告警判定与响应工程",
+    link: "/docs/Backend/AlertJudgment/index.md",
+    items: [
+      { text: "总览：三个「这条告警」与五个安静的失败", link: "/docs/Backend/AlertJudgment/Overview/index.md" },
+      { text: "评估时刻与窗口：你读到的不是「现在」", link: "/docs/Backend/AlertJudgment/EvaluationWindow/index.md" },
+      { text: "规则状态机与 for：点数怎么变事件数", link: "/docs/Backend/AlertJudgment/RuleState/index.md" },
+      { text: "指纹与告警身份：一条，还是一串", link: "/docs/Backend/AlertJudgment/Fingerprint/index.md" },
+      { text: "分组与通知聚合：分组键才是主开关", link: "/docs/Backend/AlertJudgment/Grouping/index.md" },
+      { text: "抑制与静默：让一部分告警不说话", link: "/docs/Backend/AlertJudgment/Inhibition/index.md" },
+      { text: "路由、值班与升级：从发出去到有人负责", link: "/docs/Backend/AlertJudgment/Routing/index.md" },
+      { text: "噪声治理与告警预算：精度不是调出来的", link: "/docs/Backend/AlertJudgment/Noise/index.md" },
+      { text: "恢复判定与闭环：早关一次等于开两次单", link: "/docs/Backend/AlertJudgment/Recovery/index.md" },
+      { text: "实战：九张表、三条触发器与九条断言", link: "/docs/Backend/AlertJudgment/Practice/index.md" },
+      { text: "常见问题：八个判断题", link: "/docs/Backend/AlertJudgment/FAQ/index.md" },
+    ],
+  },
+];
+
+// 报表与自助分析工程
+export const ReportAnalytics = [
+  {
+    text: "报表与自助分析工程",
+    link: "/docs/Backend/ReportAnalytics/index.md",
+    items: [
+      { text: "总览：三个「这张报表」与五个安静的失败", link: "/docs/Backend/ReportAnalytics/Overview/index.md" },
+      { text: "报表定义与版本：发布即冻结", link: "/docs/Backend/ReportAnalytics/ReportDefinition/index.md" },
+      { text: "数据集、关联与粒度：一张报表的「分母」", link: "/docs/Backend/ReportAnalytics/DataSet/index.md" },
+      { text: "即席查询：预估、超时与分页", link: "/docs/Backend/ReportAnalytics/AdHocQuery/index.md" },
+      { text: "预聚合命中与缓存：只记命中率等于只记好消息", link: "/docs/Backend/ReportAnalytics/AggregateHit/index.md" },
+      { text: "下钻与行列级权限：过滤发生在哪一步", link: "/docs/Backend/ReportAnalytics/DrillPermission/index.md" },
+      { text: "导出、限额与脱敏：文件是最容易失控的副本", link: "/docs/Backend/ReportAnalytics/ExportQuota/index.md" },
+      { text: "订阅、快照与重发：发给谁、发哪一刻的数", link: "/docs/Backend/ReportAnalytics/ScheduleSnapshot/index.md" },
+      { text: "实战：六张表、两个触发器与八条断言", link: "/docs/Backend/ReportAnalytics/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/ReportAnalytics/FAQ/index.md" },
+    ],
+  },
+];
+
+// 审计留痕与合规取证工程
+export const AuditForensics = [
+  {
+    text: "审计留痕与合规取证工程",
+    link: "/docs/Backend/AuditForensics/index.md",
+    items: [
+      { text: "总览：三个「这条记录」与五个安静的失败", link: "/docs/Backend/AuditForensics/Overview/index.md" },
+      { text: "事件模型：留什么、留多细、留多久", link: "/docs/Backend/AuditForensics/EventModel/index.md" },
+      { text: "不可篡改：三档强度与「能证伪什么」", link: "/docs/Backend/AuditForensics/Immutability/index.md" },
+      { text: "完整性校验：全链、分段与截断盲区", link: "/docs/Backend/AuditForensics/IntegrityCheck/index.md" },
+      { text: "取证导出：证据包、清单与可复现", link: "/docs/Backend/AuditForensics/ForensicExport/index.md" },
+      { text: "保管链与时间线重建", link: "/docs/Backend/AuditForensics/CustodyChain/index.md" },
+      { text: "留存与销毁：法定保留撞上删除权", link: "/docs/Backend/AuditForensics/RetentionDisposal/index.md" },
+      { text: "四眼原则与审计访问", link: "/docs/Backend/AuditForensics/FourEyes/index.md" },
+      { text: "实战：十张表、七个触发器与十一条断言", link: "/docs/Backend/AuditForensics/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/AuditForensics/FAQ/index.md" },
+    ],
+  },
+];
+
+// 图数据与关系计算工程
+export const GraphRelation = [
+  {
+    text: "图数据与关系计算工程",
+    link: "/docs/Backend/GraphRelation/index.md",
+    items: [
+      { text: "总览：三个「这条关系」与五个安静的失败", link: "/docs/Backend/GraphRelation/Overview/index.md" },
+      { text: "关系建模：谁是节点、谁是边", link: "/docs/Backend/GraphRelation/RelationModel/index.md" },
+      { text: "边写入：双向、幂等与孤儿边", link: "/docs/Backend/GraphRelation/EdgeWrite/index.md" },
+      { text: "三种关系存储：邻接表、闭包表、物化路径", link: "/docs/Backend/GraphRelation/StorageForm/index.md" },
+      { text: "多跳遍历：终止性、放大与分层 BFS", link: "/docs/Backend/GraphRelation/Traversal/index.md" },
+      { text: "超点与切分：两万条出边的那一个节点", link: "/docs/Backend/GraphRelation/SuperNode/index.md" },
+      { text: "路径与中心性：最短路径、PageRank 与社区", link: "/docs/Backend/GraphRelation/PathAlgorithm/index.md" },
+      { text: "一致性与快照：读到的图是哪一刻的", link: "/docs/Backend/GraphRelation/Snapshot/index.md" },
+      { text: "服务化：在线多跳、预计算与超时预算", link: "/docs/Backend/GraphRelation/Serving/index.md" },
+      { text: "实战：七张表、两个触发器与十条断言", link: "/docs/Backend/GraphRelation/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/GraphRelation/FAQ/index.md" },
+    ],
+  },
+];
+
+// 离线批次与补数工程
+export const BatchPipeline = [
+  {
+    text: "离线批次与补数工程",
+    link: "/docs/Backend/BatchPipeline/index.md",
+    items: [
+      { text: "总览：三个日期、三种成功与五个安静的失败", link: "/docs/Backend/BatchPipeline/Overview/index.md" },
+      { text: "批次与实例：作业、运行、尝试与分区", link: "/docs/Backend/BatchPipeline/BatchInstance/index.md" },
+      { text: "分区写入：覆盖、空窗与原子提交", link: "/docs/Backend/BatchPipeline/PartitionWrite/index.md" },
+      { text: "依赖与就绪：任务级还是分区级", link: "/docs/Backend/BatchPipeline/Dependency/index.md" },
+      { text: "就绪与门禁：四条判据各自的盲区", link: "/docs/Backend/BatchPipeline/ReadinessGate/index.md" },
+      { text: "补数与回刷：级联、顺序与隔离", link: "/docs/Backend/BatchPipeline/Backfill/index.md" },
+      { text: "SLA 与就绪预算：07:00 之前的时间去哪了", link: "/docs/Backend/BatchPipeline/SlaBudget/index.md" },
+      { text: "重跑与对账：四个数怎么核平", link: "/docs/Backend/BatchPipeline/Reconcile/index.md" },
+      { text: "实战：十张表、五个触发器与十九条断言", link: "/docs/Backend/BatchPipeline/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/BatchPipeline/FAQ/index.md" },
+    ],
+  },
+];
+
+// 密钥与凭据管理工程（运行时层）
+export const SecretRuntime = [
+  {
+    text: "密钥与凭据管理工程",
+    link: "/docs/Backend/SecretRuntime/index.md",
+    items: [
+      { text: "总览：三个「这把密钥」与六个安静的失败", link: "/docs/Backend/SecretRuntime/Overview/index.md" },
+      { text: "密钥分层与信封加密：KEK、DEK 与密文格式", link: "/docs/Backend/SecretRuntime/Layering/index.md" },
+      { text: "版本绑定：密文必须自己说清用了哪把密钥", link: "/docs/Backend/SecretRuntime/VersionBinding/index.md" },
+      { text: "凭据分发与进程内缓存：TTL 是安全参数", link: "/docs/Backend/SecretRuntime/Distribution/index.md" },
+      { text: "轮换窗口：双版本并存期怎么定、怎么关", link: "/docs/Backend/SecretRuntime/RotationWindow/index.md" },
+      { text: "吊销传播：从「点了吊销」到「真的不能用」", link: "/docs/Backend/SecretRuntime/Revocation/index.md" },
+      { text: "重加密与旧版本保留：为什么密文比密钥活得久", link: "/docs/Backend/SecretRuntime/Rekey/index.md" },
+      { text: "泄露影响面：把「最小权限」算成一笔账", link: "/docs/Backend/SecretRuntime/BlastRadius/index.md" },
+      { text: "实战：十张表、四个触发器与十条断言", link: "/docs/Backend/SecretRuntime/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/SecretRuntime/FAQ/index.md" },
+    ],
+  },
+];
+
+// 全球化与时区本地化工程（服务端时间/地区层；含两个日期时间 API 版本目录）
+export const Globalization = [
+  {
+    text: "全球化与时区本地化工程",
+    link: "/docs/Backend/Globalization/index.md",
+    items: [
+      { text: "总览：三个「现在是几点」与六个安静的失败", link: "/docs/Backend/Globalization/Overview/index.md" },
+      { text: "时间模型：一行记录要回答的四个问题", link: "/docs/Backend/Globalization/TimeModel/index.md" },
+      { text: "时区与夏令时：折叠、间隙和固定偏移的账", link: "/docs/Backend/Globalization/TimeZoneDST/index.md" },
+      { text: "地区与语言协商：优先级链必须写死", link: "/docs/Backend/Globalization/LocaleNegotiation/index.md" },
+      { text: "营业日与日切：同一天不是同一个日期", link: "/docs/Backend/Globalization/CalendarAndCutoff/index.md" },
+      { text: "地区合规与数据驻留：驻留键是写入约束", link: "/docs/Backend/Globalization/RegionalCompliance/index.md" },
+      { text: "按地区灰度开通：一个 UTC 时刻，不是一个本地零点", link: "/docs/Backend/Globalization/RolloutByRegion/index.md" },
+      { text: "旧版日期时间 API（仅存量项目使用）", link: "/docs/Backend/Globalization/LegacyDateTime/index.md" },
+      { text: "当前主线日期时间 API", link: "/docs/Backend/Globalization/ModernDateTime/index.md" },
+      { text: "实战：五张表、十条断言与一个反向探针", link: "/docs/Backend/Globalization/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/Globalization/FAQ/index.md" },
+    ],
+  },
+];
+
+// 事件驱动集成与 CDC 工程（集成契约层；含两个采集栈版本目录）
+export const EventIntegration = [
+  {
+    text: "事件驱动集成与 CDC 工程",
+    link: "/docs/Backend/EventIntegration/index.md",
+    items: [
+      { text: "事务边界：双写、发件箱与读日志", link: "/docs/Backend/EventIntegration/TransactionBoundary/index.md" },
+      { text: "事件契约：信封、解释版本与 DDL 联动", link: "/docs/Backend/EventIntegration/EventContract/index.md" },
+      { text: "顺序与分区键：有序的边界", link: "/docs/Backend/EventIntegration/OrderingPartition/index.md" },
+      { text: "投递语义与去重：至少一次之后", link: "/docs/Backend/EventIntegration/DeliveryDedup/index.md" },
+      { text: "全量与增量的接缝：丢、重、回退", link: "/docs/Backend/EventIntegration/SnapshotHandoff/index.md" },
+      { text: "回放、重建与跨系统对账", link: "/docs/Backend/EventIntegration/ReplayReconcile/index.md" },
+      { text: "旧版采集栈（仅存量项目使用）", link: "/docs/Backend/EventIntegration/LegacyConnector/index.md" },
+      { text: "当前主线采集栈", link: "/docs/Backend/EventIntegration/ModernConnector/index.md" },
+      { text: "实战：一张事件表、十条断言与一个反向探针", link: "/docs/Backend/EventIntegration/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/EventIntegration/FAQ/index.md" },
+    ],
+  },
+];
+
+export const MatchingEngine = [
+  {
+    text: "交易撮合与订单簿工程",
+    link: "/docs/Backend/MatchingEngine/index.md",
+    items: [
+      { text: "总览：撮合是一台确定性状态机", link: "/docs/Backend/MatchingEngine/Overview/index.md" },
+      { text: "订单簿：价位、队列与最值索引", link: "/docs/Backend/MatchingEngine/OrderBook/index.md" },
+      { text: "撮合规则族：优先级、订单类型与集合竞价", link: "/docs/Backend/MatchingEngine/Matching/index.md" },
+      { text: "序号与重放：怎么证明当时的状态", link: "/docs/Backend/MatchingEngine/Sequencing/index.md" },
+      { text: "交易前风控：可用、冻结与已花", link: "/docs/Backend/MatchingEngine/RiskGate/index.md" },
+      { text: "行情分发：增量、缺口与快照", link: "/docs/Backend/MatchingEngine/MarketData/index.md" },
+      { text: "日终对账：逐键比，不比总额", link: "/docs/Backend/MatchingEngine/Reconciliation/index.md" },
+      { text: "延迟与容量：先量分段", link: "/docs/Backend/MatchingEngine/Latency/index.md" },
+      { text: "实战：一个能跑的最小撮合内核", link: "/docs/Backend/MatchingEngine/Practice/index.md" },
+      { text: "速查与排障：八个现象", link: "/docs/Backend/MatchingEngine/FAQ/index.md" },
+      { text: "旧代：FIX 文本协议（仅存量项目使用）", link: "/docs/Backend/MatchingEngine/ProtocolFIX/index.md" },
+      { text: "当前主线：定长二进制", link: "/docs/Backend/MatchingEngine/ProtocolSBE/index.md" },
     ],
   },
 ];
