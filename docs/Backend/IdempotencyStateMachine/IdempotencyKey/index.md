@@ -567,6 +567,16 @@ CREATE TABLE idem_record (
 **以为幂等键能替代业务唯一键**。本机实测：无幂等键时重试 3 次把 1518 写成 1554；补上幂等键后重试归零——但如果补单任务用了另一个 `request_id`，**三次重试全被当成新请求放行**，分数照样翻倍。判据 `MKI-B` 要求「`settle_log` 上有 `unique(match_id, player_id)`」而不是「有幂等键」，就是这条读数换来的。
 :::
 
+## 与「主数据与数据治理工程」专题的分工（第 262 天补充）
+
+| 本页回答 | [主数据与数据治理工程](../../MasterDataHub/index.md)回答 | 边界 |
+| --- | --- | --- |
+| 请求级幂等键怎么生成、怎么防重复提交 | 把幂等语义落到 `(event_id, sys)` 这个业务键上 | 请求级是手段，业务键是落点；两者粒度不同 |
+
+::: danger 一页一坑：幂等键只用 event_id，两个下游共用一个状态行
+主数据一次变更要扇出到 8 个下游，若幂等表主键是 `event_id`，ERP 处理完后 CRM 会被判成重投、直接跳过。本专题实测 8,580 行重投在 `PRIMARY KEY (event_id, sys)` 下全部挡在库外，而单列键会误杀 7/8 的合法投递。修法：主键必须是 `(event_id, sys)`，且用 `INSERT ... ON CONFLICT DO NOTHING` + `rowcount` 而不是先查后插。
+:::
+
 ## 参考资料
 
 - [The Idempotency-Key HTTP Header Field（draft-07）](https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header)——键的语义、400/409/422 三个状态码

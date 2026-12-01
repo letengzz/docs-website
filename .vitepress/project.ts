@@ -485,6 +485,7 @@ export const CompleteProject = [
           { text: "第 2 周第 4 步 · 组卷与抽题：一份卷子必须能「按原样」重放（LNW-A~LNW-H）", link: "/project/Complete/LearningHub/PaperDraw/index.md" },
           { text: "第 2 周第 5 步 · 证书签发与验真：离线自证与可撤销（LNZ-A~LNZ-H）", link: "/project/Complete/LearningHub/Certificate/index.md" },
           { text: "第 2 周第 6 步 · 防作弊与监考信号：三条信号一道闸（LNY-A~LNY-H）", link: "/project/Complete/LearningHub/AntiCheat/index.md" },
+          { text: "第 2 周第 7 步 · 第 2 周验收单：十二路径、三条不变量、一条端到端链（LW2-A~LW2-H）", link: "/project/Complete/LearningHub/Week2Acceptance/index.md" },
         ],
       },
     ],

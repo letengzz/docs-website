@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 275" width="690" height="275">
+  <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#94a3b8"/></marker></defs>
+  <rect x="0" y="0" width="690" height="275" fill="#ffffff"/>
+  <text x="345.0" y="26" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">一次变更扇出到 8 个下游：幂等键与慢消费者</text>
+  
+  <rect x="270" y="60" width="150" height="46" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="345.0" y="87.33333333333333" font-size="13" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">变更事件 EV1</text>
+  <rect x="20" y="150" width="118" height="40" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="79.0" y="173.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">ERP</text>
+  <line x1="345" y1="106" x2="79" y2="150" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+  <rect x="152" y="150" width="118" height="40" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="211.0" y="173.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">CRM</text>
+  <line x1="345" y1="106" x2="211" y2="150" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+  <rect x="284" y="150" width="118" height="40" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="343.0" y="173.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">WMS</text>
+  <line x1="345" y1="106" x2="343" y2="150" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+  <rect x="416" y="150" width="118" height="40" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="475.0" y="173.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">BI（慢）</text>
+  <line x1="345" y1="106" x2="475" y2="150" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+  <rect x="548" y="150" width="118" height="40" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="607.0" y="173.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">Legacy（慢）</text>
+  <line x1="345" y1="106" x2="607" y2="150" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+  <rect x="30" y="210" width="300" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="180.0" y="235.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">UNIQUE(event_id, sys)：重投 8,580 行全部挡在库外</text>
+  <rect x="350" y="210" width="310" height="44" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="505.0" y="235.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">慢消费者决定整批收敛：P50 1,365 s / P90 1,738 s</text>
+</svg>

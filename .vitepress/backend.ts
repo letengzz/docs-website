@@ -1924,3 +1924,23 @@ export const GameMatchmaking = [
     ],
   },
 ];
+
+// 主数据与数据治理工程（第 262 天）
+export const MasterDataHub = [
+  {
+    text: "主数据与数据治理工程",
+    link: "/docs/Backend/MasterDataHub/index.md",
+    items: [
+      { text: "总览：三个口径与七个写入点", link: "/docs/Backend/MasterDataHub/Overview/index.md" },
+      { text: "标识建模：一物多码与全局 ID", link: "/docs/Backend/MasterDataHub/IdentityModeling/index.md" },
+      { text: "黄金记录：字段级归属与 survivorship", link: "/docs/Backend/MasterDataHub/GoldenRecord/index.md" },
+      { text: "版本与生效期：区间不是字段", link: "/docs/Backend/MasterDataHub/Versioning/index.md" },
+      { text: "分发与幂等：一次变更扇出 N 份", link: "/docs/Backend/MasterDataHub/Distribution/index.md" },
+      { text: "回执与收敛：收到 ≠ 生效 ≠ 可复核", link: "/docs/Backend/MasterDataHub/AckReceipt/index.md" },
+      { text: "变更传播：部分更新、墓碑与回声", link: "/docs/Backend/MasterDataHub/ChangePropagation/index.md" },
+      { text: "对账四形状与净额陷阱", link: "/docs/Backend/MasterDataHub/Reconciliation/index.md" },
+      { text: "实战：九表三触发器十三条断言", link: "/docs/Backend/MasterDataHub/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/MasterDataHub/FAQ/index.md" },
+    ],
+  },
+];

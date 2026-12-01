@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 215" width="690" height="215">
+  <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#94a3b8"/></marker></defs>
+  <rect x="0" y="0" width="690" height="215" fill="#ffffff"/>
+  <text x="345.0" y="26" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">回执三层：收到 ≠ 生效 ≠ 可复核</text>
+  
+  <rect x="30" y="62" width="190" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="125.0" y="88.33333333333333" font-size="13" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">RECEIVED：网络收到了</text>
+  <rect x="250" y="62" width="190" height="44" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="345.0" y="88.33333333333333" font-size="13" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">APPLIED：事务提交了</text>
+  <rect x="470" y="62" width="190" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="565.0" y="88.33333333333333" font-size="13" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">VERIFIED：值可复核</text>
+  <line x1="220" y1="84" x2="250" y2="84" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+  <line x1="440" y1="84" x2="470" y2="84" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+  <rect x="30" y="130" width="300" height="62" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="180.0" y="148.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">ACK 幽灵 4,235 条</text>
+  <text x="180.0" y="164.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">回了 ACK、版本号推进了，字段一个没动</text>
+  <text x="180.0" y="180.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">对账只看版本号时完全看不见</text>
+  <rect x="350" y="130" width="310" height="62" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="505.0" y="148.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">判据：APPLIED 必须带 apply_hash</text>
+  <text x="505.0" y="164.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">且 hash = 落库后重算的字段摘要</text>
+  <text x="505.0" y="180.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">否则触发器 T2 直接拒绝</text>
+</svg>

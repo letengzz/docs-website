@@ -196,6 +196,16 @@ Kafka 更像“日志流水账”（追求吞吐和回溯），RabbitMQ 更像�
 把 MQTT 的 QoS 1 直接当成 Kafka 的「至少一次」在业务层等价，于是认为「重投会被消费位点挡住」。设备侧**没有 offset 概念**：重投就是一条新报文，去重只能靠 `command_id` 或 `(device_id, seq)` 这类业务键——这也是[指令下发](../../IoTDevice/CommandDispatch/index.md)里那两层幂等的由来。
 :::
 
+## 与「主数据与数据治理工程」专题的分工（第 262 天补充）
+
+| 本页回答 | [主数据与数据治理工程](../../MasterDataHub/index.md)回答 | 边界 |
+| --- | --- | --- |
+| 消息怎么可靠地送到消费者、至少一次投递的语义 | 至少一次之后的幂等消费、ACK 三层与收敛时长 | 通道层管送达；本专题管「送达之后值对不对」 |
+
+::: danger 一页一坑：先回 ACK 再写库，写库失败时 ACK 已发出
+通道侧 `ack_rate=99.20%` 全绿，下游字段一个没动——本专题实测 4,235 条 ACK 幽灵正是这类。修法：写业务表与写 `md_ack` 放同一本地事务，事务提交后再回 ACK；`APPLIED` 回执必须带可重算的 `apply_hash`。
+:::
+
 ## 参考资料
 
 - Apache Kafka 官方文档：https://kafka.apache.org/documentation/

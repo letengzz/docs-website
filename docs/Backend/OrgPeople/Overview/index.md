@@ -185,6 +185,16 @@ python3 utils/audit/judgeidcheck.py --root . | tail -1
 
 延伸阅读：[需求与编制三水位](../../Recruiting/Requisition/index.md)、[Offer 与超发](../../Recruiting/Offer/index.md)、[入职交接：四断点](../../Recruiting/Handoff/index.md)。
 
+## 与「主数据与数据治理工程」专题的分工（第 262 天补充）
+
+| 本页回答 | [主数据与数据治理工程](../../MasterDataHub/index.md)回答 | 边界 |
+| --- | --- | --- |
+| 某人在某日期属于哪个部门（任职双时态） | 一个实体版本在多个下游之间怎么分发与收敛 | 双时态方法同源，对象是人岗关系而不是实体副本 |
+
+::: danger 一页一坑：补录历史时用 updated_at 当 valid_from
+补录一条三个月前的任职变更，若拿入库时间当 `valid_from`，历史区间会被推到今天，按日还原全部错位。本专题要求有效时间（`valid_from`）与事务时间（`recorded_at`）分开存，区间用半开 `[from, to)`，且补录不触发下游扇出——判断依据是生效期是否晚于上次分发点。
+:::
+
 ## 参考资料
 
 - [组织单元：三种存法与搬迁代价](../OrgModel/index.md)

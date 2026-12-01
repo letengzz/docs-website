@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 270" width="690" height="270">
+  <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#94a3b8"/></marker></defs>
+  <rect x="0" y="0" width="690" height="270" fill="#ffffff"/>
+  <text x="345.0" y="26" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">分诊：先定位段位，再查字段</text>
+  
+  <rect x="260" y="58" width="170" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="345.0" y="82.33333333333333" font-size="13" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">「数不对」先问哪一段</text>
+  <rect x="20" y="130" width="150" height="56" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="95.0" y="153.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">值不对</text>
+  <text x="95.0" y="169.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">查 ACK 幽灵 / 全量覆盖</text>
+  <line x1="345" y1="98" x2="95" y2="130" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+  <rect x="180" y="130" width="150" height="56" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="255.0" y="153.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">版本不对</text>
+  <text x="255.0" y="169.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">查乱序回退 / 丢失</text>
+  <line x1="345" y1="98" x2="255" y2="130" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+  <rect x="340" y="130" width="150" height="56" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="415.0" y="153.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">多了记录</text>
+  <text x="415.0" y="169.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">查回声 / 重复投递</text>
+  <line x1="345" y1="98" x2="415" y2="130" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+  <rect x="500" y="130" width="150" height="56" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="575.0" y="153.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">少了记录</text>
+  <text x="575.0" y="169.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">查墓碑 / 分发丢失</text>
+  <line x1="345" y1="98" x2="575" y2="130" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+  <rect x="30" y="210" width="630" height="40" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="345.0" y="234.0" font-size="12" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">不要先查「谁改了字段」——先查「这次改动有没有走完七段链」</text>
+</svg>

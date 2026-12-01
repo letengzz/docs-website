@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 260" width="690" height="260">
+  <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#94a3b8"/></marker></defs>
+  <rect x="0" y="0" width="690" height="260" fill="#ffffff"/>
+  <text x="345.0" y="26" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">版本是区间不是字段：旧版本后到必须被拦</text>
+  
+  <rect x="30" y="60" width="630" height="30" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="345.0" y="79.0" font-size="12" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">时间轴（半开区间 [valid_from, valid_to)，同一时刻只有一个有效版本）</text>
+  <line x1="40" y1="140" x2="650" y2="140" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+  <rect x="60" y="105" width="180" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="150.0" y="126.0" font-size="12" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">v1 生效于 T1</text>
+  <line x1="60" y1="100" x2="60" y2="155" stroke="#2563eb" stroke-width="2"/>
+  <text x="60" y="170" font-size="11" fill="#64748b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">T1</text>
+  <rect x="260" y="105" width="180" height="34" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="350.0" y="126.0" font-size="12" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">v2 生效于 T2</text>
+  <line x1="260" y1="100" x2="260" y2="155" stroke="#0d9488" stroke-width="2"/>
+  <text x="260" y="170" font-size="11" fill="#64748b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">T2</text>
+  <rect x="460" y="105" width="180" height="34" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="550.0" y="126.0" font-size="12" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">v3 生效于 T3</text>
+  <line x1="460" y1="100" x2="460" y2="155" stroke="#ea580c" stroke-width="2"/>
+  <text x="460" y="170" font-size="11" fill="#64748b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">T3</text>
+  <rect x="30" y="190" width="300" height="46" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="180.0" y="208.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">v2 后到 → 版本单调触发器拦住</text>
+  <text x="180.0" y="224.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">否则黄金记录被旧值覆盖</text>
+  <rect x="350" y="190" width="310" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="505.0" y="208.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">按需重述：改口径不改历史</text>
+  <text x="505.0" y="224.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">新版本只覆盖生效期，不 UPDATE 旧行</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 260" width="690" height="260">
+  <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#94a3b8"/></marker></defs>
+  <rect x="0" y="0" width="690" height="260" fill="#ffffff"/>
+  <text x="345.0" y="26" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">部分更新：全量覆盖会抹掉没带的字段</text>
+  
+  <rect x="30" y="60" width="300" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="180.0" y="81.0" font-size="12" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">只带变更字段的增量事件：{phone: 新值}</text>
+  <rect x="350" y="60" width="310" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="505.0" y="80.66666666666667" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">下游已有：{name, phone, addr, tax_no, level}</text>
+  <rect x="30" y="116" width="300" height="60" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="180.0" y="133.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">全量覆盖写法</text>
+  <text x="180.0" y="149.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">cur.fields = {f: payload.get(f)}</text>
+  <text x="180.0" y="165.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">其余 4 个字段被抹成 NULL</text>
+  <rect x="350" y="116" width="310" height="60" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="505.0" y="133.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">按字段合并写法</text>
+  <text x="505.0" y="149.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">for f,v in payload: cur.fields[f]=v</text>
+  <text x="505.0" y="165.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">其余字段原样保留</text>
+  <line x1="180" y1="94" x2="180" y2="116" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+  <line x1="505" y1="94" x2="505" y2="116" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+  <rect x="30" y="196" width="300" height="44" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="180.0" y="221.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">过程累计抹字段 50,061 次（merge 模式 0 次）</text>
+  <rect x="350" y="196" width="310" height="44" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="505.0" y="221.66666666666666" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">终态错值字段 6,016 → 3,294（剩下的靠回执治理）</text>
+</svg>

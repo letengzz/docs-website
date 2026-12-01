@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 275" width="690" height="275">
+  <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#94a3b8"/></marker></defs>
+  <rect x="0" y="0" width="690" height="275" fill="#ffffff"/>
+  <text x="345.0" y="26" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">对账四形状：净额只暴露 43.0% 的问题</text>
+  
+  <rect x="20" y="62" width="150" height="54" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="95.0" y="84.66666666666667" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">漏 113</text>
+  <text x="95.0" y="100.66666666666667" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">投递丢失</text>
+  <rect x="185" y="62" width="150" height="54" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="260.0" y="84.66666666666667" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">重 968</text>
+  <text x="260.0" y="100.66666666666667" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">回声/重放</text>
+  <rect x="350" y="62" width="150" height="54" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="425.0" y="84.66666666666667" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">值不同 1,223</text>
+  <text x="425.0" y="100.66666666666667" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">ACK 幽灵</text>
+  <rect x="515" y="62" width="150" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="590.0" y="84.66666666666667" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">版本不同 2,808</text>
+  <text x="590.0" y="100.66666666666667" font-size="11" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">回退/落后</text>
+  <rect x="30" y="140" width="300" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="180.0" y="166.5" font-size="12" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">双向差集 5,112 条</text>
+  <text x="180.0" y="183.5" font-size="12" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">把「多」与「少」都算成绝对数</text>
+  <rect x="350" y="140" width="310" height="62" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="505.0" y="166.5" font-size="12" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">净额 2,200 条</text>
+  <text x="505.0" y="183.5" font-size="12" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">正负抵掉 2,912 条，只暴露 43.0%</text>
+  <line x1="330" y1="171" x2="350" y2="171" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+  <rect x="30" y="220" width="630" height="34" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="345.0" y="241.0" font-size="12" fill="#1e293b" text-anchor="middle" font-family="Helvetica,Arial,sans-serif">结论：用净额汇报「收敛得差不多了」，等于把 57% 的问题金额藏进抵消里</text>
+</svg>
