@@ -2138,3 +2138,23 @@ export const MatchingEngine = [
     ],
   },
 ];
+
+// 餐饮外卖与即时配送工程（履约链；四口径完成与七段写入点）
+export const FoodDelivery = [
+  {
+    text: "餐饮外卖与即时配送工程",
+    link: "/docs/Backend/FoodDelivery/index.md",
+    items: [
+      { text: "总览：四个完成与七段链", link: "/docs/Backend/FoodDelivery/Overview/index.md" },
+      { text: "门店与菜单", link: "/docs/Backend/FoodDelivery/StoreMenu/index.md" },
+      { text: "下单与支付", link: "/docs/Backend/FoodDelivery/Ordering/index.md" },
+      { text: "派单与接单", link: "/docs/Backend/FoodDelivery/Dispatch/index.md" },
+      { text: "出餐与取餐", link: "/docs/Backend/FoodDelivery/KitchenPickup/index.md" },
+      { text: "配送与签收", link: "/docs/Backend/FoodDelivery/Delivery/index.md" },
+      { text: "退款与售后", link: "/docs/Backend/FoodDelivery/AfterSale/index.md" },
+      { text: "佣金与结算", link: "/docs/Backend/FoodDelivery/Settlement/index.md" },
+      { text: "实战：九表三触发器十三条断言", link: "/docs/Backend/FoodDelivery/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/FoodDelivery/FAQ/index.md" },
+    ],
+  },
+];
