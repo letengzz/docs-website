@@ -570,6 +570,17 @@ CREATE TABLE idem_record (
 - 要判「回拨是跳过来还是磨过来」→ [修正方式：slew 与 step](../../../Ops/ClockSync/SlewStep/index.md)
 - 要判「怎么量出本机偏差有多大」→ [怎么证明准：测量与误差界](../../../Ops/ClockSync/Measurement/index.md)
 
+## 与「停车与停车计费工程」专题的分工（第 281 天补充）
+
+参见 [停车与停车计费工程](../../ParkingOperations/index.md)。
+
+| 本册回答 | 停车专题回答 |
+| --- | --- |
+| 一次 HTTP 请求重试不落两条记录 | 渠道回调重投后收入不虚增 |
+| 幂等键由客户端生成 | `gateway_txn` 由渠道生成，且与 `sess_id` 唯一键并存 |
+
+**一页一坑**：请求级幂等挡不住渠道换号重投；停车侧要 `UNIQUE(gateway_txn)` 与 `UNIQUE(sess_id)` 两道键共存，4.2% 重投否则虚增 220,942.79 元。
+
 ## 参考资料
 
 - [The Idempotency-Key HTTP Header Field（draft-07）](https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header)——键的语义、400/409/422 三个状态码

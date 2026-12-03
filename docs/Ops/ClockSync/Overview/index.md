@@ -199,6 +199,17 @@ grep -c 'CKO-[A-H]' docs/Ops/ClockSync/Overview/index.md
 # 期望：≥ 8
 ```
 
+## 与「停车与停车计费工程」专题的分工（第 281 天补充）
+
+参见 [停车与停车计费工程](../../../Backend/ParkingOperations/index.md)。
+
+| 本册回答 | 停车专题回答 |
+| --- | --- |
+| 选源、校时、闰秒与回拨 | 跨零点时哪只表决定账期 |
+| 校时看 offset 与误差上界 | 计费看冻结的 entry_at/exit_at 与 day_key |
+
+**一页一坑**：相机漂移 90 秒足以让 4,035 笔过夜单归错日；计费用服务层归一后的 `entry_at/exit_at`，设备时间只进 `observed_at`。
+
 ## 参考资料
 
 - [RFC 5905 §7.3 — NTP 偏差与延迟的计算](https://www.rfc-editor.org/info/rfc5905)

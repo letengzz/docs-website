@@ -2158,3 +2158,23 @@ export const FoodDelivery = [
     ],
   },
 ];
+
+// 停车与停车计费工程（七段链；四口径在场与六个安静失败）
+export const ParkingOperations = [
+  {
+    text: "停车与停车计费工程",
+    link: "/docs/Backend/ParkingOperations/index.md",
+    items: [
+      { text: "总览：四个在场与七段链", link: "/docs/Backend/ParkingOperations/Overview/index.md" },
+      { text: "环境与设备基线", link: "/docs/Backend/ParkingOperations/Environment/index.md" },
+      { text: "核心概念与数据模型", link: "/docs/Backend/ParkingOperations/CoreConcepts/index.md" },
+      { text: "入场：识别与抬杆", link: "/docs/Backend/ParkingOperations/Entry/index.md" },
+      { text: "停放：地磁与月卡", link: "/docs/Backend/ParkingOperations/Parking/index.md" },
+      { text: "出场：免费边界与跨零点", link: "/docs/Backend/ParkingOperations/Exit/index.md" },
+      { text: "计费引擎：分段与封顶", link: "/docs/Backend/ParkingOperations/RateEngine/index.md" },
+      { text: "支付与对账", link: "/docs/Backend/ParkingOperations/Payment/index.md" },
+      { text: "实战：九表三触发器十五条断言", link: "/docs/Backend/ParkingOperations/Practice/index.md" },
+      { text: "常见问题", link: "/docs/Backend/ParkingOperations/FAQ/index.md" },
+    ],
+  },
+];
