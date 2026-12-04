@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420">
+<defs><marker id="ar" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#334155"/></marker></defs>
+<rect x="0" y="0" width="760" height="420" fill="#f8fafc" rx="12"/>
+<rect x="0" y="0" width="760" height="58" fill="#1e3a5f" rx="12"/><rect x="0" y="44" width="760" height="14" fill="#1e3a5f"/>
+<text x="24" y="37" font-family="sans-serif" font-size="21" font-weight="bold" fill="#ffffff">双门出卷闸门：两道门都过才放行 8 个签字位</text>
+<text x="24" y="86" font-family="sans-serif" font-size="13" fill="#475569">第 281 天校准闸门 + 第 282 天近重复检测，并列成出卷前两道门</text>
+<rect x="40" y="130" width="150" height="90" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+<text x="115" y="165" font-family="sans-serif" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">待出卷</text>
+<text x="115" y="195" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">DRAFT</text>
+<rect x="250" y="120" width="200" height="50" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="350" y="150" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">G1 抽题证据</text>
+<rect x="250" y="195" width="200" height="50" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="350" y="225" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">G2 卷内无近重复</text>
+<line x1="190" y1="175" x2="250" y2="145" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="190" y1="175" x2="250" y2="220" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="520" y="150" width="190" height="70" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="615" y="182" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">两门都过</text>
+<text x="615" y="205" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">SEALED · 8 签字位</text>
+<line x1="450" y1="145" x2="520" y2="175" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="450" y1="220" x2="520" y2="195" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<text x="40" y="300" font-family="sans-serif" font-size="13" fill="#334155">卷1（含 1-11 精确重复 sim=1.0）被 G2 拦：state=DRAFT、签字位 0</text>
+<text x="40" y="330" font-family="sans-serif" font-size="13" fill="#334155">卷3（无抽题证据 draw=0 / items=10）被 G1 拦</text>
+<text x="40" y="360" font-family="sans-serif" font-size="13" fill="#b91c1c">反向探针：删 dup_pair 后卷1 必须能封（SEALED），否则证明门没接上</text>
+<text x="40" y="390" font-family="sans-serif" font-size="11" fill="#94a3b8">seed=20261204 · Python 3.13.12 + SQLite 3.50.4 · 仓库外实测，不入库</text>
+</svg>

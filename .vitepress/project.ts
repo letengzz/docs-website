@@ -503,6 +503,7 @@ export const CompleteProject = [
           { text: "发布后补充 · 题目版本与修订传播：历史答卷算谁的分（QV-A~QV-H）", link: "/project/Complete/LearningHub/QuestionVersioning/index.md" },
           { text: "发布后补充 · 错题重学与掌握度：答错之后该练什么（LMB-A~LMB-H）", link: "/project/Complete/LearningHub/MistakeRelearn/index.md" },
           { text: "发布后补充 · 校准驱动的组卷闸门：坏题不进正式卷（LCA-A~LCA-H）", link: "/project/Complete/LearningHub/CalibratedAssembly/index.md" },
+          { text: "发布后补充 · 双门出卷闸门：抽题证据 + 卷内无近重复（LAG-A~LAG-H）", link: "/project/Complete/LearningHub/DualGate/index.md" },
         ],
       },
     ],

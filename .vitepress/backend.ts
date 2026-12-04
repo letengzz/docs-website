@@ -2178,3 +2178,23 @@ export const ParkingOperations = [
     ],
   },
 ];
+
+// 城市公共事业计费与抄表结算工程（七段链；四个「完成」与七个安静失败）
+export const UtilityBilling = [
+  {
+    text: "城市公共事业计费与抄表结算工程",
+    link: "/docs/Backend/UtilityBilling/index.md",
+    items: [
+      { text: "总览：四个「完成」与七段链", link: "/docs/Backend/UtilityBilling/Overview/index.md" },
+      { text: "环境与介质、倍率、价目版本基线", link: "/docs/Backend/UtilityBilling/Environment/index.md" },
+      { text: "核心概念：底数、用量、账期、价目", link: "/docs/Backend/UtilityBilling/CoreConcepts/index.md" },
+      { text: "抄表：估抄、换表分段与更正留痕", link: "/docs/Backend/UtilityBilling/MeterReading/index.md" },
+      { text: "计价：阶梯累进与峰平谷", link: "/docs/Backend/UtilityBilling/Tariff/index.md" },
+      { text: "出账：账期切点与滞纳金起算日", link: "/docs/Backend/UtilityBilling/Billing/index.md" },
+      { text: "收费：预缴抵扣与部分缴费销账顺序", link: "/docs/Backend/UtilityBilling/Collection/index.md" },
+      { text: "对账：四形状与双向绝对差", link: "/docs/Backend/UtilityBilling/Reconciliation/index.md" },
+      { text: "实战：九表三触发器十二条断言", link: "/docs/Backend/UtilityBilling/Practice/index.md" },
+      { text: "常见问题", link: "/docs/Backend/UtilityBilling/FAQ/index.md" },
+    ],
+  },
+];
