@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420">
+<defs><marker id="ar" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#334155"/></marker></defs>
+<rect x="0" y="0" width="760" height="420" fill="#f8fafc" rx="12"/>
+<rect x="0" y="0" width="760" height="58" fill="#1e3a5f" rx="12"/><rect x="0" y="44" width="760" height="14" fill="#1e3a5f"/>
+<text x="24" y="37" font-family="sans-serif" font-size="20" font-weight="bold" fill="#ffffff">第 3 周验收补门：两道门并列，任一红都不写 8 个签字位</text>
+<text x="24" y="86" font-family="sans-serif" font-size="13" fill="#475569">G1 查 assembly_draw_log；G2 查 dup_pair；gate_result 逐门留读数</text>
+<rect x="40" y="130" width="220" height="90" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+<text x="150" y="160" font-family="sans-serif" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">G1 抽题证据</text>
+<text x="150" y="188" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">draw = items = 10</text>
+<rect x="500" y="130" width="220" height="90" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="610" y="160" font-family="sans-serif" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">G2 卷内近重复</text>
+<text x="610" y="188" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">pairs = 0</text>
+<rect x="290" y="155" width="170" height="70" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="375" y="182" font-family="sans-serif" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">两门全绿</text>
+<text x="375" y="206" font-family="sans-serif" font-size="12" fill="#475569" text-anchor="middle">state=SEALED sig=8</text>
+<line x1="260" y1="175" x2="288" y2="175" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="500" y1="175" x2="462" y2="175" stroke="#334155" stroke-width="2" marker-end="url(#ar)"/>
+<text x="40" y="285" font-family="sans-serif" font-size="13" fill="#b91c1c">单门失败的读数必须独立留存：draw=9 时 G1 红而 G2 仍绿</text>
+<text x="40" y="322" font-family="sans-serif" font-size="13" fill="#0f172a">pairs=1 时 G2 红而 G1 仍绿 —— 两门并列，不是串联短路</text>
+<text x="40" y="360" font-family="sans-serif" font-size="13" fill="#0f172a">gate_result 两行读数保留；8 个签字位不变，四周里程碑不改</text>
+<text x="736" y="404" font-family="sans-serif" font-size="11" fill="#94a3b8" text-anchor="end">seed=20261205 · Python 3.13.12 + SQLite 3.50.4 · 非生产实测</text>
+</svg>

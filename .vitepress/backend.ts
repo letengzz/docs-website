@@ -2198,3 +2198,23 @@ export const UtilityBilling = [
     ],
   },
 ];
+// 冷链物流与温控追溯工程（七段链；四个温度口径与七个安静失败）
+export const ColdChain = [
+  {
+    text: "冷链物流与温控追溯工程",
+    link: "/docs/Backend/ColdChain/index.md",
+    items: [
+      { text: "总览：四个「完成」与七段链", link: "/docs/Backend/ColdChain/Overview/index.md" },
+      { text: "环境与设备基线：位置、校准与两张时钟", link: "/docs/Backend/ColdChain/Environment/index.md" },
+      { text: "核心概念：库温、货温、MKT 与偏差", link: "/docs/Backend/ColdChain/CoreConcepts/index.md" },
+      { text: "预冷与出库：超标集中在前 180 分钟", link: "/docs/Backend/ColdChain/PreCool/index.md" },
+      { text: "装车：开门三段与探头位置", link: "/docs/Backend/ColdChain/Loading/index.md" },
+      { text: "在途采样：间隔、丢点与时钟", link: "/docs/Backend/ColdChain/InTransit/index.md" },
+      { text: "到货、争议与索赔", link: "/docs/Backend/ColdChain/Arrival/index.md" },
+      { text: "偏差处置：隔离、评估、放行与留证", link: "/docs/Backend/ColdChain/Excursion/index.md" },
+      { text: "实战：九表三触发器十四条断言", link: "/docs/Backend/ColdChain/Practice/index.md" },
+      { text: "常见问题：十个口径争议", link: "/docs/Backend/ColdChain/FAQ/index.md" },
+    ],
+  },
+];
+

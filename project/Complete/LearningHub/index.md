@@ -113,6 +113,7 @@
 | 279 | 项目沉淀期 | [错题重学与掌握度：答错之后该练什么](MistakeRelearn/index.md) | `LMB-A` ~ `LMB-H` | 8 |
 | 281 | 项目沉淀期 | [校准驱动的组卷闸门：坏题不进正式卷](CalibratedAssembly/index.md) | `LCA-A` ~ `LCA-H` | 8 |
 | 283 | 项目沉淀期 | [双门出卷闸门：抽题证据 + 卷内无近重复，两道门都过才封卷](DualGate/index.md) | `LAG-A` ~ `LAG-H` | 8 |
+| 284 | 项目沉淀期（既有页更新） | [第 3 周验收单 · 双门读数并列接入](Week3Acceptance/index.md) | 引用 `LAG-A` ~ `LAG-H` / `LAD-A` ~ `LAD-H`，不新增判据族 | 8 |
 
 > **第 1 周进度 5/5（本周收口）**：第 1 步交付八条用户故事（每条带一条可判定验收）、十二张表 DDL（本机建库 1.27 ms）、六条不变量（4 个触发器 + 1 个部分唯一索引 + 1 个 `CHECK`，实测 6/6 全部拦住）、四条契约草案；第 2 步把四条契约写成可执行的约束（`UNIQUE` / 触发器），四个负向用例 4/4 被拒、`EXIT=0`，并定下四个模块的单向依赖与同步判分链；第 3 步定下五条版本基线（Python 3.13.12 / SQLite 3.50.4 / PG 18 / UTF-8 / UTC）、六个 PRAGMA 的取值、三个会让约束**静默失效**的坑（`foreign_keys` 在事务内设置无效、`UNIQUE` 大小写敏感、`julianday()` 无时区），以及换 PostgreSQL 必改的三处（实测 `wal/normal` 比 `delete/full` 快 **18.5×**）；第 4 步把五条高频查询的路径钉死——九个索引里 4 个带来 266×~33,929× 的加速，1 个（`(state, submitted_at)`）走了 `SEARCH` 却**一点没快**（选择性只有 10%，回表比全扫还贵），代价是建库 +41.1%、体积 +43.4%、写入 +102%。每章都包含「当日做了什么 / 如何验证 / 下一步是什么」。第 5 步把前四步的交付物压成**八项门禁**：12 张表 / 9 个索引 / 4 个触发器建库 **1.31 ms**、七条不变量（含一条要求「必须成功」的反向判据：取消后可重报）**7/7** 通过、`EXPLAIN QUERY PLAN` 实测命中 `uq_cert_no` 与 `uq_enroll_active`，并显式列出「本周不做」的四件事与第 2 周的三条入口条件。
 
@@ -213,6 +214,10 @@ python3 scripts/lh_calibrated.py; echo "EXIT=$?"
 # 20. 项目沉淀期：双门出卷闸门（把该章脚本存为 /tmp/lh_gate.py）
 python3 /tmp/lh_gate.py; echo "EXIT=$?"
 # 期望：LAG-A~LAG-I_REVERSE 全 PASS；state=DRAFT sig=0 → state=SEALED sig=8；RESULT: PASS / EXIT=0
+
+# 21. 项目沉淀期：第 3 周验收单补门（把该节脚本存为 /tmp/lh_w3_dualgate.py）
+python3 /tmp/lh_w3_dualgate.py; echo "EXIT=$?"
+# 期望：I-C1~I-C8_REVERSE 全 PASS；draw=9 时 G1 红 G2 绿、pairs=1 时 G2 红 G1 绿；RESULT: PASS / EXIT=0
 ```
 
 ## 九、迭代记录
@@ -229,6 +234,7 @@ python3 /tmp/lh_gate.py; echo "EXIT=$?"
 | 279 | 项目沉淀期「错题重学与掌握度」：三张表三个触发器，全对不进错题本、错题去重计数、掌握后关闭、再错重开；「判分答对」≠「重学答对」的两个事件分离 | LMB（8 条，见第五节进度表） | `RESULT PASS=9 FAIL=0 / EXIT=0`；文档内嵌脚本实测可跑 |
 | 281 | 项目沉淀期「校准驱动的组卷闸门」：`D>=0.20` 且 `p` 在区间才进正式池，15 道坏题只进练习池；`assembly_draw_log` 记快照版本与抽题证据；换快照版本重出卷、旧卷 10 题不变 | LCA（8 条，见第五节进度表） | `CALIBRATED 8/8 PASS / EXIT=0`；删掉抽题日志后反向探针报 1 张卷缺证据 |
 | 283 | 项目沉淀期「双门出卷闸门」：把第 281 天的抽题证据门（G1 查 `assembly_draw_log`）与第 282 天的近重复门（G2 查 `dup_pair`）并列成两道封卷闸，任一失败不写 8 个签字位；`gate_result` 逐门留通过/失败痕迹；实测干净卷 10 题证据齐、卷内 0 近重复对，封卷后 `state=SEALED` 且 `sig=8`；反向探针删掉 `dup_pair` 后 G2 松闸，但 `gate_result` 仍留下当时的失败记录 | LAG（8 条，见第五节进度表） | `RESULT: PASS / EXIT=0`；`LAG-E` 缺抽题证据时两门并列各自判、`LAG-I_REVERSE` 反向探针验证门确实在拦 |
+| 284 | 项目沉淀期「双门读数接入第 3 周验收单」：**既有页更新、不新开章节**。此前验收单的八项门禁只覆盖报名到出证，封卷两道门的读数没进验收；本步把 G1/G2 的并列关系接进 `Week3Acceptance`，用「单门失败、另一门仍绿」证明两门并列而非串联短路，并保留 `gate_result` 两行读数。8 个签字位与四周里程碑不变 | 引用 LAG / LAD，不新增判据族 | `RESULT: PASS / EXIT=0`；8 条断言含 `I-C8_REVERSE`，已封卷的 P1 在注入失败读数后仍保持 `SEALED sig=8` |
 
 本次（第 277 天，项目沉淀期）在项目目录只新增 `QuestionVersioning/index.md` 与 `assets/lh-question-versioning.svg`，没有新增任何非 Markdown、非配图文件；**四周里程碑已在第 272 天收口**，其后为沉淀期的补充章节，不改变第 4 周验收单的 8 个签字位。第 267 / 268 天的项目构建步骤仍按「登记不造页」口径列为欠账，本轮不代写、不预写。
 
