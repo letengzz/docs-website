@@ -2218,3 +2218,24 @@ export const ColdChain = [
   },
 ];
 
+// 航空客运与常旅客里程结算工程（七段链；四个「完成」与两代分销版本目录）
+export const AirlineOperations = [
+  {
+    text: "航空客运与常旅客里程结算工程",
+    link: "/docs/Backend/AirlineOperations/index.md",
+    items: [
+      { text: "总览：七段链与四个安静失败", link: "/docs/Backend/AirlineOperations/Overview/index.md" },
+      { text: "订座与超售：PNR 的三种库存", link: "/docs/Backend/AirlineOperations/Booking/index.md" },
+      { text: "支付与出票：弃票与幂等", link: "/docs/Backend/AirlineOperations/PaymentTicketing/index.md" },
+      { text: "值机与登机：no-show 与拒载", link: "/docs/Backend/AirlineOperations/CheckInBoard/index.md" },
+      { text: "运价、燃油与退改签", link: "/docs/Backend/AirlineOperations/FarePricing/index.md" },
+      { text: "里程累积：距离 × 舱位率", link: "/docs/Backend/AirlineOperations/MileageAccrual/index.md" },
+      { text: "里程兑换与负债", link: "/docs/Backend/AirlineOperations/Redemption/index.md" },
+      { text: "结算对账：四形状与净额陷阱", link: "/docs/Backend/AirlineOperations/Settlement/index.md" },
+      { text: "实战：9 表 3 触发器 14 断言", link: "/docs/Backend/AirlineOperations/Practice/index.md" },
+      { text: "常见问题", link: "/docs/Backend/AirlineOperations/FAQ/index.md" },
+      { text: "旧版栈 · LegacyGDS（仅存量项目使用 · 已停止新增）", link: "/docs/Backend/AirlineOperations/LegacyGDS/index.md" },
+      { text: "当前主线 · ModernNDC", link: "/docs/Backend/AirlineOperations/ModernNDC/index.md" },
+    ],
+  },
+];
