@@ -2240,6 +2240,28 @@ export const AirlineOperations = [
   },
 ];
 
+// 医疗废物转移联单与处置追溯工程（七段链；四口径重量与四个安静失败）
+export const MedicalWasteManifest = [
+  {
+    text: "医疗废物转移联单与处置追溯工程",
+    link: "/docs/Backend/MedicalWasteManifest/index.md",
+    items: [
+      { text: "总览：七段链与四个安静失败", link: "/docs/Backend/MedicalWasteManifest/Overview/index.md" },
+      { text: "分类与废物代码", link: "/docs/Backend/MedicalWasteManifest/Classification/index.md" },
+      { text: "暂存计时与包装", link: "/docs/Backend/MedicalWasteManifest/Storage/index.md" },
+      { text: "转移联单：电子为主纸质兜底", link: "/docs/Backend/MedicalWasteManifest/Transfer/index.md" },
+      { text: "运输与相关方责任", link: "/docs/Backend/MedicalWasteManifest/Transport/index.md" },
+      { text: "接受判定与重大差异", link: "/docs/Backend/MedicalWasteManifest/Acceptance/index.md" },
+      { text: "处置去向与豁免", link: "/docs/Backend/MedicalWasteManifest/Disposal/index.md" },
+      { text: "四口径对账与收费", link: "/docs/Backend/MedicalWasteManifest/Reconciliation/index.md" },
+      { text: "实战：九表三触发器十一断言", link: "/docs/Backend/MedicalWasteManifest/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/MedicalWasteManifest/FAQ/index.md" },
+      { text: "旧版 · LegacyPaper（纸质联单代 · 仅存量与故障兜底）", link: "/docs/Backend/MedicalWasteManifest/LegacyPaper/index.md" },
+      { text: "当前主线 · ModernElectronic（电子联单代）", link: "/docs/Backend/MedicalWasteManifest/ModernElectronic/index.md" },
+    ],
+  },
+];
+
 // 港口集装箱码头与堆场调度工程（七段链；四个「完成」与两代作业证据版本目录）
 export const PortContainerOps = [
   {

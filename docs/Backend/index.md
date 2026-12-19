@@ -105,3 +105,4 @@
 - [冷链物流与温控追溯工程](ColdChain/index.md)
 - [航空客运与常旅客里程结算工程](AirlineOperations/index.md)
 - [港口集装箱码头与堆场调度工程](PortContainerOps/index.md)
+- [医疗废物转移联单与处置追溯工程](MedicalWasteManifest/index.md)

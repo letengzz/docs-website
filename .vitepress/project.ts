@@ -506,6 +506,7 @@ export const CompleteProject = [
           { text: "发布后补充 · 双门出卷闸门：抽题证据 + 卷内无近重复（LAG-A~LAG-H）", link: "/project/Complete/LearningHub/DualGate/index.md" },
           { text: "项目沉淀期 · 失败回滚的分钟级 RTO 与三路决策（LRB-A~LRB-I）", link: "/project/Complete/LearningHub/FailureRollback/index.md" },
           { text: "项目沉淀期 · 跨版本重放：同一快照在相邻两版下一致（LCR-A~LCR-H）", link: "/project/Complete/LearningHub/CrossVersionReplay/index.md" },
+          { text: "项目沉淀期 · 发布单摘要门禁：四份证据各存摘要，主摘要串进发布单（LSR-A~LSR-H）", link: "/project/Complete/LearningHub/ReleaseManifestDigest/index.md" },
         ],
       },
     ],
