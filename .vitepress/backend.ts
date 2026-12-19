@@ -2283,3 +2283,25 @@ export const PortContainerOps = [
     ],
   },
 ];
+
+// 加油站油品进销存与税控结算工程（七段链；四个完成升数与两代采集版本目录）
+export const FuelStationOps = [
+  {
+    text: "加油站油品进销存与税控结算工程",
+    link: "/docs/Backend/FuelStationOps/index.md",
+    items: [
+      { text: "总览：七段链与四个安静失败", link: "/docs/Backend/FuelStationOps/Overview/index.md" },
+      { text: "温度、体积与换算", link: "/docs/Backend/FuelStationOps/Metering/index.md" },
+      { text: "配送与卸油计量", link: "/docs/Backend/FuelStationOps/Replenishment/index.md" },
+      { text: "罐存、死区与储存损耗", link: "/docs/Backend/FuelStationOps/Storage/index.md" },
+      { text: "泵码、班次与换表", link: "/docs/Backend/FuelStationOps/Dispensing/index.md" },
+      { text: "加油卡、支付渠道与挂账", link: "/docs/Backend/FuelStationOps/CardPayment/index.md" },
+      { text: "税控、价税分离与申报", link: "/docs/Backend/FuelStationOps/TaxControl/index.md" },
+      { text: "损耗归因与净额陷阱", link: "/docs/Backend/FuelStationOps/LossRecon/index.md" },
+      { text: "实战：九表三触发器十二断言", link: "/docs/Backend/FuelStationOps/Practice/index.md" },
+      { text: "常见问题与分诊", link: "/docs/Backend/FuelStationOps/FAQ/index.md" },
+      { text: "旧版 · LegacyMechanical（人工检尺代 · 仅存量与故障兜底）", link: "/docs/Backend/FuelStationOps/LegacyMechanical/index.md" },
+      { text: "当前主线 · ModernTelemetry（液位仪与电子泵码代）", link: "/docs/Backend/FuelStationOps/ModernTelemetry/index.md" },
+    ],
+  },
+];

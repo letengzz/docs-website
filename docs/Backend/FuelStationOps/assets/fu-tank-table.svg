@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470">
+  <rect x="0" y="0" width="900" height="470" rx="14" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="899" height="469" rx="14" fill="none" stroke="#dbe3ee"/>
+  <text x="450.0" y="36" font-size="21" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">卧式罐容表不是直线：15% 液位线性估 4,500 L，实际 2,822 L</text>
+  <rect x="70" y="110" width="360" height="230" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <circle cx="200" cy="225" r="100" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <path d="M 100 225 A 100 100 0 0 1 300 225 Z" fill="none" stroke="#334155" stroke-width="2"/>
+  <clipPath id="lvlclip"><circle cx="200" cy="225" r="100"/></clipPath>
+  <rect x="100" y="295.0" width="200" height="200" fill="#93c5fd" clip-path="url(#lvlclip)"/>
+  <line x1="88" y1="295.0" x2="312" y2="295.0" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="200" y="92" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">30,000 L 卧式罐 · 液位 15%（D 的 15%）</text>
+  <text x="200" y="372" font-size="12.5" fill="#1d4ed8" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">蓝色=真实可装 2,822 L（9.41%）</text>
+  <rect x="480" y="112" width="380" height="100" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="670.0" y="147.55" font-size="14.5" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">线性估算（错）</text>
+  <text x="670.0" y="166.55" font-size="13" fill="#b91c1c" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">15% × 30,000 = 4,500 L</text>
+  <text x="670.0" y="185.55" font-size="13" fill="#b91c1c" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">高估 +1,678 L（+59.4%）</text>
+  <rect x="480" y="228" width="380" height="100" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="670.0" y="263.875" font-size="14.0" fill="#166534" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">圆筒公式（对）</text>
+  <text x="670.0" y="282.375" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">V = (acos(1−2r) − (1−2r)·√(1−(1−2r)²))·L·D²/4</text>
+  <text x="670.0" y="300.875" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">r=0.15 → 9.41% × 30,000 = 2,822 L</text>
+  <rect x="480" y="344" width="380" height="96" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="670.0" y="387.125" font-size="14.0" fill="#92400e" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">还有罐底死区 600 L × 36 罐 = 21,600 L</text>
+  <text x="670.0" y="405.625" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">液位计永远读不到；可用库存 ≠ 物理库存</text>
+</svg>

@@ -507,6 +507,7 @@ export const CompleteProject = [
           { text: "项目沉淀期 · 失败回滚的分钟级 RTO 与三路决策（LRB-A~LRB-I）", link: "/project/Complete/LearningHub/FailureRollback/index.md" },
           { text: "项目沉淀期 · 跨版本重放：同一快照在相邻两版下一致（LCR-A~LCR-H）", link: "/project/Complete/LearningHub/CrossVersionReplay/index.md" },
           { text: "项目沉淀期 · 发布单摘要门禁：四份证据各存摘要，主摘要串进发布单（LSR-A~LSR-H）", link: "/project/Complete/LearningHub/ReleaseManifestDigest/index.md" },
+          { text: "项目沉淀期 · 发布单物料清单归档：按 part_digest 定位被改证据（LMA-A~LMA-H）", link: "/project/Complete/LearningHub/ManifestArchive/index.md" },
         ],
       },
     ],

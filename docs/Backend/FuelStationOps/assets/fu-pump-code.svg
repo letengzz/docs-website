@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470">
+  <rect x="0" y="0" width="900" height="470" rx="14" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="899" height="469" rx="14" fill="none" stroke="#dbe3ee"/>
+  <text x="450.0" y="36" font-size="21" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">泵码抄见：累计差、换表回零与两把问题枪</text>
+  <rect x="30" y="84" width="200" height="92" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="130.0" y="115.875" font-size="14.0" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">日班 07:00–19:00</text>
+  <text x="130.0" y="134.375" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">昨日 19:00 末码</text>
+  <text x="130.0" y="152.875" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">= 今日 07:00 起码</text>
+  <rect x="30" y="196" width="200" height="92" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="130.0" y="227.875" font-size="14.0" fill="#6d28d9" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">夜班 19:00–07:00</text>
+  <text x="130.0" y="246.375" font-size="12.5" fill="#6d28d9" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">跨零点连续累计</text>
+  <text x="130.0" y="264.875" font-size="12.5" fill="#6d28d9" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">不按自然日断开</text>
+  <line x1="230" y1="130" x2="296" y2="160" stroke="#64748b" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="296.0,160.0 288.1,161.1 291.6,153.3" fill="#64748b"/>
+  <line x1="230" y1="242" x2="296" y2="214" stroke="#64748b" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="296.0,214.0 291.5,220.6 288.1,212.7" fill="#64748b"/>
+  <rect x="300" y="126" width="250" height="124" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="425.0" y="164.625" font-size="14.0" fill="#166534" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">每枪每日 2 行抄码</text>
+  <text x="425.0" y="183.125" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">72 枪 × 60 天 × 2 班</text>
+  <text x="425.0" y="201.625" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">= 8,640 行 shift_log</text>
+  <text x="425.0" y="220.125" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">同枪同班次 UNIQUE</text>
+  <rect x="590" y="76" width="280" height="92" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="730.0" y="99.2" font-size="13.5" fill="#92400e" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">换表/回零（回零记录）</text>
+  <text x="730.0" y="117.2" font-size="12" fill="#92400e" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">旧表末码 50,000 → 新表 0→120</text>
+  <text x="730.0" y="135.2" font-size="12" fill="#92400e" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">天真相减 = −49,880（被触发器拦）</text>
+  <text x="730.0" y="153.2" font-size="12" fill="#92400e" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">正确增量 = 120 L</text>
+  <rect x="590" y="184" width="280" height="100" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="730.0" y="220.2" font-size="13.5" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">故障枪 T05-1-N2（+0.85%）</text>
+  <text x="730.0" y="238.2" font-size="12" fill="#b91c1c" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">60 天多计 1,155.0 L · 8,916.8 元</text>
+  <text x="730.0" y="256.2" font-size="12" fill="#b91c1c" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">年化 54,244 元；允许误差 ±0.30%</text>
+  <rect x="590" y="300" width="280" height="100" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="730.0" y="336.2" font-size="13.5" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">欠量枪 T02-3 两把（−0.90%）</text>
+  <text x="730.0" y="354.2" font-size="12" fill="#b91c1c" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">后 30 天少计 1,581.9 L · 11,627.2 元</text>
+  <text x="730.0" y="372.2" font-size="12" fill="#b91c1c" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">净额 −427 L，双向 2,737 L</text>
+  <rect x="30" y="330" width="520" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="290.0" y="369.375" font-size="14.0" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">检定依据：JJG 443-2023《燃油加油机检定规程（试行）》最大允许误差 ±0.30%，周期强制检定</text>
+  <rect x="30" y="416" width="840" height="38" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="450.0" y="439.375" font-size="14.0" fill="#1d4ed8" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">结论：泵码不是「总销量」，它只是出机实升；折标、换表修正与枪级偏差必须分开记</text>
+</svg>

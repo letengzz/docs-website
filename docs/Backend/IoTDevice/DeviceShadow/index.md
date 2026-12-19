@@ -164,6 +164,14 @@ sqlite3 /tmp/iot.db "SELECT
 # 期望：稳态下 > 0.95；长期低于 0.8 说明有设备永远收敛不了
 ```
 
+## 与「加油站油品进销存与税控结算工程」的分工（第 291 天补充）
+
+| 那边讲什么 | 本册讲什么 | 为什么不互相替代 |
+| --- | --- | --- |
+| 设备影子（desired/reported）、离线指令与版本） | 液位仪与电子泵码的累计量语义、换表回零 | 那边管「设备离线时怎么同步状态」，本册管「累计量只增不改、回零必须留痕」 |
+
+**该页特有的一个坑**：泵码是累计计数器，**影子里的 `reported` 只能增**；换表回零必须走 `reset_note`（旧表末码/新表起读/铅封号）+ `reset_offset`，天真相减 120 − 50,000 = **−49,880 L** 由 `trg_shift_monotonic`（`RAISE(ABORT,'METER_ROLLBACK')`）拦下——把影子「期望值」写成 0 去对齐新表，会同时抹掉审计链。见 [ModernTelemetry](../../FuelStationOps/ModernTelemetry/index.md) 与 [泵码、班次与换表](../../FuelStationOps/Dispensing/index.md)。
+
 ## 参考资料
 
 - AWS IoT Core 设备影子文档——`desired` / `reported` / `delta` / `version` 模型的事实来源

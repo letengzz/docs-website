@@ -116,13 +116,14 @@
 | 284 | 项目沉淀期（既有页更新） | [第 3 周验收单 · 双门读数并列接入](Week3Acceptance/index.md) | 引用 `LAG-A` ~ `LAG-H` / `LAD-A` ~ `LAD-H`，不新增判据族 | 8 |
 | 289 | 项目沉淀期（第 4 周第 5 步补门） | [跨版本重放：同一快照在相邻两版下得到同样四口径](CrossVersionReplay/index.md) | `LCR-A` ~ `LCR-H`（含反向探针，9 条） | 8 |
 | 290 | 项目沉淀期（第 4 周第 6 步补门） | [发布单摘要门禁：四份证据各存摘要，主摘要串进发布单](ReleaseManifestDigest/index.md) | `LSR-A` ~ `LSR-H`（含反向探针，9 条） | 8 |
+| 291 | 项目沉淀期（第 4 周第 7 步补门） | [发布单物料清单归档：按 part_digest 定位被改证据](ManifestArchive/index.md) | `LMA-A` ~ `LMA-H`（含反向探针，10 条） | 8 |
 
 > **第 1 周进度 5/5（本周收口）**：第 1 步交付八条用户故事（每条带一条可判定验收）、十二张表 DDL（本机建库 1.27 ms）、六条不变量（4 个触发器 + 1 个部分唯一索引 + 1 个 `CHECK`，实测 6/6 全部拦住）、四条契约草案；第 2 步把四条契约写成可执行的约束（`UNIQUE` / 触发器），四个负向用例 4/4 被拒、`EXIT=0`，并定下四个模块的单向依赖与同步判分链；第 3 步定下五条版本基线（Python 3.13.12 / SQLite 3.50.4 / PG 18 / UTF-8 / UTC）、六个 PRAGMA 的取值、三个会让约束**静默失效**的坑（`foreign_keys` 在事务内设置无效、`UNIQUE` 大小写敏感、`julianday()` 无时区），以及换 PostgreSQL 必改的三处（实测 `wal/normal` 比 `delete/full` 快 **18.5×**）；第 4 步把五条高频查询的路径钉死——九个索引里 4 个带来 266×~33,929× 的加速，1 个（`(state, submitted_at)`）走了 `SEARCH` 却**一点没快**（选择性只有 10%，回表比全扫还贵），代价是建库 +41.1%、体积 +43.4%、写入 +102%。每章都包含「当日做了什么 / 如何验证 / 下一步是什么」。第 5 步把前四步的交付物压成**八项门禁**：12 张表 / 9 个索引 / 4 个触发器建库 **1.31 ms**、七条不变量（含一条要求「必须成功」的反向判据：取消后可重报）**7/7** 通过、`EXPLAIN QUERY PLAN` 实测命中 `uq_cert_no` 与 `uq_enroll_active`，并显式列出「本周不做」的四件事与第 2 周的三条入口条件。
 
 ## 六、判据纪律
 
 - 每个章节 8 条判据，编号 `LNH-A` ~ `LNH-H` 起，**逐章独立**（下一章换新前缀，不复用）。已用前缀：`LNH`（需求）/ `LNA`（架构）/ `LNT`（技术基线）/ `LNS`（数据库设计）/ `LNV`（第 1 周验收）/ `LNE`（报名）/ `LNU`（进度上报）/ `LNM`（交卷判分）/ `LNW`（组卷抽题）/ `LNZ`（证书签发与验真）/ `LNY`（防作弊与监考信号）/ `LW2`（第 2 周验收单）。
-- 每个章节 8 条判据，编号 `LNH-A` ~ `LNH-H` 起，**逐章独立**（下一章换新前缀，不复用）。已用前缀：`LNH`（需求）/ `LNA`（架构）/ `LNT`（技术基线）/ `LNS`（数据库设计）/ `LNV`（第 1 周验收）/ `LNE`（报名接口）/ `LNP`（进度上报）/ `LNC`（完成判定）/ `LXP`（组卷接口）/ `LSG`（交卷评分）/ `LLI`（联调）/ `LLA`（攻击矩阵）/ `LLC`（契约与压测）/ `LLP`（性能基线）/ `LWA`（第 3 周验收）/ `LLD`（部署基线）/ `LLM`（监控接入）/ `LLR`（上线验收）/ `LLF`（干净目录复现）/ `LLW`（第 4 周总验收与收口）/ `LLQ`（题库曝光治理）/ `LBK`（备份与恢复演练）。；`QV`（题目版本与修订传播）/ `LMB`（错题重学与掌握度） / `LSR`（发布单摘要门禁）
+- 每个章节 8 条判据，编号 `LNH-A` ~ `LNH-H` 起，**逐章独立**（下一章换新前缀，不复用）。已用前缀：`LNH`（需求）/ `LNA`（架构）/ `LNT`（技术基线）/ `LNS`（数据库设计）/ `LNV`（第 1 周验收）/ `LNE`（报名接口）/ `LNP`（进度上报）/ `LNC`（完成判定）/ `LXP`（组卷接口）/ `LSG`（交卷评分）/ `LLI`（联调）/ `LLA`（攻击矩阵）/ `LLC`（契约与压测）/ `LLP`（性能基线）/ `LWA`（第 3 周验收）/ `LLD`（部署基线）/ `LLM`（监控接入）/ `LLR`（上线验收）/ `LLF`（干净目录复现）/ `LLW`（第 4 周总验收与收口）/ `LLQ`（题库曝光治理）/ `LBK`（备份与恢复演练）。；`QV`（题目版本与修订传播）/ `LMB`（错题重学与掌握度） / `LSR`（发布单摘要门禁）/ `LMA`（发布单物料清单归档）
 - 新增（第 281 天）：`LCA`（校准驱动的组卷闸门），逐章独立、不复用。
 - 新增（第 283 天）：`LAG`（双门出卷闸门），逐章独立、不复用。
 - 每条判据必须能被一条命令、一条 SQL 或一次人工核对判定，**不写「应当合理」这种话**。
@@ -228,6 +229,10 @@ python3 /tmp/lh_crossreplay.py; echo "EXIT=$?"
 # 27. 项目沉淀期：发布单摘要门禁（把该章脚本存为 /tmp/lh_manifest_digest.py）
 python3 /tmp/lh_manifest_digest.py; echo "EXIT=$?"
 # 期望：LSR-A~LSR-I 全 PASS（含 LSR-H_REVERSE 反向探针）；RESULT: PASS / 9 passed / EXIT=0
+
+# 28. 项目沉淀期：发布单物料清单归档（把该章脚本存为 /tmp/lh_manifest_archive.py）
+python3 /tmp/lh_manifest_archive.py; echo "EXIT=$?"
+# 期望：LMA-A~LMA-H 全 PASS（含 A10 反向探针）；RESULT: PASS / 10 passed / 0 failed / EXIT=0
 ```
 
 ## 九、迭代记录
@@ -247,6 +252,7 @@ python3 /tmp/lh_manifest_digest.py; echo "EXIT=$?"
 | 284 | 项目沉淀期「双门读数接入第 3 周验收单」：**既有页更新、不新开章节**。此前验收单的八项门禁只覆盖报名到出证，封卷两道门的读数没进验收；本步把 G1/G2 的并列关系接进 `Week3Acceptance`，用「单门失败、另一门仍绿」证明两门并列而非串联短路，并保留 `gate_result` 两行读数。8 个签字位与四周里程碑不变 | 引用 LAG / LAD，不新增判据族 | `RESULT: PASS / EXIT=0`；8 条断言含 `I-C8_REVERSE`，已封卷的 P1 在注入失败读数后仍保持 `SEALED sig=8` |
 | 289 | 项目沉淀期「跨版本重放」：同一份确定性快照在 v1（五列）与 v2（多一列 `schema_version`）两版下各重放一遍，首次均插 4 条、业务列逐行相等、二次重放均 0 条；`sort_keys` 使键顺序不影响摘要、篡改 1 字节即变；影子表无业务唯一键时同键可插两条的反向探针证明拦截来自 `ux_evidence_once` | LCR（8 条 + 反向探针，见第五节进度表） | `LCR 9/9 PASS / RESULT=PASS / EXIT=0`；两版业务列 4 行相等、DIGEST=8938fa82a07b93b3 |
 | 290 | 项目沉淀期「发布单摘要门禁」：四份证据（BUILD/GATE/DEPLOY/ACCEPT）各存一份 `part_digest`，按 `kind` 排序拼成主摘要 `snapshot_digest` 写进 `release_manifest`（系统统一 `manifest_no` 唯一）；触发器 `trg_signoff_digest` 在签发前复核主摘要，不一致 `RAISE ABORT DIGEST_MISMATCH`；篡改一份 digest 主摘要即变、卸触发器反向探针可插坏签 | LSR（8 条 + 反向探针，见第五节进度表） | `LSR 9/9 PASS / RESULT=PASS / EXIT=0`；主摘要 `1635981b480f7275` |
+| 291 | 项目沉淀期「发布单物料清单归档」：新增 `manifest_archive`（`archive_no`/`archive_digest`/`schema_version`/`archived_at`，`UNIQUE(manifest_no)`）与 `archive_item` 四项；`trg_archive_item_drift` 用 `COALESCE(子查询,'')` 把缺项也归入 `DIGEST_DRIFT`，`trg_archive_immutable`/`trg_archive_nodelete` 让归档不可改不可删；漂移报表按 `part_digest` 不等定位到 `DEPLOY` 一份；版本进摘要输入（v2 `c01eaf6f` vs v3 `bc7ea39b`）| LMA（8 条 + 反向探针，见第五节进度表） | `RESULT: PASS / 10 passed / 0 failed`、`EXIT=0`；归档摘要 `4599fbe5576b6c12` 可复算；影子库删触发器后 n=1 |
 
 本次（第 277 天，项目沉淀期）在项目目录只新增 `QuestionVersioning/index.md` 与 `assets/lh-question-versioning.svg`，没有新增任何非 Markdown、非配图文件；**四周里程碑已在第 272 天收口**，其后为沉淀期的补充章节，不改变第 4 周验收单的 8 个签字位。第 267 / 268 天的项目构建步骤仍按「登记不造页」口径列为欠账，本轮不代写、不预写。
 
@@ -271,6 +277,10 @@ python3 /tmp/lh_manifest_digest.py; echo "EXIT=$?"
 ## 十七、发布后补充 · 发布单摘要门禁（LSR-A~LSR-H）
 
 新建[发布单摘要门禁：四份证据各存摘要，主摘要串进发布单](ReleaseManifestDigest/index.md)：延续第 289 天「把 `LCR-C` 摘要串进发布单」，把 build / gate / deploy / accept 四份证据各存一份 `part_digest`，按 `kind` 排序拼成主摘要 `snapshot_digest` 写进 `release_manifest`（`manifest_no` 系统统一发放、唯一）。签发前 `trg_signoff_digest` 触发器复核主摘要，不一致 `RAISE(ABORT, 'DIGEST_MISMATCH')`；篡改一份 digest 主摘要即变，卸掉触发器的影子库反向探针可插坏签，证明拦截来自触发器。9 条断言本机实测 `RESULT: PASS / 9 passed / EXIT=0`，8 个签字位不变。
+## 十八、发布后补充 · 发布单物料清单归档（LMA-A~LMA-H）
+
+新建[发布单物料清单归档：按 part_digest 定位被改证据](ManifestArchive/index.md)：延续第 290 天「把主摘要写进发布单」，补上**归档时刻的快照**——`manifest_archive` 一单只归一次（`UNIQUE(manifest_no)`）且写入后 `BEFORE UPDATE`/`BEFORE DELETE` 一律 `RAISE(ABORT,'ARCHIVE_IMMUTABLE')`；`archive_item` 四项逐项存 `part_digest`，`trg_archive_item_drift` 把「发布单未登记的项」与「摘要漂移的项」一并拦成 `DIGEST_DRIFT`（子查询返回 `NULL` 时靠 `COALESCE(...,'')` 才拦得住缺项）。漂移报表按 `ai.part_digest <> mp.part_digest` 只返回被改的那一份（本机 `rows=['DEPLOY']`），版本进摘要输入使同 payload 换 `schema_version` 摘要即变。10 条断言（含 `A10` 影子库卸触发器 `n=1` 的反向探针）本机实测 `RESULT: PASS / 10 passed / 0 failed`、`EXIT=0`，8 个签字位不变。
+
 ## 参考资料
 
 - 《教育部等十一部门关于促进在线教育健康发展的指导意见》（教发〔2019〕11 号）：在线课程与学习成果认定的政策背景。

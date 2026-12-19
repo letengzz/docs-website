@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="900" height="450">
+  <rect x="0" y="0" width="900" height="450" rx="14" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="899" height="449" rx="14" fill="none" stroke="#dbe3ee"/>
+  <text x="450.0" y="36" font-size="21" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">当前主线 · ModernTelemetry：仪器采集、规则落库、留痕可证</text>
+  <rect x="28" y="86" width="204" height="116" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="130.0" y="130.2" font-size="13.5" fill="#166534" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">液位仪</text>
+  <text x="130.0" y="148.2" font-size="12" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">磁致伸缩：液位 ±0.10% + 多点温度</text>
+  <text x="130.0" y="166.2" font-size="12" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">备 25 L 噪声仍 &gt; 运损 21 L</text>
+  <rect x="244" y="86" width="204" height="116" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="346.0" y="130.2" font-size="13.5" fill="#166534" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">泵码</text>
+  <text x="346.0" y="148.2" font-size="12" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">编码器脉冲，不可回改</text>
+  <text x="346.0" y="166.2" font-size="12" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">换表/回零必须带 reset_note</text>
+  <rect x="460" y="86" width="204" height="116" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="562.0" y="130.2" font-size="13.5" fill="#166534" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">税控</text>
+  <text x="562.0" y="148.2" font-size="12" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">在线采集 + 断网补传队列</text>
+  <text x="562.0" y="166.2" font-size="12" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">离线站日 0.74% 要留痕</text>
+  <rect x="676" y="86" width="204" height="116" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="778.0" y="130.2" font-size="13.5" fill="#166534" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">卡与渠道</text>
+  <text x="778.0" y="148.2" font-size="12" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">实时扣减 + 离线挂账队列</text>
+  <text x="778.0" y="166.2" font-size="12" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">余额不得为负（触发器）</text>
+  <rect x="28" y="226" width="408" height="176" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="232.0" y="281.375" font-size="14.0" fill="#1d4ed8" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">三条落地纪律</text>
+  <text x="232.0" y="299.875" font-size="12.5" fill="#1d4ed8" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">1 判定点前移到数据库：CHECK / UNIQUE / 触发器</text>
+  <text x="232.0" y="318.375" font-size="12.5" fill="#1d4ed8" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">2 原始读数只追加，不回改；修正另起一条</text>
+  <text x="232.0" y="336.875" font-size="12.5" fill="#1d4ed8" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">3 任何折算保留温度与 VCF 快照</text>
+  <text x="232.0" y="355.375" font-size="12.5" fill="#1d4ed8" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">4 离线/补传走同一幂等键（枪+班次+读数）</text>
+  <rect x="464" y="226" width="408" height="176" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="668.0" y="281.375" font-size="14.0" fill="#92400e" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">升级检查表</text>
+  <text x="668.0" y="299.875" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">旧代数据迁入：字段映射 + 温度标记 UNKNOWN</text>
+  <text x="668.0" y="318.375" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">罐容表重灌：按罐实测，不用线性公式</text>
+  <text x="668.0" y="336.875" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">枪-罐-油品绑定做外键与 CHECK</text>
+  <text x="668.0" y="355.375" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">月对账两维 + 净额/双向并列上线前压数</text>
+</svg>

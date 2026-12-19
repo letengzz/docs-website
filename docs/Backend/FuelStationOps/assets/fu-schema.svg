@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520">
+  <rect x="0" y="0" width="900" height="520" rx="14" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="899" height="519" rx="14" fill="none" stroke="#dbe3ee"/>
+  <text x="450.0" y="36" font-size="21" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">实战：9 张表 + 3 个触发器 + 12 条断言（11 正 + 1 反向探针）</text>
+  <rect x="28" y="78" width="168" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="112.0" y="101.2" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">station</text>
+  <text x="112.0" y="119.2" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">站点</text>
+  <rect x="206" y="78" width="168" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="290.0" y="101.2" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">tank</text>
+  <text x="290.0" y="119.2" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">油罐/油品/死区</text>
+  <rect x="384" y="78" width="168" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="468.0" y="101.2" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">delivery</text>
+  <text x="468.0" y="119.2" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">配送单</text>
+  <rect x="28" y="144" width="168" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="112.0" y="167.2" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">nozzle</text>
+  <text x="112.0" y="185.2" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">油枪</text>
+  <rect x="206" y="144" width="168" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="290.0" y="167.2" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">shift_log</text>
+  <text x="290.0" y="185.2" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">班次抄码</text>
+  <rect x="384" y="144" width="168" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="468.0" y="167.2" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">tank_day</text>
+  <text x="468.0" y="185.2" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">日罐存/泵/税</text>
+  <rect x="28" y="210" width="168" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="112.0" y="233.2" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">card_account</text>
+  <text x="112.0" y="251.2" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">卡余额</text>
+  <rect x="206" y="210" width="168" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="290.0" y="233.2" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">card_txn</text>
+  <text x="290.0" y="251.2" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">卡交易</text>
+  <rect x="384" y="210" width="168" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="468.0" y="233.2" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">recon_diff</text>
+  <text x="468.0" y="251.2" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">差异</text>
+  <rect x="580" y="78" width="292" height="64" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="726.0" y="105.2" font-size="13.5" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">触发器 1 trg_shift_monotonic</text>
+  <text x="726.0" y="123.2" font-size="12" fill="#b91c1c" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">end &lt; start → METER_ROLLBACK</text>
+  <rect x="580" y="156" width="292" height="64" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="726.0" y="183.2" font-size="13.5" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">触发器 2 trg_card_overdraft</text>
+  <text x="726.0" y="201.2" font-size="12" fill="#b91c1c" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">NEW.balance &lt; 0 → ABORT</text>
+  <rect x="580" y="234" width="292" height="64" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="726.0" y="261.2" font-size="13.5" fill="#92400e" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">触发器 3 trg_delivery_diff</text>
+  <text x="726.0" y="279.2" font-size="12" fill="#92400e" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">|卸入−出库| &gt; 0.30% → 写差异</text>
+  <rect x="28" y="300" width="404" height="190" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="230.0" y="337.775" font-size="13.0" fill="#166534" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">12 条断言（RESULT: PASS / 12 passed）</text>
+  <text x="230.0" y="355.275" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">C1 9 表 3 触发器 · C2 正常不写差异</text>
+  <text x="230.0" y="372.775" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">C3 超阈值 SHORT · C4 超阈值 OVER</text>
+  <text x="230.0" y="390.275" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">C5 泵码倒退被拦 · C6 同班次唯一</text>
+  <text x="230.0" y="407.775" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">C7 卡透支被拦 · C8 正常扣款</text>
+  <text x="230.0" y="425.275" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">C9 换表回零 +120 L · C10 价税守恒</text>
+  <text x="230.0" y="442.775" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">C11 双向 250 vs 净额 50（20%）</text>
+  <text x="230.0" y="460.275" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">N1 影子库删触发器 → 坏抄码可插 n=1</text>
+  <rect x="456" y="300" width="416" height="190" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="664.0" y="355.275" font-size="13.0" fill="#1d4ed8" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">三条工程纪律</text>
+  <text x="664.0" y="372.775" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">1 DDL 用 con.executescript() 一次执行，别 split(';')</text>
+  <text x="664.0" y="390.275" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">2 SUM() 空集返回 NULL：COALESCE(SUM(delta_l),0)</text>
+  <text x="664.0" y="407.775" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">3 判定落库（触发器 + CHECK + UNIQUE），应用层只送值</text>
+  <text x="664.0" y="425.275" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">4 反向探针必须成对：C5 正式拦、N1 卸触发器后放行</text>
+  <text x="664.0" y="442.775" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">5 断言看 EXIT=0，不只看打印 PASS</text>
+</svg>
