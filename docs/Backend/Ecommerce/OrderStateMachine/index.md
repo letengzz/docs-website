@@ -482,6 +482,15 @@ LIMIT 200;
 一张报价分三批发货时，第一批就把报价置为 `ORDERED`，后两批再转会被「已转单」挡住；更糟的是被放行，于是同一报价转出两张订单，`order_link.quote_id` 主键在第二批才冲突。正确做法是 `order_link` 主键带 `batch_no`，报价侧维护 `converted_qty / total_qty`，全部转完才置 `ORDERED`。
 :::
 
+## 与「电信计费与话单批价工程」专题的分工（第 292 天补充）
+
+| 维度 | 本页 | 电信计费专题 |
+| --- | --- | --- |
+| 管什么 | 订单状态怎么推、回调怎么幂等 | 话单与补扣的幂等键 `(switch_id, seq_no)` 与 `(switch_id, seq_no, kind)` |
+| 边界 | 订单状态迁移 | 余额流水与重投（见 [在线计费](../../TelecomBilling/OnlineCharging/index.md)） |
+
+**一页一坑**：回调要幂等，补扣与重投同样要。本机补扣重投 16,642 次（2.32%），没有唯一键就虚增 4,052.60 元——「重投一次」在状态机里是重放，在余额账上是真扣钱。
+
 ## 参考资料
 
 - [Martin Fowler · State Machine](https://martinfowler.com/bliki/StateMachine.html)

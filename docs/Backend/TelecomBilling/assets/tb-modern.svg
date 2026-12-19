@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430">
+  <rect x="0" y="0" width="900" height="430" rx="14" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="899" height="429" rx="14" fill="none" stroke="#dbe3ee"/>
+  <text x="450.0" y="36.0" font-size="21" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">ModernConverged：信令触发预留、话单到达补扣</text>
+  <text x="450.0" y="62.0" font-size="13.5" fill="#475569" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">实时和离线两条路汇进同一份余额账</text>
+  <rect x="30" y="92" width="240" height="84" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="150.0" y="130.5" font-size="14" fill="#1d4ed8" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">IMS / 5GC</text>
+  <text x="150.0" y="147.5" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">话单 + 信令</text>
+  <rect x="330" y="92" width="240" height="84" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="450.0" y="130.5" font-size="14" fill="#6d28d9" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">OCS / CHF</text>
+  <text x="450.0" y="147.5" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">预留 → 回补</text>
+  <rect x="630" y="92" width="240" height="84" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="750.0" y="130.5" font-size="14" fill="#047857" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">余额账</text>
+  <text x="750.0" y="147.5" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">唯一扣减点</text>
+  <line x1="271" y1="134" x2="324.0" y2="134.0" stroke="#64748b" stroke-width="2.0"/>
+  <polygon points="330.0,134.0 323.7,137.0 323.7,131.0" fill="#64748b"/>
+  <line x1="571" y1="134" x2="624.0" y2="134.0" stroke="#64748b" stroke-width="2.0"/>
+  <polygon points="630.0,134.0 623.7,137.0 623.7,131.0" fill="#64748b"/>
+  <rect x="30" y="212" width="400" height="92" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="230.0" y="246.0" font-size="14" fill="#92400e" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">离线路</text>
+  <text x="230.0" y="263.0" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">延迟到达的话单去重后批价</text>
+  <text x="230.0" y="280.0" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">再对预留做结算或补扣</text>
+  <rect x="470" y="212" width="400" height="92" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="670.0" y="246.0" font-size="14" fill="#1d4ed8" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">两条路的共同约束</text>
+  <text x="670.0" y="263.0" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">同一条话单只能扣一次</text>
+  <text x="670.0" y="280.0" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">幂等键 (switch_id, seq_no)</text>
+  <rect x="30" y="328" width="840" height="62" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="450.0" y="363.5" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">并存的代价：在线路按预留块扣、离线路按脉冲批价，两边差 23,638,469 秒回补——这笔账必须落表</text>
+</svg>

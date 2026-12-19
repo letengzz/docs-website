@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430">
+  <rect x="0" y="0" width="900" height="430" rx="14" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="899" height="429" rx="14" fill="none" stroke="#dbe3ee"/>
+  <text x="450.0" y="36.0" font-size="21" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">采集：去重、3 秒内剔除与延迟到达</text>
+  <text x="450.0" y="62.0" font-size="13.5" fill="#475569" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">交换机送来的 1,309,574 条里，有 20,810 条是同一条的重传</text>
+  <rect x="28" y="92" width="150" height="86" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="103.0" y="131.5" font-size="14" fill="#1d4ed8" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">交换机送审</text>
+  <text x="103.0" y="148.5" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">1,309,574 条</text>
+  <line x1="179" y1="135" x2="192.0" y2="135.0" stroke="#64748b" stroke-width="2.0"/>
+  <polygon points="198.0,135.0 191.7,138.0 191.7,132.0" fill="#64748b"/>
+  <rect x="198" y="92" width="150" height="86" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="273.0" y="131.5" font-size="14" fill="#92400e" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">去重</text>
+  <text x="273.0" y="148.5" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">同机同序号 20,810 条</text>
+  <line x1="349" y1="135" x2="362.0" y2="135.0" stroke="#64748b" stroke-width="2.0"/>
+  <polygon points="368.0,135.0 361.7,138.0 361.7,132.0" fill="#64748b"/>
+  <rect x="368" y="92" width="150" height="86" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="443.0" y="131.5" font-size="14" fill="#6d28d9" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">3 秒内</text>
+  <text x="443.0" y="148.5" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">免费 64,376 通</text>
+  <line x1="519" y1="135" x2="532.0" y2="135.0" stroke="#64748b" stroke-width="2.0"/>
+  <polygon points="538.0,135.0 531.7,138.0 531.7,132.0" fill="#64748b"/>
+  <rect x="538" y="92" width="150" height="86" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="613.0" y="131.5" font-size="14" fill="#047857" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">归一化</text>
+  <text x="613.0" y="148.5" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">号码/时间/时长</text>
+  <line x1="689" y1="135" x2="702.0" y2="135.0" stroke="#64748b" stroke-width="2.0"/>
+  <polygon points="708.0,135.0 701.7,138.0 701.7,132.0" fill="#64748b"/>
+  <rect x="708" y="92" width="150" height="86" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="783.0" y="131.5" font-size="14" fill="#047857" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">入库</text>
+  <text x="783.0" y="148.5" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">1,288,764 条</text>
+  <rect x="28" y="204" width="410" height="98" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="233.0" y="241.0" font-size="14" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">两个安静缺陷</text>
+  <text x="233.0" y="258.0" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">① 重传只按内容相同告警，不改条数</text>
+  <text x="233.0" y="275.0" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">② 延迟到达 0.5% 最久 960 分钟，可能跨账期</text>
+  <rect x="462" y="204" width="410" height="98" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="667.0" y="241.0" font-size="14" fill="#92400e" text-anchor="middle" font-weight="700" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">时钟与跨零点</text>
+  <text x="667.0" y="258.0" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">6 台交换机 NTP 偏差最大 2.4 秒</text>
+  <text x="667.0" y="275.0" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">跨零点 682 通，其中 1 通归属日漂移</text>
+  <text x="450.0" y="340.0" font-size="13.5" fill="#334155" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">采集层多收一条 = 批价层多收一次；采集层少收一条 = 收入保障层的「漏采集」</text>
+  <rect x="28" y="360" width="844" height="48" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="450.0" y="388.5" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="PingFang SC, Microsoft YaHei, Arial, sans-serif">去重键要落库：UNIQUE(switch_id, seq_no) 而不是「看起来一样就丢」</text>
+</svg>

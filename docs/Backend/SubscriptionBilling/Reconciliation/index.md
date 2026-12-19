@@ -161,6 +161,15 @@ create table recon_diff (
 可执行的判据：`revenue_entry.period` 的分布应该接近均匀，而 `invoice.period` 会集中在开票月。两条曲线形状不同是**正常的**；形状相同才要怀疑「是不是直接拿账单期确认了」。详见[收入确认 · 时段与时点](../../RevenueRecognition/Timing/index.md)。
 :::
 
+## 与「电信计费与话单批价工程」专题的分工（第 292 天补充）
+
+| 维度 | 本页 | 电信计费专题 |
+| --- | --- | --- |
+| 管什么 | 订阅周期的账单、回款与续费对账 | 按通话逐条计费的四口径与网间双边对账 |
+| 边界 | 订阅周期 | 脉冲取整、预留回补（见 [网间结算](../../TelecomBilling/Settlement/index.md)） |
+
+**一页一坑**：只报净额会把双边差异抵掉。网间净额 `24.91` 元、双向差集 `102.19` 元，净额只暴露 `24.38%`——「基本对上了」是最贵的一句结论。
+
 ## 参考资料
 
 - Stripe Billing 文档《Reconciliation》（账单、支付意图与余额交易的对应关系）：<https://docs.stripe.com/payments/reconciliation>

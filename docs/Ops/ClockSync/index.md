@@ -151,6 +151,15 @@ pnpm docs:build
 # 期望：build complete，0 条死链
 ```
 
+## 与「电信计费与话单批价工程」专题的分工（第 292 天补充）
+
+| 维度 | 本页 | 电信计费专题 |
+| --- | --- | --- |
+| 管什么 | 闰秒、回拨、时钟漂移 | 跨零点按 `start_ts` 归账期，与时钟准不准无关 |
+| 边界 | 时间源与同步 | 业务日与账期两把尺子（见 [账务出账](../../Backend/TelecomBilling/Billing/index.md)） |
+
+**一页一坑**：把跨期 59 条 / 168 分钟（`10,080` 秒）当成「交换机时钟慢了几分钟」去校时钟，校完还在——它不是漂移，是账期切日与入库时刻的差，见 [账务出账](../../Backend/TelecomBilling/Billing/index.md)。
+
 ## 参考资料
 
 - [RFC 5905 — Network Time Protocol Version 4: Protocol and Algorithms Specification](https://www.rfc-editor.org/info/rfc5905)

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520">
+<rect width="900" height="520" fill="#f7f9fc"/>
+<text x="40" y="40" font-family="sans-serif" font-size="22" font-weight="bold" fill="#1a2744">交付包清单回查：解压后认出是哪次归档、哪四份证据</text>
+<text x="40" y="62" font-family="sans-serif" font-size="12" fill="#475569">把 archive_no 与 archive_digest 写进交付包清单，回查只认摘要、不认文件名</text>
+
+<rect x="40" y="84" width="250" height="112" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="54" y="108" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e3a8a">交付包 bundle_manifest</text>
+<text x="54" y="130" font-family="sans-serif" font-size="11.5" fill="#1f2937">bundle_no = B-1</text>
+<text x="54" y="148" font-family="sans-serif" font-size="11.5" fill="#1f2937">archive_no = AR-20261229-01</text>
+<text x="54" y="166" font-family="sans-serif" font-size="11.5" fill="#1f2937">archive_digest = 508eecc5c13f2935</text>
+<text x="54" y="184" font-family="sans-serif" font-size="11.5" fill="#1f2937">manifest_no = M-1</text>
+
+<line x1="292" y1="140" x2="328" y2="140" stroke="#64748b" stroke-width="2"/>
+<text x="296" y="130" font-family="sans-serif" font-size="10.5" fill="#475569">回查</text>
+
+<rect x="330" y="84" width="230" height="112" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+<text x="344" y="108" font-family="sans-serif" font-size="14" font-weight="bold" fill="#115e59">归档 manifest_archive</text>
+<text x="344" y="130" font-family="sans-serif" font-size="11.5" fill="#1f2937">schema_version = v2</text>
+<text x="344" y="148" font-family="sans-serif" font-size="11.5" fill="#1f2937">UNIQUE(manifest_no)</text>
+<text x="344" y="166" font-family="sans-serif" font-size="11.5" fill="#1f2937">一单只归一次</text>
+<text x="344" y="184" font-family="sans-serif" font-size="11.5" fill="#1f2937">写入后不可改、不可删</text>
+
+<line x1="562" y1="140" x2="598" y2="140" stroke="#64748b" stroke-width="2"/>
+
+<rect x="600" y="84" width="260" height="112" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="614" y="106" font-family="sans-serif" font-size="14" font-weight="bold" fill="#5b21b6">四份证据 archive_item</text>
+<text x="614" y="126" font-family="sans-serif" font-size="11.5" fill="#1f2937">BUILD  part_digest c617904cd7bf</text>
+<text x="614" y="143" font-family="sans-serif" font-size="11.5" fill="#1f2937">GATE   part_digest 280d98e87c77</text>
+<text x="614" y="160" font-family="sans-serif" font-size="11.5" fill="#1f2937">DEPLOY part_digest 4633f4008ca4</text>
+<text x="614" y="177" font-family="sans-serif" font-size="11.5" fill="#1f2937">ACCEPT part_digest 7e635b210d82</text>
+<text x="614" y="192" font-family="sans-serif" font-size="10.5" fill="#64748b">每份各带 item_digest</text>
+<rect x="40" y="214" width="820" height="158" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="56" y="240" font-family="sans-serif" font-size="14" font-weight="bold" fill="#92400e">三条门 + 一条回查</text>
+<text x="56" y="264" font-family="sans-serif" font-size="12" fill="#1f2937">trg_bundle_archive_match：archive_digest 或 manifest_no 与归档不一致 → ABORT ARCHIVE_MISMATCH</text>
+<text x="56" y="286" font-family="sans-serif" font-size="12" fill="#1f2937">trg_bundle_item_match：某份 part_digest 或 item_digest 与归档不一致 → ABORT PART_MISMATCH</text>
+<text x="56" y="308" font-family="sans-serif" font-size="12" fill="#1f2937">trg_bundle_immutable：交付包清单只能写一次，UPDATE 一律 ABORT BUNDLE_IMMUTABLE</text>
+<text x="56" y="330" font-family="sans-serif" font-size="12" fill="#1f2937">回查 SQL：WHERE archive_digest LIKE '508eecc5c13f%' → rows = ACCEPT / BUILD / DEPLOY / GATE</text>
+<text x="56" y="352" font-family="sans-serif" font-size="11" fill="#64748b">回查只给出「哪次归档、哪四份证据」，不重算摘要、不改归档</text>
+
+<rect x="40" y="392" width="820" height="66" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="56" y="418" font-family="sans-serif" font-size="12.5" fill="#1f2937">反向探针 A11：影子库 DROP TRIGGER trg_bundle_item_match 后，坏 part_digest 能插进去（n=1）</text>
+<text x="56" y="440" font-family="sans-serif" font-size="12.5" fill="#1f2937">证明 A7 的 PART_MISMATCH 确实来自那个触发器，而不是 UNIQUE 或 CHECK</text>
+
+<text x="40" y="494" font-family="sans-serif" font-size="12" fill="#334155">5 张表 + 4 个触发器 + 11 条断言（10 正 + 1 反向探针）· RESULT: PASS / 11 passed / 0 failed · EXIT=0</text>
+</svg>

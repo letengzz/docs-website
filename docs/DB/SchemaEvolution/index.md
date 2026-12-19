@@ -96,6 +96,15 @@
 [LearningHub · 题目版本与修订传播](/project/Complete/LearningHub/QuestionVersioning/index.md)：**分工是**——本页讲模式演进的**通用手法**（expand/contract、兼容窗口）；该章节给出一个教育系统的**实体版本化**落地：`question` 与 `question_version` 分离、答卷锁定版本、修订与重评的边界。
 :::
 
+## 与「电信计费与话单批价工程」专题的分工（第 292 天补充）
+
+| 维度 | 本页 | 电信计费专题 |
+| --- | --- | --- |
+| 管什么 | 表结构怎么演进、怎么迁移 | 计费规则版本（脉冲、夜间时段、封顶）与摘要输入里的 `schema_version` |
+| 边界 | 字段与迁移 | 版本进摘要，换版摘要就变（见 [总览](../../Backend/TelecomBilling/Overview/index.md)） |
+
+**一页一坑**：只改 payload 语义、不把版本写进摘要输入，v2 与 v3 会算出同一个 digest——「旧归档立刻能判出是 v2 时代的」这句话就失去依据。版本要进每一份 `part_digest` 的前缀。
+
 ## 参考资料
 
 - MySQL 8.4 Reference Manual: *Online DDL Operations*、*InnoDB Online DDL Algorithm Support*、*Metadata Locking*
