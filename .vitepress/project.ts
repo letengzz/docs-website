@@ -505,6 +505,7 @@ export const CompleteProject = [
           { text: "发布后补充 · 校准驱动的组卷闸门：坏题不进正式卷（LCA-A~LCA-H）", link: "/project/Complete/LearningHub/CalibratedAssembly/index.md" },
           { text: "发布后补充 · 双门出卷闸门：抽题证据 + 卷内无近重复（LAG-A~LAG-H）", link: "/project/Complete/LearningHub/DualGate/index.md" },
           { text: "项目沉淀期 · 失败回滚的分钟级 RTO 与三路决策（LRB-A~LRB-I）", link: "/project/Complete/LearningHub/FailureRollback/index.md" },
+          { text: "项目沉淀期 · 跨版本重放：同一快照在相邻两版下一致（LCR-A~LCR-H）", link: "/project/Complete/LearningHub/CrossVersionReplay/index.md" },
         ],
       },
     ],

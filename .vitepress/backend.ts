@@ -2239,3 +2239,25 @@ export const AirlineOperations = [
     ],
   },
 ];
+
+// 港口集装箱码头与堆场调度工程（七段链；四个「完成」与两代作业证据版本目录）
+export const PortContainerOps = [
+  {
+    text: "港口集装箱码头与堆场调度工程",
+    link: "/docs/Backend/PortContainerOps/index.md",
+    items: [
+      { text: "总览：七段链与四个安静失败", link: "/docs/Backend/PortContainerOps/Overview/index.md" },
+      { text: "泊位计划：等泊的三个口径", link: "/docs/Backend/PortContainerOps/BerthPlan/index.md" },
+      { text: "装卸与理货：四口径的诞生", link: "/docs/Backend/PortContainerOps/LoadDischarge/index.md" },
+      { text: "堆场箱位与翻箱", link: "/docs/Backend/PortContainerOps/YardSlotting/index.md" },
+      { text: "闸口与箱号校验", link: "/docs/Backend/PortContainerOps/GateOps/index.md" },
+      { text: "空重箱与滞箱费", link: "/docs/Backend/PortContainerOps/EmptyLaden/index.md" },
+      { text: "岸桥作业序", link: "/docs/Backend/PortContainerOps/CraneSequence/index.md" },
+      { text: "对账：净额陷阱", link: "/docs/Backend/PortContainerOps/Reconciliation/index.md" },
+      { text: "实战：9 表 3 触发器的箱务账本", link: "/docs/Backend/PortContainerOps/Practice/index.md" },
+      { text: "常见问题", link: "/docs/Backend/PortContainerOps/FAQ/index.md" },
+      { text: "旧版栈 · LegacyTally（仅存量项目使用 · 已停止新增）", link: "/docs/Backend/PortContainerOps/LegacyTally/index.md" },
+      { text: "当前主线 · ModernTOS", link: "/docs/Backend/PortContainerOps/ModernTOS/index.md" },
+    ],
+  },
+];
